@@ -1,0 +1,1468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Jamo guide: learn it from zero</title>
+<meta name="description" content="Learn the Jamo programming language from zero, one small step at a time.">
+<meta property="og:title" content="The Jamo guide: learn it from zero">
+<meta property="og:description" content="Learn the Jamo programming language from zero, one small step at a time.">
+<meta property="og:image" content="https://jamolang.online/img/jamo_logo.png">
+<link rel="icon" href="img/jamo_logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html"><img src="img/jamo_logo.png" alt="" width="34" height="34"><span>Jamo</span></a>
+<nav><a href="index.html">Home</a><a href="download.html">Download</a><a href="guide.html" class="on">Guide</a><a href="libraries/index.html">Libraries</a><a href="https://github.com/jamolang/jamo" class="gh">GitHub</a></nav></header>
+<div class="guide"><aside class="toc"><strong>The guide</strong><a href="#1-your-first-program">1. Your first program</a><a href="#2-values-and-variables">2. Values and variables</a><a href="#3-math">3. Math</a><a href="#4-text">4. Text</a><a href="#5-making-choices">5. Making choices</a><a href="#6-loops">6. Loops</a><a href="#7-functions">7. Functions</a><a href="#8-arrays">8. Arrays</a><a href="#9-structs">9. Structs</a><a href="#10-enums-and-match">10. Enums and match</a><a href="#11-typing-and-files">11. Typing and files</a><a href="#12-more-than-one-file">12. More than one file</a><a href="#13-a-window">13. A window</a><a href="#14-drawing">14. Drawing</a><a href="#15-sound">15. Sound</a><a href="#16-buttons-sliders-and-text-boxes">16. Buttons, sliders and text boxes</a><a href="#17-3d">17. 3D</a><a href="#18-the-internet">18. The internet</a><a href="#19-math-and-random-numbers">19. Math and random numbers</a><a href="#20-time">20. Time</a><a href="#21-text-tools">21. Text tools</a><a href="#22-dictionaries-text-builders-and-bytes">22. Dictionaries, text builders and bytes</a><a href="#23-making-a-whole-game">23. Making a whole game</a><a href="#24-sharing-what-you-make">24. Sharing what you make</a><a href="#25-lists-files-json-the-console-logs-and-tests">25. Lists, files, JSON, the console, logs and tests</a><a href="#26-generics-one-function-for-many-types">26. Generics: one function for many types</a><a href="#27-game-helpers-points-grids-and-timers">27. Game helpers: points, grids and timers</a><a href="#28-when-things-go-wrong-try-and-catch">28. When things go wrong: try and catch</a><a href="#29-functions-as-values">29. Functions as values</a><a href="#30-maybe-there-maybe-not-and-giving-back-two-things">30. Maybe there, maybe not, and giving back two things</a><a href="#31-testing-with-jamo-test">31. Testing with jamo test</a><a href="#32-interfaces-different-structs-in-one-list">32. Interfaces: different structs in one list</a><a href="#33-finding-bugs-with-the-debugger">33. Finding bugs with the debugger</a><a href="#what-jamo-can-t-do-yet">What Jamo can't do yet</a><a href="#where-to-go-next">Where to go next</a></aside>
+<main class="text"><h1 id="learn-jamo">Learn Jamo</h1>
+<p>This guide teaches Jamo from zero, one small step at a time. You don't need to know any other language. Jamo's tests check every program here: the ones that print are run and their output compared, and the ones that open a window, play sound or use the internet are compiled. So what you see is what you'll get.</p>
+<p>Each step ends with something to try. Trying them is the fastest way to learn.</p>
+<h2 id="1-your-first-program">1. Your first program</h2>
+<p>Make a file called <code>hello.jamo</code> with this in it:</p>
+<div class="code"><pre><code><span class="k">func</span> <span class="f">main</span>()
+    <span class="f">print</span>(<span class="s">&quot;Hello!&quot;</span>)
+<span class="k">end</span></code></pre></div>
+<p>Then run it from a terminal, in the same folder:</p>
+<pre class="plain">jamo run hello.jamo</pre>
+<div class="output"><div class="file">Output</div><pre>Hello!</pre></div>
+<p>Every program starts at <code>main</code>. <code>print</code> shows a value and starts a new line. <code>end</code> closes what <code>func</code> opened.</p>
+<p>While you're working on a program, <code>jamo watch hello.jamo</code> runs it, then builds and runs it again every time you save. A mistake shows up straight away, and the last version that worked keeps running until it's fixed. Press Ctrl+C to stop watching.</p>
+<p>When a program does something you didn't expect, <code>jamo run --trace hello.jamo</code> shows each of its own functions as it starts, two spaces in for each call it's inside, so you can follow what it did.</p>
+<p><code>jamo fmt hello.jamo</code> tidies a program's indentation: 4 spaces for each block, and the same for each line that carries on. It never changes what the program does, so it's safe to run any time.</p>
+<p><code>jamo doc hello.jamo</code> writes <code>hello_doc.html</code>, a web page listing every function, struct and interface in your program with the <code>#</code> comment above each one, and a search box. It works on the built-in libraries too: <code>jamo doc gfx.jamo</code> shows everything you can draw with.</p>
+<p><strong>Try it:</strong> make it print your name on a second line.</p>
+<h2 id="2-values-and-variables">2. Values and variables</h2>
+<p><code>var</code> makes a variable. Jamo works out its type from its value, and you can change it with <code>=</code>.</p>
+<div class="code"><pre><code><span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> score = <span class="n">10</span>
+    <span class="k">var</span> speed = <span class="n">2.5</span>
+    <span class="k">var</span> name = <span class="s">&quot;Sam&quot;</span>
+    <span class="k">var</span> alive = <span class="k">true</span>
+    score = score + <span class="n">5</span>
+    <span class="f">print</span>(score)
+    <span class="f">print</span>(speed)
+    <span class="f">print</span>(name)
+    <span class="f">print</span>(alive)
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>15
+2.5
+Sam
+true</pre></div>
+<p>Those are Jamo's four simple types: <code>int</code> for whole numbers, <code>float</code> for decimals, <code>string</code> for text and <code>bool</code> for true or false.</p>
+<p>A variable always keeps its type, and Jamo tells you if you get it wrong before the program runs:</p>
+<div class="code"><pre><code><span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> score = <span class="n">10</span>
+    score = <span class="s">&quot;lots&quot;</span>
+    <span class="f">print</span>(score)
+<span class="k">end</span></code></pre></div>
+<pre class="plain">main.jamo line 3: score holds an int, but this value is a string.
+        score = &quot;lots&quot;
+                ^^^^^^</pre>
+<p><strong>Try it:</strong> make a variable for your age, then add 1 to it and print it.</p>
+<p>A constant is a name for a value that never changes. It goes at the top of the file, outside any function, and every function can use it:</p>
+<div class="code"><pre><code><span class="k">const</span> <span class="t">LIVES</span> = <span class="n">3</span>
+<span class="k">const</span> <span class="t">NAME</span> = <span class="s">&quot;Jamo&quot;</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="f">print</span>(f<span class="s">&quot;{NAME} starts with {LIVES} lives&quot;</span>)
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>Jamo starts with 3 lives</pre></div>
+<h2 id="3-math">3. Math</h2>
+<div class="code"><pre><code><span class="k">func</span> <span class="f">main</span>()
+    <span class="f">print</span>(<span class="n">2</span> + <span class="n">3</span> * <span class="n">4</span>)
+    <span class="f">print</span>((<span class="n">2</span> + <span class="n">3</span>) * <span class="n">4</span>)
+    <span class="f">print</span>(<span class="n">7</span> / <span class="n">2</span>)
+    <span class="f">print</span>(<span class="n">7</span> % <span class="n">2</span>)
+    <span class="f">print</span>(<span class="n">7.0</span> / <span class="n">2.0</span>)
+    <span class="k">var</span> coins = <span class="n">5</span>
+    coins += <span class="n">10</span>
+    coins *= <span class="n">2</span>
+    <span class="f">print</span>(coins)
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>14
+20
+3
+1
+3.5
+30</pre></div>
+<p>Dividing two ints drops the remainder, and <code>%</code> gives you the remainder. Jamo won't mix ints and floats by itself, so convert one with <code>float(x)</code> or <code>int(x)</code>:</p>
+<div class="code"><pre><code><span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> count = <span class="n">3</span>
+    <span class="f">print</span>(<span class="t">float</span>(count) * <span class="n">1.5</span>)
+    <span class="f">print</span>(<span class="t">int</span>(<span class="n">4.9</span>))
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>4.5
+4</pre></div>
+<p><strong>Try it:</strong> work out how many minutes are in a week.</p>
+<h2 id="4-text">4. Text</h2>
+<p><code>+</code> joins strings. An f-string, which starts with <code>f&quot;</code>, puts values right inside the text.</p>
+<div class="code"><pre><code><span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> name = <span class="s">&quot;Sam&quot;</span>
+    <span class="k">var</span> score = <span class="n">12</span>
+    <span class="f">print</span>(<span class="s">&quot;Hi &quot;</span> + name)
+    <span class="f">print</span>(f<span class="s">&quot;{name} has {score + 1} points&quot;</span>)
+    <span class="f">print</span>(<span class="f">len</span>(name))
+    <span class="f">print</span>(name[<span class="n">0</span>])
+    <span class="f">print</span>(<span class="s">&quot;one\ntwo&quot;</span>)
+    <span class="f">print</span>(<span class="t">string</span>(score) + <span class="s">&quot;!&quot;</span>)
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>Hi Sam
+Sam has 13 points
+3
+S
+one
+two
+12!</pre></div>
+<p><code>len</code> counts bytes, and <code>name[0]</code> gives the first byte as a string. Counting starts at 0. English letters are one byte each, but other letters can be more.</p>
+<p><strong>Try it:</strong> print a sentence with your name and age in it, using an f-string.</p>
+<h2 id="5-making-choices">5. Making choices</h2>
+<p><code>if</code> runs code only when something is true. <code>elif</code> and <code>else</code> are optional.</p>
+<div class="code"><pre><code><span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> score = <span class="n">75</span>
+    <span class="k">if</span> score &gt;= <span class="n">90</span>
+        <span class="f">print</span>(<span class="s">&quot;Amazing&quot;</span>)
+    <span class="k">elif</span> score &gt;= <span class="n">50</span>
+        <span class="f">print</span>(<span class="s">&quot;Good&quot;</span>)
+    <span class="k">else</span>
+        <span class="f">print</span>(<span class="s">&quot;Keep trying&quot;</span>)
+    <span class="k">end</span>
+    <span class="k">if</span> score &gt; <span class="n">50</span> <span class="k">and</span> score &lt; <span class="n">100</span>
+        <span class="f">print</span>(<span class="s">&quot;In the middle&quot;</span>)
+    <span class="k">end</span>
+    <span class="k">if</span> <span class="k">not</span> (score == <span class="n">0</span>)
+        <span class="f">print</span>(<span class="s">&quot;Not zero&quot;</span>)
+    <span class="k">end</span>
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>Good
+In the middle
+Not zero</pre></div>
+<p>You can compare with <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code> and <code>&gt;=</code>, and combine those with <code>and</code>, <code>or</code> and <code>not</code>.</p>
+<p><strong>Try it:</strong> print whether a number is even or odd. <code>%</code> will help.</p>
+<h2 id="6-loops">6. Loops</h2>
+<p><code>for</code> counts, and it stops before the last number. <code>while</code> keeps going as long as something is true.</p>
+<div class="code"><pre><code><span class="k">func</span> <span class="f">main</span>()
+    <span class="k">for</span> i <span class="k">in</span> <span class="n">0</span>..<span class="n">3</span>
+        <span class="f">print</span>(i)
+    <span class="k">end</span>
+    <span class="k">var</span> left = <span class="n">3</span>
+    <span class="k">while</span> left &gt; <span class="n">0</span>
+        <span class="f">print</span>(f<span class="s">&quot;{left} left&quot;</span>)
+        left -= <span class="n">1</span>
+    <span class="k">end</span>
+    <span class="k">for</span> i <span class="k">in</span> <span class="n">0</span>..<span class="n">10</span>
+        <span class="k">if</span> i == <span class="n">1</span>
+            <span class="k">continue</span>
+        <span class="k">end</span>
+        <span class="k">if</span> i == <span class="n">3</span>
+            <span class="k">break</span>
+        <span class="k">end</span>
+        <span class="f">print</span>(i * <span class="n">100</span>)
+    <span class="k">end</span>
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>0
+1
+2
+3 left
+2 left
+1 left
+0
+200</pre></div>
+<p><code>continue</code> skips to the next round, and <code>break</code> leaves the loop.</p>
+<p><strong>Try it:</strong> add up all the numbers from 1 to 100. You should get 5050.</p>
+<h2 id="7-functions">7. Functions</h2>
+<p>A function has a name, and can take inputs and give back a value. Inputs and the answer need their types written out.</p>
+<div class="code"><pre><code><span class="k">func</span> <span class="f">add</span>(a: <span class="t">int</span>, b: <span class="t">int</span>): <span class="t">int</span>
+    <span class="k">return</span> a + b
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="f">greet</span>(name: <span class="t">string</span>)
+    <span class="f">print</span>(f<span class="s">&quot;Hello, {name}!&quot;</span>)
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="f">print</span>(<span class="f">add</span>(<span class="n">2</span>, <span class="n">3</span>))
+    <span class="f">greet</span>(<span class="s">&quot;Sam&quot;</span>)
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>5
+Hello, Sam!</pre></div>
+<p>Functions can be written in any order, and can call themselves.</p>
+<p>If a program stops with a problem while it's running, Jamo shows where, and which calls led there:</p>
+<div class="code"><pre><code><span class="k">func</span> <span class="f">half</span>(n: <span class="t">int</span>, by: <span class="t">int</span>): <span class="t">int</span>
+    <span class="k">return</span> n / by
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="f">print</span>(<span class="f">half</span>(<span class="n">4</span>, <span class="n">0</span>))
+<span class="k">end</span></code></pre></div>
+<pre class="plain">main.jamo line 2: Error: division by zero
+    called from main, main.jamo line 6</pre>
+<p>A variable made outside every function can be used and changed by all of them:</p>
+<div class="code"><pre><code><span class="k">var</span> score = <span class="n">0</span>
+
+<span class="k">func</span> <span class="f">add_points</span>(points: <span class="t">int</span>)
+    score += points
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="f">add_points</span>(<span class="n">5</span>)
+    <span class="f">add_points</span>(<span class="n">3</span>)
+    <span class="f">print</span>(score)
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>8</pre></div>
+<p>These are set up before <code>main</code> starts, from top to bottom, so each one's value can only use the ones above it. Keep them for things the whole program shares, like a score. Values a function needs are clearer as its inputs.</p>
+<p><strong>Try it:</strong> write a function that gives back the bigger of two numbers.</p>
+<h2 id="8-arrays">8. Arrays</h2>
+<p>An array is a list of values that all share one type.</p>
+<div class="code"><pre><code><span class="k">func</span> <span class="f">total</span>(items: [<span class="t">int</span>]): <span class="t">int</span>
+    <span class="k">var</span> sum = <span class="n">0</span>
+    <span class="k">for</span> item <span class="k">in</span> items
+        sum += item
+    <span class="k">end</span>
+    <span class="k">return</span> sum
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> items = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>]
+    items.<span class="f">add</span>(<span class="n">4</span>)
+    items[<span class="n">0</span>] = <span class="n">10</span>
+    <span class="f">print</span>(items)
+    <span class="f">print</span>(<span class="f">len</span>(items))
+    <span class="f">print</span>(<span class="f">total</span>(items))
+    <span class="f">print</span>(items.<span class="f">pop</span>())
+    <span class="f">print</span>(items)
+    <span class="k">var</span> names: [<span class="t">string</span>] = []
+    names.<span class="f">add</span>(<span class="s">&quot;Sam&quot;</span>)
+    <span class="f">print</span>(names)
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>[10, 2, 3, 4]
+4
+19
+4
+[10, 2, 3]
+[&quot;Sam&quot;]</pre></div>
+<p>An empty <code>[]</code> needs its type written out, since Jamo has nothing to work it out from. Giving an array to another variable or a function shares it and doesn't copy it, so a change through one name shows through the other.</p>
+<p><strong>Try it:</strong> make an array of numbers, then print the largest one.</p>
+<h2 id="9-structs">9. Structs</h2>
+<p>A struct groups values together. A method is a function that belongs to a struct, and <code>self</code> is the one it was called on.</p>
+<div class="code"><pre><code><span class="k">struct</span> <span class="t">Enemy</span>
+    name: <span class="t">string</span>
+    health: <span class="t">int</span>
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="t">Enemy</span>.<span class="f">hit</span>(damage: <span class="t">int</span>)
+    self.health -= damage
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="t">Enemy</span>.<span class="f">is_alive</span>(): <span class="t">bool</span>
+    <span class="k">return</span> self.health &gt; <span class="n">0</span>
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> imp = <span class="t">Enemy</span>{name: <span class="s">&quot;imp&quot;</span>, health: <span class="n">3</span>}
+    imp.<span class="f">hit</span>(<span class="n">1</span>)
+    <span class="f">print</span>(imp)
+    <span class="f">print</span>(imp.<span class="f">is_alive</span>())
+    imp.health = <span class="n">0</span>
+    <span class="f">print</span>(imp.<span class="f">is_alive</span>())
+    <span class="k">var</span> enemies = [imp, <span class="t">Enemy</span>{name: <span class="s">&quot;bat&quot;</span>, health: <span class="n">1</span>}]
+    <span class="k">for</span> enemy <span class="k">in</span> enemies
+        enemy.<span class="f">hit</span>(<span class="n">1</span>)
+    <span class="k">end</span>
+    <span class="f">print</span>(enemies[<span class="n">1</span>].health)
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>Enemy{name: &quot;imp&quot;, health: 2}
+true
+false
+0</pre></div>
+<p>Every field must be given when you make one. Structs are shared just like arrays.</p>
+<p><strong>Try it:</strong> make a <code>Player</code> struct with a score, and a method that adds to it.</p>
+<h2 id="10-enums-and-match">10. Enums and match</h2>
+<p>An enum is a type with a fixed list of values. <code>match</code> picks one case to run.</p>
+<div class="code"><pre><code><span class="k">enum</span> <span class="t">Mood</span>
+    <span class="t">CALM</span>
+    <span class="t">ANGRY</span>
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="f">describe</span>(mood: <span class="t">Mood</span>): <span class="t">string</span>
+    <span class="k">match</span> mood
+        <span class="k">case</span> <span class="t">Mood</span>.<span class="t">CALM</span>
+            <span class="k">return</span> <span class="s">&quot;relaxed&quot;</span>
+        <span class="k">case</span> <span class="t">Mood</span>.<span class="t">ANGRY</span>
+            <span class="k">return</span> <span class="s">&quot;furious&quot;</span>
+    <span class="k">end</span>
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> mood = <span class="t">Mood</span>.<span class="t">ANGRY</span>
+    <span class="f">print</span>(<span class="f">describe</span>(mood))
+    <span class="f">print</span>(mood == <span class="t">Mood</span>.<span class="t">CALM</span>)
+    <span class="k">match</span> <span class="n">2</span> + <span class="n">2</span>
+        <span class="k">case</span> <span class="n">4</span>
+            <span class="f">print</span>(<span class="s">&quot;four&quot;</span>)
+        <span class="k">else</span>
+            <span class="f">print</span>(<span class="s">&quot;something else&quot;</span>)
+    <span class="k">end</span>
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>furious
+false
+four</pre></div>
+<p>A <code>match</code> on an enum has to cover every value or have an <code>else</code>, so you can't forget one. <code>match</code> also works on ints and strings.</p>
+<p><strong>Try it:</strong> add a <code>SLEEPY</code> mood, and see what Jamo says before you fix <code>describe</code>.</p>
+<h2 id="11-typing-and-files">11. Typing and files</h2>
+<p><code>input()</code> reads a line that someone types. <code>int(text)</code> and <code>float(text)</code> turn text into numbers.</p>
+<div class="code"><pre><code><span class="k">func</span> <span class="f">main</span>()
+    <span class="f">print</span>(<span class="s">&quot;What&#x27;s your name?&quot;</span>)
+    <span class="k">var</span> name = <span class="f">input</span>()
+    <span class="f">print</span>(<span class="s">&quot;How old are you?&quot;</span>)
+    <span class="k">var</span> age = <span class="t">int</span>(<span class="f">input</span>())
+    <span class="f">print</span>(f<span class="s">&quot;{name} will be {age + 1} next year.&quot;</span>)
+<span class="k">end</span></code></pre></div>
+<pre class="plain">Sam
+12</pre>
+<div class="output"><div class="file">Output</div><pre>What&#x27;s your name?
+How old are you?
+Sam will be 13 next year.</pre></div>
+<p>Files are just as short. <code>write_file</code> replaces the whole file:</p>
+<div class="code"><pre><code><span class="k">func</span> <span class="f">main</span>()
+    <span class="f">write_file</span>(<span class="s">&quot;score.txt&quot;</span>, <span class="s">&quot;42&quot;</span>)
+    <span class="k">if</span> <span class="f">exists</span>(<span class="s">&quot;score.txt&quot;</span>)
+        <span class="f">print</span>(<span class="f">read_file</span>(<span class="s">&quot;score.txt&quot;</span>))
+    <span class="k">end</span>
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>42</pre></div>
+<p>If a program can't read a file, or the text isn't a number, it stops with a clear error. So check first: <code>exists(path)</code> says whether a file is there, and <code>is_int(text)</code> and <code>is_float(text)</code> from <code>text.jamo</code> say whether <code>int</code> and <code>float</code> will work:</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;text.jamo&quot;</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="f">print</span>(<span class="s">&quot;How many lives?&quot;</span>)
+    <span class="k">var</span> typed = <span class="f">input</span>()
+    <span class="k">if</span> <span class="f">is_int</span>(typed)
+        <span class="f">print</span>(f<span class="s">&quot;Starting with {int(typed)} lives&quot;</span>)
+    <span class="k">else</span>
+        <span class="f">print</span>(f<span class="s">&quot;{typed} isn&#x27;t a whole number&quot;</span>)
+    <span class="k">end</span>
+<span class="k">end</span></code></pre></div>
+<pre class="plain">lots</pre>
+<div class="output"><div class="file">Output</div><pre>How many lives?
+lots isn&#x27;t a whole number</pre></div>
+<p>Or, when a fallback is all you need, the <code>_or</code> versions never stop the program. <code>int_or</code> and <code>float_or</code> are in <code>text.jamo</code>, and <code>read_file_or</code> and <code>try_write_file</code> in <code>files.jamo</code>:</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;text.jamo&quot;</span>
+<span class="k">use</span> <span class="s">&quot;files.jamo&quot;</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> lives = <span class="f">int_or</span>(<span class="s">&quot;lots&quot;</span>, <span class="n">3</span>)
+    <span class="f">print</span>(lives)
+    <span class="k">var</span> saved = <span class="f">read_file_or</span>(<span class="s">&quot;no save yet.txt&quot;</span>, <span class="s">&quot;new game&quot;</span>)
+    <span class="f">print</span>(saved)
+    <span class="f">print</span>(<span class="f">try_write_file</span>(<span class="s">&quot;no such folder\\save.txt&quot;</span>, <span class="s">&quot;level 2&quot;</span>))
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>3
+new game
+false</pre></div>
+<p><code>read_file_or</code> gives the fallback when the file is missing, is a folder or is in use, and <code>try_write_file</code> answers <code>false</code> instead of stopping.</p>
+<p><code>args()</code> gives you anything typed after the program's name, as an array of strings.</p>
+<p><strong>Try it:</strong> save someone's name to a file, and greet them by it the next time the program runs.</p>
+<h2 id="12-more-than-one-file">12. More than one file</h2>
+<p><code>use</code> loads another file from the same folder. Save this one as <code>enemy.jamo</code>:</p>
+<div class="code"><div class="file">enemy.jamo</div><pre><code><span class="k">func</span> <span class="f">make_noise</span>(): <span class="t">string</span>
+    <span class="k">return</span> <span class="s">&quot;grr&quot;</span>
+<span class="k">end</span></code></pre></div>
+<p>Then use it from your main file:</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;enemy.jamo&quot;</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="f">print</span>(<span class="f">make_noise</span>())
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>grr</pre></div>
+<p>All the names in a program share one space, so two files can't both have a function with the same name (unless they're used with <code>as</code>, further down).</p>
+<p>As a program grows, a file often has helpers that only it should use. Put <code>private</code> in front of them, and Jamo stops any other file from using them, so nobody leans on something you might change later:</p>
+<div class="code"><div class="file">bank.jamo</div><pre><code><span class="k">private</span> <span class="k">var</span> balance = <span class="n">0</span>
+
+<span class="k">private</span> <span class="k">func</span> <span class="f">check_amount</span>(amount: <span class="t">int</span>)
+    <span class="k">if</span> amount &lt;= <span class="n">0</span>
+        <span class="f">fail</span>(<span class="s">&quot;The amount has to be more than 0.&quot;</span>)
+    <span class="k">end</span>
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="f">deposit</span>(amount: <span class="t">int</span>)
+    <span class="f">check_amount</span>(amount)
+    balance += amount
+<span class="k">end</span></code></pre></div>
+<p>If your main file tries <code>balance = 1000000</code>, Jamo won't build it:</p>
+<div class="output"><div class="file">Output</div><pre>main.jamo line 4: balance is private to bank.jamo, so only that file can use it.</pre></div>
+<p><code>private</code> works on functions, methods, constants and variables outside functions.</p>
+<p>In a big program, two files often want the same name: goblins and ghosts might both have a <code>make_noise</code> and a <code>SPEED</code>. Use each file <code>as</code> a name, and it keeps its own:</p>
+<div class="code"><div class="file">goblins.jamo</div><pre><code><span class="k">const</span> <span class="t">SPEED</span> = <span class="n">2</span>
+
+<span class="k">func</span> <span class="f">make_noise</span>(): <span class="t">string</span>
+    <span class="k">return</span> <span class="s">&quot;grr&quot;</span>
+<span class="k">end</span></code></pre></div>
+<div class="code"><div class="file">ghosts.jamo</div><pre><code><span class="k">const</span> <span class="t">SPEED</span> = <span class="n">5</span>
+
+<span class="k">func</span> <span class="f">make_noise</span>(): <span class="t">string</span>
+    <span class="k">return</span> <span class="s">&quot;boo&quot;</span>
+<span class="k">end</span></code></pre></div>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;goblins.jamo&quot;</span> <span class="k">as</span> goblins
+<span class="k">use</span> <span class="s">&quot;ghosts.jamo&quot;</span> <span class="k">as</span> ghosts
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="f">print</span>(goblins.<span class="f">make_noise</span>())
+    <span class="f">print</span>(ghosts.<span class="f">make_noise</span>())
+    <span class="f">print</span>(goblins.<span class="t">SPEED</span> + ghosts.<span class="t">SPEED</span>)
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>grr
+boo
+7</pre></div>
+<p>Inside <code>goblins.jamo</code> nothing changes: it calls its own <code>make_noise()</code> as usual. Other files reach everything in it through the name: <code>goblins.SPEED</code>, <code>goblins.Goblin</code> as a type, <code>goblins.Goblin{hp: 3}</code> to make one, and <code>goblins.Mood.ANGRY</code>. So two files can each have their own <code>Enemy</code> struct too. A file used with <code>as</code> has to be used with <code>as</code> everywhere it's used. Interfaces are the one thing still shared by the whole program.</p>
+<h2 id="13-a-window">13. A window</h2>
+<p><code>use &quot;window.jamo&quot;</code> opens a real window, and reads the keyboard and mouse. It comes with Jamo, so there's nothing to download.</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;window.jamo&quot;</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> window = <span class="f">open_window</span>(<span class="s">&quot;My game&quot;</span>, <span class="n">640</span>, <span class="n">360</span>)
+    <span class="k">var</span> x = <span class="n">0</span>
+    <span class="k">while</span> window.<span class="f">is_open</span>()
+        <span class="k">if</span> window.<span class="f">key_down</span>(<span class="s">&quot;right&quot;</span>)
+            x += <span class="n">1</span>
+        <span class="k">end</span>
+        <span class="k">if</span> window.<span class="f">key_pressed</span>(<span class="s">&quot;space&quot;</span>)
+            <span class="f">print</span>(f<span class="s">&quot;Jump at {x}!&quot;</span>)
+        <span class="k">end</span>
+        <span class="k">if</span> window.<span class="f">key_down</span>(<span class="s">&quot;escape&quot;</span>)
+            window.<span class="f">close</span>()
+        <span class="k">end</span>
+        window.<span class="f">wait_frame</span>(<span class="n">60</span>)
+    <span class="k">end</span>
+<span class="k">end</span></code></pre></div>
+<p>A program built the usual way also has a console window, where <code>print</code> shows up, which is handy while you're making something. When it's ready to share, <code>jamo build --window game.jamo</code> makes a game with no console behind it. It has nowhere to <code>print</code> to, so if it stops with an error, the error shows in a message box instead.</p>
+<p><code>is_open()</code> handles everything Windows sends, so call it once a frame. <code>wait_frame(60)</code> keeps it at 60 frames a second. A window also knows <code>key_released</code>, <code>key_repeated</code> (true again while a key is held), <code>typed()</code> (the letters typed this frame), <code>mouse_x</code>, <code>mouse_y</code>, <code>mouse_down(&quot;left&quot;)</code>, <code>mouse_pressed(&quot;left&quot;)</code>, <code>wheel</code>, <code>width</code>, <code>height</code>, <code>frame_time</code>, <code>set_title</code>, <code>move</code> and <code>resize</code>. Keys are named like <code>&quot;a&quot;</code>, <code>&quot;5&quot;</code>, <code>&quot;left&quot;</code>, <code>&quot;space&quot;</code> and <code>&quot;enter&quot;</code>.</p>
+<h2 id="14-drawing">14. Drawing</h2>
+<p><code>use &quot;gfx.jamo&quot;</code> draws shapes, text and PNG pictures in a window. It loads <code>window.jamo</code> for you.</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;gfx.jamo&quot;</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> window = <span class="f">open_window</span>(<span class="s">&quot;Drawing&quot;</span>, <span class="n">640</span>, <span class="n">360</span>)
+    <span class="k">var</span> screen = <span class="f">start_gfx</span>(window)
+    <span class="k">var</span> x = <span class="n">40.0</span>
+    <span class="k">while</span> window.<span class="f">is_open</span>()
+        x += <span class="n">2.0</span>
+        <span class="k">if</span> x &gt; <span class="n">600.0</span>
+            x = <span class="n">40.0</span>
+        <span class="k">end</span>
+        screen.<span class="f">clear</span>(<span class="f">rgb</span>(<span class="n">20</span>, <span class="n">24</span>, <span class="n">40</span>))
+        screen.<span class="f">rect</span>(<span class="n">20.0</span>, <span class="n">300.0</span>, <span class="n">600.0</span>, <span class="n">20.0</span>, <span class="f">rgb</span>(<span class="n">80</span>, <span class="n">200</span>, <span class="n">120</span>))
+        screen.<span class="f">circle</span>(x, <span class="n">270.0</span>, <span class="n">30.0</span>, <span class="f">rgb</span>(<span class="n">255</span>, <span class="n">80</span>, <span class="n">60</span>))
+        screen.<span class="f">line</span>(<span class="n">20.0</span>, <span class="n">20.0</span>, <span class="n">620.0</span>, <span class="n">60.0</span>, <span class="n">3.0</span>, <span class="f">rgb</span>(<span class="n">255</span>, <span class="n">210</span>, <span class="n">60</span>))
+        screen.<span class="f">text</span>(f<span class="s">&quot;x is {int(x)}&quot;</span>, <span class="n">20.0</span>, <span class="n">80.0</span>, <span class="n">24.0</span>, <span class="f">rgb</span>(<span class="n">255</span>, <span class="n">255</span>, <span class="n">255</span>))
+        screen.<span class="f">show</span>()
+        window.<span class="f">wait_frame</span>(<span class="n">60</span>)
+    <span class="k">end</span>
+<span class="k">end</span></code></pre></div>
+<p>Positions are floats, counting pixels from the window's top left. Colors use <code>rgb(red, green, blue)</code> from 0 to 255, or <code>rgba</code> with a fourth number for how see-through it is. <code>screen.load_image(&quot;ship.png&quot;)</code> loads a PNG picture to draw with <code>screen.image(picture, x, y)</code> or <code>image_sized</code>. Call <code>show()</code> once a frame to put what you drew on the window.</p>
+<h3 id="sprites-and-animation">Sprites and animation</h3>
+<p><code>use &quot;sprite.jamo&quot;</code> draws characters that move. A sprite sheet is one picture cut into frames of the same size, counted from 0, left to right and then down. You can load one with <code>screen.load_pixel_image(&quot;hero.png&quot;)</code>, which keeps pixel art sharp, or write it as text right in your code: each letter picks a color from a list, <code>0</code> to <code>9</code> and then <code>a</code> to <code>z</code>, and <code>.</code> is see-through.</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;sprite.jamo&quot;</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> window = <span class="f">open_window</span>(<span class="s">&quot;Blinking face&quot;</span>, <span class="n">320</span>, <span class="n">240</span>)
+    <span class="k">var</span> screen = <span class="f">start_gfx</span>(window)
+    <span class="k">var</span> yellow = <span class="f">rgb</span>(<span class="n">255</span>, <span class="n">210</span>, <span class="n">60</span>)
+    <span class="k">var</span> dark = <span class="f">rgb</span>(<span class="n">40</span>, <span class="n">30</span>, <span class="n">20</span>)
+    <span class="c"># Two 6 by 6 frames side by side: eyes open, then eyes shut</span>
+    <span class="k">var</span> art = screen.<span class="f">image_from_text</span>([<span class="s">&quot;.0000..0000.&quot;</span>, <span class="s">&quot;010010000000&quot;</span>, <span class="s">&quot;000000011110&quot;</span>, <span class="s">&quot;010010000000&quot;</span>, <span class="s">&quot;001100001100&quot;</span>, <span class="s">&quot;.0000..0000.&quot;</span>], [yellow, dark])
+    <span class="k">var</span> face = <span class="f">sheet</span>(art, <span class="n">6</span>, <span class="n">6</span>)
+    <span class="k">var</span> blink = <span class="f">animation</span>([<span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span>], <span class="n">4.0</span>, <span class="k">true</span>)
+    <span class="k">var</span> x = <span class="n">120.0</span>
+    <span class="k">var</span> facing_left = <span class="k">false</span>
+    <span class="k">while</span> window.<span class="f">is_open</span>()
+        <span class="k">if</span> window.<span class="f">key_down</span>(<span class="s">&quot;left&quot;</span>)
+            x -= <span class="n">3.0</span>
+            facing_left = <span class="k">true</span>
+        <span class="k">end</span>
+        <span class="k">if</span> window.<span class="f">key_down</span>(<span class="s">&quot;right&quot;</span>)
+            x += <span class="n">3.0</span>
+            facing_left = <span class="k">false</span>
+        <span class="k">end</span>
+        blink.<span class="f">update</span>(window.<span class="f">frame_time</span>())
+        screen.<span class="f">clear</span>(<span class="f">rgb</span>(<span class="n">30</span>, <span class="n">60</span>, <span class="n">90</span>))
+        screen.<span class="f">sprite</span>(face, blink.<span class="f">frame</span>(), x, <span class="n">90.0</span>, <span class="n">10.0</span>, facing_left)
+        screen.<span class="f">show</span>()
+        window.<span class="f">wait_frame</span>(<span class="n">60</span>)
+    <span class="k">end</span>
+<span class="k">end</span></code></pre></div>
+<ul><li><code>screen.sprite(sheet, frame, x, y, scale, flipped)</code> draws a frame with its top left at x, y, <code>scale</code> times its size, mirrored when <code>flipped</code> is true. <code>sprite_turned</code> draws it around its middle, turned by an angle in radians.</li><li><code>animation(frames, frames_a_second, looping)</code> plays a list of frame numbers. Call <code>update(seconds)</code> once a frame and draw <code>frame()</code>. One that doesn't loop stops on its last frame, and <code>done()</code> says when it has finished. <code>restart()</code> starts it over.</li><li>Without a sheet, <code>image_part</code> draws part of any image, and <code>image_turned</code> turns and mirrors a whole one.</li></ul>
+<h3 id="particles">Particles</h3>
+<p><code>use &quot;particles.jamo&quot;</code> adds sparks, explosions and smoke. Keep one <code>Particles</code> for the game, add to it when something happens, and update and draw it every frame:</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;particles.jamo&quot;</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> window = <span class="f">open_window</span>(<span class="s">&quot;Sparks&quot;</span>, <span class="n">640</span>, <span class="n">480</span>)
+    <span class="k">var</span> screen = <span class="f">start_gfx</span>(window)
+    <span class="k">var</span> sparks = <span class="f">new_particles</span>()
+    sparks.gravity = <span class="n">500.0</span>
+    <span class="k">while</span> window.<span class="f">is_open</span>()
+        <span class="k">if</span> window.<span class="f">mouse_pressed</span>(<span class="s">&quot;left&quot;</span>)
+            sparks.<span class="f">burst</span>(<span class="t">float</span>(window.<span class="f">mouse_x</span>()), <span class="t">float</span>(window.<span class="f">mouse_y</span>()), <span class="n">40</span>, <span class="f">rgb</span>(<span class="n">255</span>, <span class="n">200</span>, <span class="n">60</span>), <span class="n">300.0</span>, <span class="n">0.8</span>)
+        <span class="k">end</span>
+        sparks.<span class="f">update</span>(window.<span class="f">frame_time</span>())
+        screen.<span class="f">clear</span>(<span class="f">rgb</span>(<span class="n">20</span>, <span class="n">20</span>, <span class="n">30</span>))
+        sparks.<span class="f">draw</span>(screen)
+        screen.<span class="f">show</span>()
+        window.<span class="f">wait_frame</span>(<span class="n">60</span>)
+    <span class="k">end</span>
+<span class="k">end</span></code></pre></div>
+<h3 id="controllers">Controllers</h3>
+<p><code>use &quot;gamepad.jamo&quot;</code> reads Xbox-style controllers, for up to 4 players. Make one with <code>gamepad(0)</code> for player 1, call <code>update()</code> once a frame, then ask it things:</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;gfx.jamo&quot;</span>
+<span class="k">use</span> <span class="s">&quot;gamepad.jamo&quot;</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> window = <span class="f">open_window</span>(<span class="s">&quot;Pad&quot;</span>, <span class="n">640</span>, <span class="n">480</span>)
+    <span class="k">var</span> screen = <span class="f">start_gfx</span>(window)
+    <span class="k">var</span> pad = <span class="f">gamepad</span>(<span class="n">0</span>)
+    <span class="k">var</span> x = <span class="n">320.0</span>
+    <span class="k">var</span> y = <span class="n">240.0</span>
+    <span class="k">while</span> window.<span class="f">is_open</span>()
+        pad.<span class="f">update</span>()
+        x += pad.<span class="f">left_x</span>() * <span class="n">5.0</span>
+        y += pad.<span class="f">left_y</span>() * <span class="n">5.0</span>
+        <span class="k">if</span> pad.<span class="f">pressed</span>(<span class="s">&quot;a&quot;</span>)
+            pad.<span class="f">rumble</span>(<span class="n">0.5</span>, <span class="n">0.5</span>)
+        <span class="k">end</span>
+        <span class="k">if</span> pad.<span class="f">released</span>(<span class="s">&quot;a&quot;</span>)
+            pad.<span class="f">rumble</span>(<span class="n">0.0</span>, <span class="n">0.0</span>)
+        <span class="k">end</span>
+        screen.<span class="f">clear</span>(<span class="f">rgb</span>(<span class="n">20</span>, <span class="n">20</span>, <span class="n">30</span>))
+        screen.<span class="f">circle</span>(x, y, <span class="n">20.0</span>, <span class="f">rgb</span>(<span class="n">90</span>, <span class="n">200</span>, <span class="n">255</span>))
+        screen.<span class="f">show</span>()
+        window.<span class="f">wait_frame</span>(<span class="n">60</span>)
+    <span class="k">end</span>
+<span class="k">end</span></code></pre></div>
+<p><code>down(button)</code> is true while a button is held, <code>pressed</code> and <code>released</code> only on the frame it changes. The buttons are <code>a</code>, <code>b</code>, <code>x</code>, <code>y</code>, <code>up</code>, <code>down</code>, <code>left</code>, <code>right</code>, <code>start</code>, <code>back</code>, <code>lb</code>, <code>rb</code>, <code>left_stick</code> and <code>right_stick</code>. <code>left_x()</code>, <code>left_y()</code>, <code>right_x()</code> and <code>right_y()</code> go from -1.0 to 1.0, with up being negative like the screen, and <code>left_trigger()</code> and <code>right_trigger()</code> from 0.0 to 1.0. A controller that isn't plugged in reads as nothing pressed, so the keyboard can always work too.</p>
+<p><code>burst(x, y, count, color, speed, life)</code> sends particles every way, and <code>spray(x, y, angle, spread, ...)</code> sends them one way, like a jet or a trail. <code>gravity</code> pulls them down (below 0 floats them up, like smoke), <code>drag</code> slows them, and <code>size</code> sets how big new ones are. Each one fades and shrinks as it gets old.</p>
+<h2 id="15-sound">15. Sound</h2>
+<p><code>use &quot;sound.jamo&quot;</code> plays WAV files and made-up tones, many at once.</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;gfx.jamo&quot;</span>
+<span class="k">use</span> <span class="s">&quot;sound.jamo&quot;</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> window = <span class="f">open_window</span>(<span class="s">&quot;Sound&quot;</span>, <span class="n">400</span>, <span class="n">200</span>)
+    <span class="k">var</span> screen = <span class="f">start_gfx</span>(window)
+    <span class="k">var</span> speakers = <span class="f">start_sound</span>()
+    <span class="k">var</span> beep = <span class="f">tone</span>(<span class="n">660.0</span>, <span class="n">0.15</span>, <span class="s">&quot;square&quot;</span>)
+    <span class="k">var</span> hum = <span class="f">tone</span>(<span class="n">110.0</span>, <span class="n">2.0</span>, <span class="s">&quot;sine&quot;</span>)
+    <span class="k">var</span> music = speakers.<span class="f">play_loop</span>(hum)
+    music.<span class="f">set_volume</span>(<span class="n">0.3</span>)
+    <span class="k">while</span> window.<span class="f">is_open</span>()
+        <span class="k">if</span> window.<span class="f">key_pressed</span>(<span class="s">&quot;space&quot;</span>)
+            speakers.<span class="f">play</span>(beep)
+        <span class="k">end</span>
+        speakers.<span class="f">update</span>()
+        screen.<span class="f">clear</span>(<span class="f">rgb</span>(<span class="n">30</span>, <span class="n">30</span>, <span class="n">50</span>))
+        screen.<span class="f">text</span>(<span class="s">&quot;Press space to beep&quot;</span>, <span class="n">20.0</span>, <span class="n">80.0</span>, <span class="n">24.0</span>, <span class="f">rgb</span>(<span class="n">255</span>, <span class="n">255</span>, <span class="n">255</span>))
+        screen.<span class="f">show</span>()
+        window.<span class="f">wait_frame</span>(<span class="n">60</span>)
+    <span class="k">end</span>
+    speakers.<span class="f">close</span>()
+<span class="k">end</span></code></pre></div>
+<p><code>tone(frequency, seconds, wave)</code> makes a sound from a <code>&quot;sine&quot;</code>, <code>&quot;square&quot;</code>, <code>&quot;saw&quot;</code>, <code>&quot;triangle&quot;</code> or <code>&quot;noise&quot;</code> wave. <code>load_sound(&quot;boom.wav&quot;)</code> reads a WAV file. <code>play</code> gives back the playing sound, which you can <code>stop()</code> or <code>set_volume(0.5)</code>, and <code>set_volume</code> on the speakers changes everything. Call <code>update()</code> once a frame, or the sound runs out and stops for a moment. Up to 64 sounds play at once. A PC with no speakers shows a note and the program carries on without sound.</p>
+<p>To make music in code, start with <code>silence(seconds)</code> and mix clips into it with <code>song.mix(clip, at, volume)</code>, where <code>at</code> is the time in seconds. Each note lands on the exact sample, so a song played as one clip keeps perfect time, and <code>voice.place</code> tells how far the mixer has got through it, in 44,100ths of a second. The Beat Run example makes its whole song this way.</p>
+<h2 id="16-buttons-sliders-and-text-boxes">16. Buttons, sliders and text boxes</h2>
+<p><code>use &quot;ui.jamo&quot;</code> draws controls with gfx. Each control is one call, made every frame, that gives back its value.</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;ui.jamo&quot;</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> window = <span class="f">open_window</span>(<span class="s">&quot;Form&quot;</span>, <span class="n">420</span>, <span class="n">420</span>)
+    <span class="k">var</span> screen = <span class="f">start_gfx</span>(window)
+    <span class="k">var</span> ui = <span class="f">start_ui</span>(screen)
+    <span class="k">var</span> name = <span class="s">&quot;&quot;</span>
+    <span class="k">var</span> sound = <span class="k">true</span>
+    <span class="k">var</span> volume = <span class="n">0.5</span>
+    <span class="k">var</span> colors = [<span class="s">&quot;Red&quot;</span>, <span class="s">&quot;Green&quot;</span>, <span class="s">&quot;Blue&quot;</span>]
+    <span class="k">var</span> color = <span class="n">0</span>
+    <span class="k">while</span> window.<span class="f">is_open</span>()
+        screen.<span class="f">clear</span>(ui.theme.background)
+        ui.<span class="f">begin</span>()
+        ui.<span class="f">title</span>(<span class="s">&quot;New player&quot;</span>)
+        ui.<span class="f">label</span>(<span class="s">&quot;Name&quot;</span>)
+        name = ui.<span class="f">text_box</span>(name)
+        sound = ui.<span class="f">checkbox</span>(<span class="s">&quot;Sound&quot;</span>, sound)
+        volume = ui.<span class="f">slider</span>(<span class="s">&quot;Volume&quot;</span>, volume, <span class="n">0.0</span>, <span class="n">1.0</span>)
+        color = ui.<span class="f">list</span>(colors, color, <span class="n">3</span>)
+        <span class="k">if</span> ui.<span class="f">button</span>(<span class="s">&quot;Start&quot;</span>)
+            <span class="f">print</span>(f<span class="s">&quot;{name} picked {colors[color]}&quot;</span>)
+        <span class="k">end</span>
+        ui.<span class="f">finish</span>()
+        screen.<span class="f">show</span>()
+        window.<span class="f">wait_frame</span>(<span class="n">60</span>)
+    <span class="k">end</span>
+<span class="k">end</span></code></pre></div>
+<p>Controls stack down the window between <code>begin()</code> and <code>finish()</code>, as wide as the window, so they follow it when it's resized. <code>panel(x, y, width, height)</code> draws a panel and puts the next controls inside it, <code>columns(2)</code> puts the next two side by side, and <code>place(x, y, width)</code> moves them anywhere. There's also <code>note(text)</code> for softer text and <code>space(height)</code>.</p>
+<p>Click a control, or press Tab and Shift+Tab, to give it the keyboard. Space and Enter press buttons, Space ticks checkboxes, the arrows move sliders and lists, and text boxes take typing with Backspace, Delete, the arrows, Home and End. Change the look with <code>ui.theme = dark_theme()</code>, or set single colors like <code>ui.theme.accent = rgb(230, 120, 40)</code>.</p>
+<h2 id="17-3d">17. 3D</h2>
+<p><code>use &quot;g3d.jamo&quot;</code> draws 3D scenes with a camera, lights, fog, textures and models. It draws into gfx's picture, so text and shapes can go on top.</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;g3d.jamo&quot;</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> window = <span class="f">open_window</span>(<span class="s">&quot;3D&quot;</span>, <span class="n">800</span>, <span class="n">500</span>)
+    <span class="k">var</span> screen = <span class="f">start_gfx</span>(window)
+    <span class="k">var</span> world = <span class="f">start_3d</span>(screen)
+    <span class="k">var</span> cube = world.<span class="f">cube</span>()
+    <span class="k">var</span> ball = world.<span class="f">sphere</span>(<span class="n">24</span>)
+    <span class="k">var</span> ground = world.<span class="f">plane</span>(<span class="n">1.0</span>)
+    <span class="k">var</span> sky = <span class="f">rgb</span>(<span class="n">150</span>, <span class="n">190</span>, <span class="n">230</span>)
+    world.<span class="f">fog</span>(sky, <span class="n">20.0</span>, <span class="n">60.0</span>)
+    <span class="k">var</span> angle = <span class="n">0.0</span>
+    <span class="k">while</span> window.<span class="f">is_open</span>()
+        angle += <span class="n">1.0</span>
+        screen.<span class="f">clear</span>(sky)
+        world.<span class="f">camera</span>(<span class="f">vec3</span>(<span class="n">6.0</span>, <span class="n">4.0</span>, <span class="n">9.0</span>), <span class="f">vec3</span>(<span class="n">0.0</span>, <span class="n">0.5</span>, <span class="n">0.0</span>))
+        world.<span class="f">draw</span>(ground, <span class="f">vec3</span>(<span class="n">0.0</span>, <span class="n">0.0</span>, <span class="n">0.0</span>), <span class="f">vec3</span>(<span class="n">0.0</span>, <span class="n">0.0</span>, <span class="n">0.0</span>), <span class="f">vec3</span>(<span class="n">100.0</span>, <span class="n">1.0</span>, <span class="n">100.0</span>), <span class="f">rgb</span>(<span class="n">90</span>, <span class="n">140</span>, <span class="n">80</span>))
+        world.<span class="f">draw</span>(cube, <span class="f">vec3</span>(<span class="n">0.0</span>, <span class="n">0.5</span>, <span class="n">0.0</span>), <span class="f">vec3</span>(<span class="n">0.0</span>, angle, <span class="n">0.0</span>), <span class="f">vec3</span>(<span class="n">1.0</span>, <span class="n">1.0</span>, <span class="n">1.0</span>), <span class="f">rgb</span>(<span class="n">220</span>, <span class="n">70</span>, <span class="n">60</span>))
+        world.<span class="f">draw</span>(ball, <span class="f">vec3</span>(<span class="n">2.0</span>, <span class="n">0.7</span>, <span class="n">0.0</span>), <span class="f">vec3</span>(<span class="n">0.0</span>, <span class="n">0.0</span>, <span class="n">0.0</span>), <span class="f">vec3</span>(<span class="n">1.4</span>, <span class="n">1.4</span>, <span class="n">1.4</span>), <span class="f">rgb</span>(<span class="n">240</span>, <span class="n">240</span>, <span class="n">240</span>))
+        screen.<span class="f">text</span>(<span class="s">&quot;Spinning&quot;</span>, <span class="n">16.0</span>, <span class="n">16.0</span>, <span class="n">20.0</span>, <span class="f">rgb</span>(<span class="n">20</span>, <span class="n">30</span>, <span class="n">40</span>))
+        screen.<span class="f">show</span>()
+        window.<span class="f">wait_frame</span>(<span class="n">60</span>)
+    <span class="k">end</span>
+<span class="k">end</span></code></pre></div>
+<p><code>draw(mesh, place, turn, size, color)</code> puts a mesh at a place, turned by degrees around x, y and z, and stretched by size. y points up. <code>camera(eye, target)</code> moves the camera, and <code>lens(degrees, near, far)</code> changes how wide it sees.</p>
+<p>The meshes are <code>cube()</code>, <code>sphere(detail)</code>, <code>plane(tiles)</code>, <code>load_obj(&quot;ship.obj&quot;)</code> for model files, and <code>mesh(points)</code> for your own triangles, with 8 floats for each corner: place, normal, then texture spot. <code>load_texture(&quot;crate.png&quot;)</code> loads a picture for <code>draw_textured(mesh, texture, place, turn, size)</code>. For light there's <code>sun(direction, color)</code>, <code>ambient(color)</code>, and up to 4 lamps with <code>lamp(number, place, color, reach)</code>. <code>fog(color, start, end)</code> fades things into the distance.</p>
+<h2 id="18-the-internet">18. The internet</h2>
+<p><code>use &quot;net.jamo&quot;</code> fetches web pages and sends text to web servers, over HTTP or HTTPS.</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;net.jamo&quot;</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> net = <span class="f">start_net</span>()
+    <span class="k">var</span> page = net.<span class="f">get</span>(<span class="s">&quot;https://example.com/&quot;</span>)
+    <span class="k">if</span> page.error != <span class="s">&quot;&quot;</span>
+        <span class="f">print</span>(f<span class="s">&quot;That didn&#x27;t work: {page.error}&quot;</span>)
+    <span class="k">else</span>
+        <span class="f">print</span>(f<span class="s">&quot;Status {page.status}, {len(page.text)} bytes&quot;</span>)
+    <span class="k">end</span>
+    <span class="k">var</span> sent = net.<span class="f">post</span>(<span class="s">&quot;https://example.com/scores&quot;</span>, <span class="s">&quot;name=Sam&amp;score=120&quot;</span>)
+    <span class="f">print</span>(sent.status)
+<span class="k">end</span></code></pre></div>
+<p>A request waits until the whole answer has come. <code>status</code> is the server's number, like 200 for fine or 404 for not found, and <code>text</code> is what it sent back. When something goes wrong on the way, like a server that can't be reached or takes too long, the program keeps going: <code>error</code> says what happened and <code>status</code> is 0. <code>set_timeout(10.0)</code> changes how many seconds a request may wait, 30 at first.</p>
+<p>A game shouldn't freeze while it waits, so <code>start_get</code> and <code>start_post</code> run a request in the background. Check <code>done()</code> once a frame, and read <code>response()</code> when it says true:</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;gfx.jamo&quot;</span>
+<span class="k">use</span> <span class="s">&quot;net.jamo&quot;</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> window = <span class="f">open_window</span>(<span class="s">&quot;Scores&quot;</span>, <span class="n">400</span>, <span class="n">200</span>)
+    <span class="k">var</span> screen = <span class="f">start_gfx</span>(window)
+    <span class="k">var</span> net = <span class="f">start_net</span>()
+    <span class="k">var</span> scores = net.<span class="f">start_get</span>(<span class="s">&quot;https://example.com/scores&quot;</span>)
+    <span class="k">var</span> shown = <span class="s">&quot;Loading...&quot;</span>
+    <span class="k">while</span> window.<span class="f">is_open</span>()
+        <span class="k">if</span> scores.<span class="f">done</span>()
+            <span class="k">var</span> answer = scores.<span class="f">response</span>()
+            <span class="k">if</span> answer.error == <span class="s">&quot;&quot;</span>
+                shown = answer.text
+            <span class="k">else</span>
+                shown = answer.error
+            <span class="k">end</span>
+        <span class="k">end</span>
+        screen.<span class="f">clear</span>(<span class="f">rgb</span>(<span class="n">20</span>, <span class="n">24</span>, <span class="n">40</span>))
+        screen.<span class="f">text</span>(shown, <span class="n">20.0</span>, <span class="n">80.0</span>, <span class="n">20.0</span>, <span class="f">rgb</span>(<span class="n">255</span>, <span class="n">255</span>, <span class="n">255</span>))
+        screen.<span class="f">show</span>()
+        window.<span class="f">wait_frame</span>(<span class="n">60</span>)
+    <span class="k">end</span>
+<span class="k">end</span></code></pre></div>
+<p>Many requests can run at once. <code>cancel()</code> stops one you don't need any more.</p>
+<p>For multiplayer games, programs can talk to each other directly with links. One program listens on a port, and the others connect to it:</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;net.jamo&quot;</span>
+<span class="k">extern</span> <span class="s">&quot;kernel32.dll&quot;</span> <span class="k">func</span> <span class="f">Sleep</span>(milliseconds: i32)
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> net = <span class="f">start_net</span>()
+    <span class="k">var</span> host = net.<span class="f">listen_here</span>(<span class="n">5000</span>)
+    <span class="k">var</span> player = net.<span class="f">connect</span>(<span class="s">&quot;localhost&quot;</span>, <span class="n">5000</span>)
+    player.<span class="f">send</span>(<span class="s">&quot;hello from player 1&quot;</span>)
+    <span class="k">var</span> players: [<span class="t">Link</span>] = []
+    <span class="k">var</span> waiting = <span class="k">true</span>
+    <span class="k">while</span> waiting
+        <span class="k">for</span> link <span class="k">in</span> host.<span class="f">new_links</span>()
+            players.<span class="f">add</span>(link)
+        <span class="k">end</span>
+        player.<span class="f">messages</span>()
+        <span class="k">for</span> link <span class="k">in</span> players
+            <span class="k">for</span> message <span class="k">in</span> link.<span class="f">messages</span>()
+                <span class="f">print</span>(f<span class="s">&quot;The host got: {message}&quot;</span>)
+                waiting = <span class="k">false</span>
+            <span class="k">end</span>
+        <span class="k">end</span>
+        <span class="f">Sleep</span>(<span class="n">16</span>)
+    <span class="k">end</span>
+<span class="k">end</span></code></pre></div>
+<p>Each <code>send(text)</code> arrives as one whole message, in order, from <code>messages()</code>, which you call once a frame. <code>listen(port)</code> lets other PCs connect, and Windows may ask whether to let the program through its firewall. <code>listen_here(port)</code> only takes programs on the same PC. When the other side goes away, <code>is_open()</code> turns false and <code>problem()</code> says why.</p>
+<p><strong>Jamo programs have the same power as any other Windows program.</strong> They can read and change your files and reach the internet. Only run programs you trust, the same as with any <code>.exe</code>.</p>
+<h2 id="19-math-and-random-numbers">19. Math and random numbers</h2>
+<p><code>use &quot;math.jamo&quot;</code> has square roots, angles, rounding and random numbers.</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;math.jamo&quot;</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="f">print</span>(<span class="f">sqrt</span>(<span class="n">16.0</span>))
+    <span class="f">print</span>(<span class="f">round</span>(<span class="n">2.5</span>))
+    <span class="f">print</span>(<span class="f">floor</span>(-<span class="n">1.5</span>))
+    <span class="f">print</span>(<span class="f">clamp_int</span>(<span class="n">150</span>, <span class="n">0</span>, <span class="n">100</span>))
+    <span class="f">print</span>(<span class="f">max</span>(<span class="n">1.5</span>, <span class="n">4.0</span>))
+    <span class="f">random_seed</span>(<span class="n">7</span>)
+    <span class="k">var</span> roll = <span class="f">random_int</span>(<span class="n">1</span>, <span class="n">6</span>)
+    <span class="f">random_seed</span>(<span class="n">7</span>)
+    <span class="f">print</span>(<span class="f">random_int</span>(<span class="n">1</span>, <span class="n">6</span>) == roll)
+    <span class="k">var</span> x = <span class="f">random_float</span>()
+    <span class="f">print</span>(x &gt;= <span class="n">0.0</span> <span class="k">and</span> x &lt; <span class="n">1.0</span>)
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>4.0
+3
+-2
+100
+4.0
+true
+true</pre></div>
+<p>The float tools are <code>sqrt</code>, <code>sin</code>, <code>cos</code> and <code>tan</code> (in radians), <code>atan2(y, x)</code>, <code>pow(base, power)</code>, <code>abs</code>, <code>pi()</code>, <code>min</code>, <code>max</code>, <code>clamp(value, low, high)</code> and <code>lerp(a, b, part)</code>, which goes <code>part</code> of the way from <code>a</code> to <code>b</code>. Ints have their own: <code>abs_int</code>, <code>min_int</code>, <code>max_int</code> and <code>clamp_int</code>. <code>floor</code>, <code>ceil</code> and <code>round</code> turn a float into an int, and <code>round</code> takes halves away from zero, so <code>round(-2.5)</code> is <code>-3</code>.</p>
+<p><code>random_int(low, high)</code> gives a whole number with both ends included, so <code>random_int(1, 6)</code> rolls a die. <code>random_float()</code> gives a float from 0.0 up to, but never reaching, 1.0. Each run starts from the clock, so the numbers change every time. <code>random_seed(n)</code> starts them over, and the same seed always gives the same numbers, which helps when testing a game. The numbers are fine for games, but not safe for passwords or anything secret.</p>
+<h2 id="20-time">20. Time</h2>
+<p><code>use &quot;time.jamo&quot;</code> tells the time, measures it, and waits.</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;time.jamo&quot;</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> today = <span class="f">now</span>()
+    <span class="f">print</span>(f<span class="s">&quot;Today is {today.weekday_name()}, {today.date_text()}, and it&#x27;s {today.time_text()}.&quot;</span>)
+    <span class="k">var</span> start = <span class="f">seconds_since_start</span>()
+    <span class="f">sleep</span>(<span class="n">0.5</span>)
+    <span class="f">print</span>(f<span class="s">&quot;That took {seconds_since_start() - start} seconds.&quot;</span>)
+<span class="k">end</span></code></pre></div>
+<p><code>seconds_since_start()</code> counts from when the program started, as a float with better than a microsecond's detail, and it never goes backward. <code>sleep(seconds)</code> waits, to about a millisecond, and <code>sleep_ms</code> and <code>time_ms()</code> do the same in whole milliseconds. <code>now()</code> gives a <code>DateTime</code> with <code>year</code>, <code>month</code>, <code>day</code>, <code>hour</code>, <code>minute</code>, <code>second</code>, <code>millisecond</code> and <code>weekday</code>, which is 0 for Sunday up to 6 for Saturday. Its <code>date_text()</code> looks like <code>2026-11-03</code>, <code>time_text()</code> like <code>09:05:30</code>, and <code>weekday_name()</code> like <code>Tuesday</code>.</p>
+<h2 id="21-text-tools">21. Text tools</h2>
+<p><code>use &quot;text.jamo&quot;</code> splits, searches and changes text, and sorts arrays.</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;text.jamo&quot;</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> fruit = <span class="f">split</span>(<span class="f">trim</span>(<span class="s">&quot;  apples, pears,plums  &quot;</span>), <span class="s">&quot;,&quot;</span>)
+    <span class="k">for</span> i <span class="k">in</span> <span class="n">0</span>..<span class="f">len</span>(fruit)
+        fruit[i] = <span class="f">trim</span>(fruit[i])
+    <span class="k">end</span>
+    <span class="f">sort_strings</span>(fruit)
+    <span class="f">print</span>(<span class="f">join</span>(fruit, <span class="s">&quot; + &quot;</span>))
+    <span class="f">print</span>(<span class="f">find</span>(<span class="s">&quot;banana&quot;</span>, <span class="s">&quot;nan&quot;</span>))
+    <span class="f">print</span>(<span class="f">contains</span>(<span class="s">&quot;banana&quot;</span>, <span class="s">&quot;x&quot;</span>))
+    <span class="f">print</span>(<span class="f">replace</span>(<span class="s">&quot;a-b-c&quot;</span>, <span class="s">&quot;-&quot;</span>, <span class="s">&quot;/&quot;</span>))
+    <span class="f">print</span>(<span class="f">upper</span>(<span class="s">&quot;Shout&quot;</span>))
+    <span class="f">print</span>(<span class="f">slice</span>(<span class="s">&quot;hello&quot;</span>, <span class="n">1</span>, <span class="n">4</span>))
+    <span class="f">print</span>(<span class="f">repeat</span>(<span class="s">&quot;ab&quot;</span>, <span class="n">3</span>))
+    <span class="k">var</span> scores = [<span class="n">30</span>, <span class="n">10</span>, <span class="n">20</span>]
+    <span class="f">sort_ints</span>(scores)
+    <span class="f">reverse_ints</span>(scores)
+    <span class="f">print</span>(scores)
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>apples + pears + plums
+2
+false
+a/b/c
+SHOUT
+ell
+ababab
+[30, 20, 10]</pre></div>
+<p>The text tools are <code>split(text, by)</code>, <code>find(text, part)</code>, which gives -1 when it isn't there, <code>contains</code>, <code>starts_with</code>, <code>ends_with</code>, <code>slice(text, from, to)</code>, which goes up to but not including <code>to</code>, <code>replace(text, old, new)</code>, <code>trim</code>, which takes spaces, tabs and line endings off both ends, <code>upper</code> and <code>lower</code>, which change English, accented, Greek and Cyrillic letters, <code>letter_count(text)</code> and <code>letters(text)</code>, which count and split whole letters instead of bytes, <code>reverse_letters</code>, <code>join(parts, between)</code>, <code>repeat(text, times)</code>, <code>fixed(number, places)</code>, which writes a float with that many decimals, like <code>fixed(3.14159, 2)</code> for <code>3.14</code> (halves round up, the way you'd do it by hand), <code>commas(1234567)</code> for <code>1,234,567</code>, and <code>is_int(text)</code> and <code>is_float(text)</code>, which say whether <code>int(text)</code> and <code>float(text)</code> would work. Places count bytes from 0, like <code>text[i]</code>. Each gives back new text, and a place outside the text stops the program with a message saying why.</p>
+<p><code>sort_ints</code>, <code>sort_strings</code>, <code>reverse_ints</code> and <code>reverse_strings</code> change the array you give them, instead of making a new one. Text sorts by its bytes, so capitals come before small letters: <code>&quot;Zoo&quot;</code> before <code>&quot;apple&quot;</code>.</p>
+<h2 id="22-dictionaries-text-builders-and-bytes">22. Dictionaries, text builders and bytes</h2>
+<p><code>use &quot;dict.jamo&quot;</code> looks things up by name. A <code>Dict</code> maps text to ints, and a <code>TextDict</code> maps text to text:</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;dict.jamo&quot;</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> scores = <span class="f">new_dict</span>()
+    scores.<span class="f">set</span>(<span class="s">&quot;Sam&quot;</span>, <span class="n">120</span>)
+    scores.<span class="f">set</span>(<span class="s">&quot;Ava&quot;</span>, <span class="n">95</span>)
+    scores.<span class="f">set</span>(<span class="s">&quot;Sam&quot;</span>, <span class="n">130</span>)
+    <span class="f">print</span>(scores.<span class="f">get</span>(<span class="s">&quot;Sam&quot;</span>))
+    <span class="f">print</span>(scores.<span class="f">has</span>(<span class="s">&quot;Max&quot;</span>))
+    <span class="f">print</span>(scores.<span class="f">get_or</span>(<span class="s">&quot;Max&quot;</span>, <span class="n">0</span>))
+    <span class="f">print</span>(scores.<span class="f">size</span>())
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>130
+false
+0
+2</pre></div>
+<p><code>get</code> stops with an error when the key is missing, so use <code>has</code> or <code>get_or</code> when it might be. <code>remove</code> takes a key out, and <code>key_list()</code> gives every key.</p>
+<p><code>use &quot;builder.jamo&quot;</code> builds big text quickly. Joining with <code>+</code> copies everything each time, but a <code>TextBuilder</code> adds to one buffer:</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;builder.jamo&quot;</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> page = <span class="f">new_builder</span>()
+    <span class="k">for</span> i <span class="k">in</span> <span class="n">1</span>..<span class="n">4</span>
+        page.<span class="f">line</span>(f<span class="s">&quot;Line {i}&quot;</span>)
+    <span class="k">end</span>
+    page.<span class="f">add</span>(<span class="s">&quot;The end&quot;</span>)
+    <span class="f">print</span>(page.<span class="f">text</span>())
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>Line 1
+Line 2
+Line 3
+The end</pre></div>
+<p><code>use &quot;bytes.jamo&quot;</code> builds binary data, like a file format. Numbers go in little end first, and <code>set_u32</code> and the others change bytes already added, for sizes only known later. <code>save(path)</code> writes the file and <code>load_bytes(path)</code> reads one back.</p>
+<h2 id="23-making-a-whole-game">23. Making a whole game</h2>
+<p>The quickest start is <code>jamo new --game my_game</code>, which makes a folder with a small game already working: a square you move with the arrow keys, catching coins. Change it bit by bit from there.</p>
+<p>Here's a bigger one, made from the parts you've seen. Stars fall, you catch them, and three misses ends the game:</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;gfx.jamo&quot;</span>
+<span class="k">use</span> <span class="s">&quot;sound.jamo&quot;</span>
+<span class="k">use</span> <span class="s">&quot;math.jamo&quot;</span>
+
+<span class="k">const</span> <span class="t">WIDTH</span> = <span class="n">480</span>
+<span class="k">const</span> <span class="t">HEIGHT</span> = <span class="n">640</span>
+
+<span class="k">enum</span> <span class="t">Mode</span>
+    <span class="t">PLAYING</span>
+    <span class="t">OVER</span>
+<span class="k">end</span>
+
+<span class="k">struct</span> <span class="t">Star</span>
+    x: <span class="t">float</span>
+    y: <span class="t">float</span>
+    speed: <span class="t">float</span>
+<span class="k">end</span>
+
+<span class="k">struct</span> <span class="t">Game</span>
+    mode: <span class="t">Mode</span>
+    player_x: <span class="t">float</span>
+    stars: [<span class="t">Star</span>]
+    score: <span class="t">int</span>
+    missed: <span class="t">int</span>
+    next_star: <span class="t">float</span>
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="f">new_game</span>(): <span class="t">Game</span>
+    <span class="k">return</span> <span class="t">Game</span>{mode: <span class="t">Mode</span>.<span class="t">PLAYING</span>, player_x: <span class="n">220.0</span>, stars: [], score: <span class="n">0</span>, missed: <span class="n">0</span>, next_star: <span class="n">0.0</span>}
+<span class="k">end</span>
+
+<span class="c"># True when two rectangles overlap</span>
+<span class="k">func</span> <span class="f">overlap</span>(ax: <span class="t">float</span>, ay: <span class="t">float</span>, aw: <span class="t">float</span>, ah: <span class="t">float</span>, bx: <span class="t">float</span>, by: <span class="t">float</span>, bw: <span class="t">float</span>, bh: <span class="t">float</span>): <span class="t">bool</span>
+    <span class="k">return</span> ax &lt; bx + bw <span class="k">and</span> bx &lt; ax + aw <span class="k">and</span> ay &lt; by + bh <span class="k">and</span> by &lt; ay + ah
+<span class="k">end</span>
+
+<span class="c"># Moves everything on by one frame. Answers true when a star was caught, so main can play a sound</span>
+<span class="k">func</span> <span class="t">Game</span>.<span class="f">update</span>(window: <span class="t">Window</span>): <span class="t">bool</span>
+    <span class="k">if</span> window.<span class="f">key_down</span>(<span class="s">&quot;left&quot;</span>)
+        self.player_x -= <span class="n">6.0</span>
+    <span class="k">end</span>
+    <span class="k">if</span> window.<span class="f">key_down</span>(<span class="s">&quot;right&quot;</span>)
+        self.player_x += <span class="n">6.0</span>
+    <span class="k">end</span>
+    self.player_x = <span class="f">clamp</span>(self.player_x, <span class="n">0.0</span>, <span class="t">float</span>(<span class="t">WIDTH</span>) - <span class="n">40.0</span>)
+    self.next_star -= window.<span class="f">frame_time</span>()
+    <span class="k">if</span> self.next_star &lt;= <span class="n">0.0</span>
+        self.stars.<span class="f">add</span>(<span class="t">Star</span>{x: <span class="f">random_float</span>() * <span class="t">float</span>(<span class="t">WIDTH</span> - <span class="n">20</span>), y: -<span class="n">20.0</span>, speed: <span class="n">2.0</span> + <span class="f">random_float</span>() * <span class="n">3.0</span>})
+        self.next_star = <span class="n">0.6</span>
+    <span class="k">end</span>
+    <span class="k">var</span> caught = <span class="k">false</span>
+    <span class="k">var</span> still_falling: [<span class="t">Star</span>] = []
+    <span class="k">for</span> star <span class="k">in</span> self.stars
+        star.y += star.speed
+        <span class="k">if</span> <span class="f">overlap</span>(star.x, star.y, <span class="n">20.0</span>, <span class="n">20.0</span>, self.player_x, <span class="t">float</span>(<span class="t">HEIGHT</span>) - <span class="n">50.0</span>, <span class="n">40.0</span>, <span class="n">20.0</span>)
+            self.score += <span class="n">1</span>
+            caught = <span class="k">true</span>
+        <span class="k">elif</span> star.y &gt; <span class="t">float</span>(<span class="t">HEIGHT</span>)
+            self.missed += <span class="n">1</span>
+        <span class="k">else</span>
+            still_falling.<span class="f">add</span>(star)
+        <span class="k">end</span>
+    <span class="k">end</span>
+    self.stars = still_falling
+    <span class="k">if</span> self.missed &gt;= <span class="n">3</span>
+        self.mode = <span class="t">Mode</span>.<span class="t">OVER</span>
+    <span class="k">end</span>
+    <span class="k">return</span> caught
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="t">Game</span>.<span class="f">draw</span>(screen: <span class="t">Gfx</span>)
+    screen.<span class="f">clear</span>(<span class="f">rgb</span>(<span class="n">14</span>, <span class="n">16</span>, <span class="n">32</span>))
+    <span class="k">for</span> star <span class="k">in</span> self.stars
+        screen.<span class="f">rect</span>(star.x, star.y, <span class="n">20.0</span>, <span class="n">20.0</span>, <span class="f">rgb</span>(<span class="n">255</span>, <span class="n">220</span>, <span class="n">90</span>))
+    <span class="k">end</span>
+    screen.<span class="f">rect</span>(self.player_x, <span class="t">float</span>(<span class="t">HEIGHT</span>) - <span class="n">50.0</span>, <span class="n">40.0</span>, <span class="n">20.0</span>, <span class="f">rgb</span>(<span class="n">90</span>, <span class="n">200</span>, <span class="n">255</span>))
+    screen.<span class="f">text</span>(f<span class="s">&quot;Stars: {self.score}   Missed: {self.missed} of 3&quot;</span>, <span class="n">12.0</span>, <span class="n">12.0</span>, <span class="n">20.0</span>, <span class="f">rgb</span>(<span class="n">255</span>, <span class="n">255</span>, <span class="n">255</span>))
+    <span class="k">if</span> self.mode == <span class="t">Mode</span>.<span class="t">OVER</span>
+        screen.<span class="f">text</span>(<span class="s">&quot;Game over! Space to play again&quot;</span>, <span class="n">60.0</span>, <span class="n">300.0</span>, <span class="n">24.0</span>, <span class="f">rgb</span>(<span class="n">255</span>, <span class="n">120</span>, <span class="n">100</span>))
+    <span class="k">end</span>
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> window = <span class="f">open_window</span>(<span class="s">&quot;Catch the stars&quot;</span>, <span class="t">WIDTH</span>, <span class="t">HEIGHT</span>)
+    <span class="k">var</span> screen = <span class="f">start_gfx</span>(window)
+    <span class="k">var</span> speakers = <span class="f">start_sound</span>()
+    <span class="k">var</span> ding = <span class="f">tone</span>(<span class="n">880.0</span>, <span class="n">0.08</span>, <span class="s">&quot;triangle&quot;</span>)
+    <span class="k">var</span> game = <span class="f">new_game</span>()
+    <span class="k">while</span> window.<span class="f">is_open</span>()
+        <span class="k">match</span> game.mode
+            <span class="k">case</span> <span class="t">Mode</span>.<span class="t">PLAYING</span>
+                <span class="k">if</span> game.<span class="f">update</span>(window)
+                    speakers.<span class="f">play</span>(ding)
+                <span class="k">end</span>
+            <span class="k">case</span> <span class="t">Mode</span>.<span class="t">OVER</span>
+                <span class="k">if</span> window.<span class="f">key_pressed</span>(<span class="s">&quot;space&quot;</span>)
+                    game = <span class="f">new_game</span>()
+                <span class="k">end</span>
+        <span class="k">end</span>
+        speakers.<span class="f">update</span>()
+        game.<span class="f">draw</span>(screen)
+        screen.<span class="f">show</span>()
+        window.<span class="f">wait_frame</span>(<span class="n">60</span>)
+    <span class="k">end</span>
+    speakers.<span class="f">close</span>()
+<span class="k">end</span></code></pre></div>
+<p>A few ideas hold it together, and they work for most small games:</p>
+<ul><li><strong>Everything the game keeps track of lives in one struct,</strong> here <code>Game</code>. <code>main</code> makes the struct and hands it to the functions that need it, so it's always clear what a function changes, and starting over is just <code>game = new_game()</code>. A variable outside functions (section 7) works too, for small things like a high score.</li><li><strong>An enum says what the game is doing,</strong> like <code>PLAYING</code> and <code>OVER</code>, and a <code>match</code> in the main loop does the right thing for each.</li><li><strong>Each frame updates, then draws.</strong> <code>update</code> moves things and says what happened, and <code>draw</code> only draws. Keeping them apart makes both easier to change.</li><li><strong>Things that come and go live in an array of structs.</strong> To take some away, build a new array of the ones that stay, like <code>still_falling</code>.</li><li>**<code>frame_time()</code> gives the seconds since the last frame,** which makes timers that count down in real time, like <code>next_star</code>.</li><li>**<code>overlap</code> is the usual way to tell if two things touch,** by checking their rectangles.</li></ul>
+<p>To pass the window, the screen or the sound to your own functions, you need their types. These are the ones the libraries give you:</p>
+<div class="table"><table><thead><tr><th>You get it from</th><th>Its type</th></tr></thead><tbody><tr><td><code>open_window</code></td><td><code>Window</code></td></tr><tr><td><code>start_gfx</code></td><td><code>Gfx</code></td></tr><tr><td><code>rgb</code> and <code>rgba</code></td><td><code>Color</code></td></tr><tr><td><code>screen.load_image</code></td><td><code>Image</code></td></tr><tr><td><code>start_sound</code></td><td><code>Sound</code></td></tr><tr><td><code>tone</code> and <code>load_sound</code></td><td><code>Clip</code></td></tr><tr><td><code>speakers.play</code> and <code>play_loop</code></td><td><code>Voice</code></td></tr><tr><td><code>start_ui</code></td><td><code>Ui</code></td></tr><tr><td><code>start_3d</code></td><td><code>G3d</code></td></tr><tr><td><code>vec3</code></td><td><code>Vec3</code></td></tr><tr><td><code>world.cube</code>, <code>sphere</code>, <code>plane</code>, <code>mesh</code> and <code>load_obj</code></td><td><code>Mesh</code></td></tr><tr><td><code>world.load_texture</code></td><td><code>Texture</code></td></tr><tr><td><code>start_net</code></td><td><code>Net</code></td></tr><tr><td><code>net.get</code> and <code>post</code>, and a request's <code>response()</code></td><td><code>Response</code></td></tr><tr><td><code>net.start_get</code> and <code>start_post</code></td><td><code>Request</code></td></tr><tr><td><code>net.listen</code> and <code>listen_here</code></td><td><code>Listener</code></td></tr><tr><td><code>net.connect</code>, and a listener's <code>new_links()</code></td><td><code>Link</code>, and <code>[Link]</code></td></tr><tr><td><code>now</code></td><td><code>DateTime</code></td></tr><tr><td><code>new_dict</code>, <code>new_text_dict</code>, <code>new_builder</code> and <code>new_bytes</code></td><td><code>Dict</code>, <code>TextDict</code>, <code>TextBuilder</code> and <code>Bytes</code></td></tr><tr><td><code>new_map&lt;K, V&gt;</code></td><td><code>Map&lt;K, V&gt;</code></td></tr><tr><td><code>vec2</code> and <code>vec2_from_angle</code></td><td><code>Vec2</code></td></tr><tr><td><code>new_grid&lt;T&gt;</code>, and a grid's <code>neighbours</code></td><td><code>Grid&lt;T&gt;</code>, and <code>[Cell]</code></td></tr><tr><td><code>new_timer</code> and <code>new_cooldown</code></td><td><code>Timer</code> and <code>Cooldown</code></td></tr></tbody></table></div>
+<p><strong>Try it:</strong> give the player three lives and show them as small squares in a corner.</p>
+<h2 id="24-sharing-what-you-make">24. Sharing what you make</h2>
+<p>A Jamo program is one <code>.exe</code> that runs on any 64-bit Windows 10 or 11 PC, with nothing to install. To share a game:</p>
+<ol><li>Build it with <code>jamo build --window my_game/main.jamo</code>. That makes a window program with no console window behind it.</li><li>Send the <code>.exe</code>, along with any PNG, WAV or other files it loads, in the same folder. Zipping the folder keeps them together.</li></ol>
+<p>When someone downloads an <code>.exe</code> from the internet, Windows may show "Windows protected your PC", because it doesn't know who made it. That happens to any program that isn't signed with a paid certificate, not just Jamo ones. They can click "More info", then "Run anyway". It's worth telling friends that up front, so it doesn't worry them.</p>
+<h3 id="sharing-a-library-and-using-other-people-s">Sharing a library, and using other people's</h3>
+<p><code>jamo get someone/project</code> downloads a library from a public GitHub project into a <code>packages</code> folder beside where you run it, and says the <code>use</code> line to write:</p>
+<pre class="plain">jamo get sam/shapes
+Got 2 files from sam/shapes into packages/shapes
+Use it with: use &quot;packages/shapes/shapes.jamo&quot;</pre>
+<p>To share a library of your own, put its <code>.jamo</code> files in a public GitHub project and add a file called <code>jamo-package.txt</code> that lists them, one name per line (lines starting with <code>#</code> are notes). The first file listed is the one people <code>use</code>. A project with just one file can skip the list if the file has the project's name, like <code>shapes.jamo</code> in <code>shapes</code>. The files can <code>use</code> each other by name, since they land in the same folder.</p>
+<p><code>jamo get</code> only saves plain <code>.jamo</code> file names into the package's own folder, and saves nothing unless every file downloads. Read code before you run it, the same as any code from the internet.</p>
+<h2 id="25-lists-files-json-the-console-logs-and-tests">25. Lists, files, JSON, the console, logs and tests</h2>
+<p>These come with Jamo too. Each is one <code>use</code> line away.</p>
+<p><code>list.jamo</code> finds, puts in and takes out items. These came first, so they come in an int and a string version:</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;list.jamo&quot;</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> scores = [<span class="n">30</span>, <span class="n">10</span>, <span class="n">20</span>]
+    <span class="f">print</span>(<span class="f">contains_int</span>(scores, <span class="n">10</span>))
+    <span class="f">print</span>(<span class="f">index_of_int</span>(scores, <span class="n">20</span>))
+    <span class="f">insert_int</span>(scores, <span class="n">0</span>, <span class="n">99</span>)
+    <span class="f">print</span>(<span class="f">remove_int</span>(scores, <span class="n">1</span>))
+    <span class="f">print</span>(scores)
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>true
+2
+30
+[99, 10, 20]</pre></div>
+<p>And these work on every kind of array, since they're generics (section 26). <code>pick</code> and <code>shuffle</code> are in <code>math.jamo</code>, next to the other random things:</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;list.jamo&quot;</span>
+<span class="k">use</span> <span class="s">&quot;math.jamo&quot;</span>
+
+<span class="k">enum</span> <span class="t">Fruit</span>
+    <span class="t">APPLE</span>
+    <span class="t">PEAR</span>
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> basket = [<span class="t">Fruit</span>.<span class="t">PEAR</span>, <span class="t">Fruit</span>.<span class="t">APPLE</span>, <span class="t">Fruit</span>.<span class="t">PEAR</span>]
+    <span class="f">print</span>(<span class="f">has_item</span>(basket, <span class="t">Fruit</span>.<span class="t">APPLE</span>))
+    <span class="f">print</span>(<span class="f">find_item</span>(basket, <span class="t">Fruit</span>.<span class="t">APPLE</span>))
+    <span class="f">print</span>(<span class="f">count_item</span>(basket, <span class="t">Fruit</span>.<span class="t">PEAR</span>))
+    <span class="f">print</span>(<span class="f">reversed</span>([<span class="n">1.5</span>, <span class="n">2.5</span>, <span class="n">3.5</span>]))
+    <span class="f">print</span>(<span class="f">last_item</span>([<span class="s">&quot;a&quot;</span>, <span class="s">&quot;b&quot;</span>, <span class="s">&quot;c&quot;</span>]))
+    <span class="k">var</span> deck = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>]
+    <span class="f">shuffle</span>(deck)
+    <span class="f">print</span>(<span class="f">len</span>(deck))
+    <span class="f">print</span>(<span class="f">has_item</span>(deck, <span class="f">pick</span>(deck)))
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>true
+1
+2
+[3.5, 2.5, 1.5]
+c
+4
+true</pre></div>
+<p><code>swap_items(items, a, b)</code> swaps two places too.</p>
+<p>To sort an array of anything, give each item a key: a second array the same length. <code>sort_by</code> sorts both arrays by int keys, <code>sort_by_float</code> by float keys and <code>sort_by_text</code> by text keys, from smallest to largest. Items with equal keys stay in the order they were in. <code>sort_floats</code> sorts an array of floats.</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;list.jamo&quot;</span>
+
+<span class="k">struct</span> <span class="t">Racer</span>
+    name: <span class="t">string</span>
+    time: <span class="t">float</span>
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> racers = [<span class="t">Racer</span>{name: <span class="s">&quot;Mo&quot;</span>, time: <span class="n">12.5</span>}, <span class="t">Racer</span>{name: <span class="s">&quot;Liv&quot;</span>, time: <span class="n">11.25</span>}, <span class="t">Racer</span>{name: <span class="s">&quot;Sam&quot;</span>, time: <span class="n">12.5</span>}]
+    <span class="k">var</span> times: [<span class="t">float</span>] = []
+    <span class="k">for</span> r <span class="k">in</span> racers
+        times.<span class="f">add</span>(r.time)
+    <span class="k">end</span>
+    <span class="f">sort_by_float</span>(racers, times)
+    <span class="k">for</span> r <span class="k">in</span> racers
+        <span class="f">print</span>(f<span class="s">&quot;{r.name} {r.time}&quot;</span>)
+    <span class="k">end</span>
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>Liv 11.25
+Mo 12.5
+Sam 12.5</pre></div>
+<p><code>files.jamo</code> works with folders: <code>make_folder</code>, <code>list_files</code>, <code>is_folder</code>, <code>file_size</code>, <code>copy_file</code>, <code>move_file</code>, <code>delete_file</code> and <code>delete_folder</code>, and paths: <code>path_join</code>, <code>path_name</code>, <code>path_folder</code>, <code>path_ending</code> and <code>current_folder</code>. The ones that change things answer <code>true</code> when they worked, so a program can carry on when one doesn't:</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;files.jamo&quot;</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="f">make_folder</span>(<span class="s">&quot;saves&quot;</span>)
+    <span class="f">write_file</span>(<span class="f">path_join</span>(<span class="s">&quot;saves&quot;</span>, <span class="s">&quot;slot1.txt&quot;</span>), <span class="s">&quot;level 3&quot;</span>)
+    <span class="f">print</span>(<span class="f">list_files</span>(<span class="s">&quot;saves&quot;</span>))
+    <span class="f">print</span>(<span class="f">file_size</span>(<span class="s">&quot;saves\\slot1.txt&quot;</span>))
+    <span class="f">print</span>(<span class="f">path_ending</span>(<span class="s">&quot;saves\\slot1.txt&quot;</span>))
+    <span class="f">print</span>(<span class="f">delete_file</span>(<span class="s">&quot;saves\\nothing.txt&quot;</span>))
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>[&quot;slot1.txt&quot;]
+7
+.txt
+false</pre></div>
+<p><code>json.jamo</code> reads and writes JSON, which is handy for save files. <code>parse_json</code> never stops the program: when the text isn't JSON, its <code>error</code> says what's wrong and on which line:</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;json.jamo&quot;</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> save = <span class="f">json_object</span>()
+    save.<span class="f">set</span>(<span class="s">&quot;name&quot;</span>, <span class="f">json_text</span>(<span class="s">&quot;Sam&quot;</span>))
+    save.<span class="f">set</span>(<span class="s">&quot;level&quot;</span>, <span class="f">json_int</span>(<span class="n">3</span>))
+    <span class="k">var</span> text = <span class="f">to_json</span>(save)
+    <span class="f">print</span>(text)
+    <span class="k">var</span> loaded = <span class="f">parse_json</span>(text)
+    <span class="f">print</span>(loaded.<span class="f">get</span>(<span class="s">&quot;level&quot;</span>).<span class="f">as_int</span>() + <span class="n">1</span>)
+    <span class="f">print</span>(<span class="f">parse_json</span>(<span class="s">&quot;{oops}&quot;</span>).error)
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>{&quot;name&quot;:&quot;Sam&quot;,&quot;level&quot;:3}
+4
+line 1: an object&#x27;s keys must be text in double quotes.</pre></div>
+<p>A value's <code>kind</code> says what it is: <code>JsonKind.NULL</code>, <code>BOOL</code>, <code>NUMBER</code>, <code>TEXT</code>, <code>LIST</code> or <code>OBJECT</code>. Make values with <code>json_null</code>, <code>json_bool</code>, <code>json_number</code>, <code>json_int</code>, <code>json_text</code>, <code>json_list</code> and <code>json_object</code>, read them with <code>get(key)</code>, <code>at(place)</code>, <code>size()</code>, <code>has(key)</code> and <code>as_int()</code>, or the fields <code>truth</code>, <code>number</code> and <code>text</code>. <code>to_json_pretty</code> writes one item a line, for files people may read.</p>
+<p><code>term.jamo</code> dresses up console programs: <code>colored(text, &quot;green&quot;)</code>, <code>bold(text)</code>, <code>clear_screen()</code>, <code>pad_left</code>, <code>pad_right</code>, <code>table(rows)</code>, <code>progress_bar(done, total, width)</code> and <code>menu(title, options)</code>, which asks until a number is picked:</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;term.jamo&quot;</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="f">print</span>(<span class="f">table</span>([[<span class="s">&quot;Name&quot;</span>, <span class="s">&quot;Score&quot;</span>], [<span class="s">&quot;Sam&quot;</span>, <span class="s">&quot;120&quot;</span>], [<span class="s">&quot;Ava&quot;</span>, <span class="s">&quot;95&quot;</span>]]))
+    <span class="f">print</span>(<span class="f">progress_bar</span>(<span class="n">3</span>, <span class="n">4</span>, <span class="n">8</span>))
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>Name  Score
+----  -----
+Sam   120
+Ava   95
+[######--] 75%</pre></div>
+<p><code>log.jamo</code> writes messages with the time and a level, to the screen and to a file that's added to, never replaced. Only the levels from <code>set_level</code> up are kept, <code>info</code> at first:</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;log.jamo&quot;</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> log = <span class="f">new_log</span>(<span class="s">&quot;game.log&quot;</span>)
+    log.<span class="f">info</span>(<span class="s">&quot;Level 2 started&quot;</span>)
+    log.<span class="f">debug</span>(<span class="s">&quot;Only shown after set_level(\&quot;debug\&quot;)&quot;</span>)
+    log.<span class="f">warn</span>(<span class="s">&quot;Low on health&quot;</span>)
+<span class="k">end</span></code></pre></div>
+<p><code>test.jamo</code> checks your own code. <code>finish</code> shows a summary, and ends with exit code 1 if anything failed:</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;test.jamo&quot;</span>
+
+<span class="k">func</span> <span class="f">add</span>(a: <span class="t">int</span>, b: <span class="t">int</span>): <span class="t">int</span>
+    <span class="k">return</span> a + b
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> t = <span class="f">new_tests</span>()
+    t.<span class="f">equal_int</span>(<span class="s">&quot;adding&quot;</span>, <span class="f">add</span>(<span class="n">2</span>, <span class="n">3</span>), <span class="n">5</span>)
+    t.<span class="f">check</span>(<span class="s">&quot;adding zero&quot;</span>, <span class="f">add</span>(<span class="n">4</span>, <span class="n">0</span>) == <span class="n">4</span>)
+    t.<span class="f">finish</span>()
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>All 2 checks passed.</pre></div>
+<h2 id="26-generics-one-function-for-many-types">26. Generics: one function for many types</h2>
+<p>A function that works the same for any type can say so with a name in <code>&lt; &gt;</code>, usually <code>T</code>. Jamo works out what <code>T</code> is from the inputs:</p>
+<div class="code"><pre><code><span class="k">func</span> first&lt;<span class="t">T</span>&gt;(items: [<span class="t">T</span>]): <span class="t">T</span>
+    <span class="k">return</span> items[<span class="n">0</span>]
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="f">print</span>(<span class="f">first</span>([<span class="n">3</span>, <span class="n">1</span>, <span class="n">2</span>]))
+    <span class="f">print</span>(<span class="f">first</span>([<span class="s">&quot;apple&quot;</span>, <span class="s">&quot;pear&quot;</span>]))
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>3
+apple</pre></div>
+<p>Behind the scenes Jamo makes a copy of <code>first</code> for ints and another for strings, so generics run as fast as functions written out by hand. The types are still checked: <code>first(5)</code> is an error, since 5 isn't an array.</p>
+<p>Structs can have types too. Their methods name the same types after the struct's name:</p>
+<div class="code"><pre><code><span class="k">struct</span> <span class="t">Pair</span>&lt;<span class="t">A</span>, <span class="t">B</span>&gt;
+    left: <span class="t">A</span>
+    right: <span class="t">B</span>
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="t">Pair</span>&lt;<span class="t">A</span>, <span class="t">B</span>&gt;.<span class="f">swap</span>(): <span class="t">Pair</span>&lt;<span class="t">B</span>, <span class="t">A</span>&gt;
+    <span class="k">return</span> <span class="t">Pair</span>&lt;<span class="t">B</span>, <span class="t">A</span>&gt;{left: self.right, right: self.left}
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> p = <span class="t">Pair</span>&lt;<span class="t">string</span>, <span class="t">int</span>&gt;{left: <span class="s">&quot;score&quot;</span>, right: <span class="n">120</span>}
+    <span class="f">print</span>(p)
+    <span class="f">print</span>(p.<span class="f">swap</span>().left)
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>Pair&lt;string, int&gt;{left: &quot;score&quot;, right: 120}
+120</pre></div>
+<p>When the inputs don't show a type, give it in <code>&lt; &gt;</code> after the name, like <code>new_map&lt;string, int&gt;()</code> below.</p>
+<p><code>use &quot;map.jamo&quot;</code> gives <code>Map&lt;K, V&gt;</code>, which looks things up by any key: ints, strings, bools or enums. The values can be anything:</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;map.jamo&quot;</span>
+
+<span class="k">struct</span> <span class="t">Player</span>
+    name: <span class="t">string</span>
+    lives: <span class="t">int</span>
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> players = new_map&lt;<span class="t">int</span>, <span class="t">Player</span>&gt;()
+    players.<span class="f">set</span>(<span class="n">7</span>, <span class="t">Player</span>{name: <span class="s">&quot;Sam&quot;</span>, lives: <span class="n">3</span>})
+    players.<span class="f">set</span>(<span class="n">9</span>, <span class="t">Player</span>{name: <span class="s">&quot;Ava&quot;</span>, lives: <span class="n">2</span>})
+    players.<span class="f">get</span>(<span class="n">7</span>).lives -= <span class="n">1</span>
+    <span class="f">print</span>(players.<span class="f">get</span>(<span class="n">7</span>))
+    <span class="f">print</span>(players.<span class="f">has</span>(<span class="n">8</span>))
+    <span class="f">print</span>(players.<span class="f">size</span>())
+    <span class="k">var</span> counts = new_map&lt;<span class="t">string</span>, <span class="t">int</span>&gt;()
+    <span class="k">for</span> word <span class="k">in</span> [<span class="s">&quot;a&quot;</span>, <span class="s">&quot;b&quot;</span>, <span class="s">&quot;a&quot;</span>]
+        counts.<span class="f">set</span>(word, counts.<span class="f">get_or</span>(word, <span class="n">0</span>) + <span class="n">1</span>)
+    <span class="k">end</span>
+    <span class="f">print</span>(counts.<span class="f">get</span>(<span class="s">&quot;a&quot;</span>))
+    <span class="f">print</span>(counts.<span class="f">key_list</span>())
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>Player{name: &quot;Sam&quot;, lives: 2}
+false
+2
+2
+[&quot;a&quot;, &quot;b&quot;]</pre></div>
+<p>A <code>Map</code> has the same <code>get</code>, <code>get_or</code>, <code>has</code>, <code>remove</code>, <code>size</code> and <code>key_list</code> as a <code>Dict</code>, and <code>value_list</code> too. <code>hash_of(key)</code> gives the number a <code>Map</code> uses to place a key, if you build a table of your own.</p>
+<p>One thing to watch: after a name, a <code>&lt;</code> whose matching <code>&gt;</code> comes straight before <code>(</code> reads as types. So <code>both(a &lt; b, c &gt; (d))</code> reads as a call to <code>a&lt;b, c&gt;</code>. Write <code>c &gt; d</code> without the brackets, and it's a comparison again.</p>
+<p>Try it: write <code>func last_or&lt;T&gt;(items: [T], fallback: T): T</code> that gives the last item, or <code>fallback</code> when the array is empty, and call it with ints and with strings.</p>
+<h2 id="27-game-helpers-points-grids-and-timers">27. Game helpers: points, grids and timers</h2>
+<p><code>use &quot;vec.jamo&quot;</code> gives <code>Vec2</code>, an x and a y, for places, speeds and directions. Each method gives back a new one:</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;vec.jamo&quot;</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> place = <span class="f">vec2</span>(<span class="n">10.0</span>, <span class="n">20.0</span>)
+    <span class="k">var</span> speed = <span class="f">vec2</span>(<span class="n">3.0</span>, <span class="n">4.0</span>)
+    place = place.<span class="f">plus</span>(speed.<span class="f">times</span>(<span class="n">2.0</span>))
+    <span class="f">print</span>(place)
+    <span class="f">print</span>(speed.<span class="f">length</span>())
+    <span class="f">print</span>(speed.<span class="f">normalized</span>())
+    <span class="f">print</span>(place.<span class="f">distance</span>(<span class="f">vec2</span>(<span class="n">10.0</span>, <span class="n">20.0</span>)))
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>Vec2{x: 16.0, y: 28.0}
+5.0
+Vec2{x: 0.6, y: 0.8}
+10.0</pre></div>
+<p><code>minus</code>, <code>dot</code>, <code>angle</code>, <code>rotated</code>, <code>lerp_to</code> and <code>limited</code> (for a top speed) are there too, and <code>vec2_from_angle(angle, length)</code> makes a direction from an angle.</p>
+<p><code>use &quot;grid.jamo&quot;</code> gives <code>Grid&lt;T&gt;</code>, a board of any type, for tile maps, mazes and puzzles. Places count from 0, with x going right and y going down:</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;grid.jamo&quot;</span>
+
+<span class="k">enum</span> <span class="t">Tile</span>
+    <span class="t">FLOOR</span>
+    <span class="t">WALL</span>
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> map = new_grid&lt;<span class="t">Tile</span>&gt;(<span class="n">5</span>, <span class="n">3</span>, <span class="t">Tile</span>.<span class="t">FLOOR</span>)
+    <span class="k">for</span> x <span class="k">in</span> <span class="n">0</span>..<span class="n">5</span>
+        map.<span class="f">set</span>(x, <span class="n">0</span>, <span class="t">Tile</span>.<span class="t">WALL</span>)
+    <span class="k">end</span>
+    <span class="f">print</span>(map.<span class="f">get</span>(<span class="n">2</span>, <span class="n">0</span>))
+    <span class="f">print</span>(map.<span class="f">count</span>(<span class="t">Tile</span>.<span class="t">WALL</span>))
+    <span class="f">print</span>(map.<span class="f">inside</span>(<span class="n">5</span>, <span class="n">1</span>))
+    <span class="f">print</span>(map.<span class="f">get_or</span>(<span class="n">9</span>, <span class="n">9</span>, <span class="t">Tile</span>.<span class="t">WALL</span>))
+    <span class="f">print</span>(<span class="f">len</span>(map.<span class="f">neighbours</span>(<span class="n">0</span>, <span class="n">2</span>, <span class="k">false</span>)))
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>Tile.WALL
+5
+false
+Tile.WALL
+2</pre></div>
+<p><code>get</code> stops with an error that says the grid's size when a place is off the edge, so use <code>inside</code> or <code>get_or</code> when it might be. <code>neighbours(x, y, diagonals)</code> gives the <code>Cell</code>s next to a place, <code>fill</code> sets every cell, and <code>copy</code> makes a new grid.</p>
+<p><code>use &quot;timer.jamo&quot;</code> gives a <code>Timer</code>, which fires every so many seconds, and a <code>Cooldown</code>, which needs a rest between uses:</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;timer.jamo&quot;</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> gun = <span class="f">new_cooldown</span>(<span class="n">0.3</span>)
+    <span class="f">print</span>(gun.<span class="f">try_use_at</span>(<span class="n">1.0</span>))
+    <span class="f">print</span>(gun.<span class="f">try_use_at</span>(<span class="n">1.1</span>))
+    <span class="f">print</span>(gun.<span class="f">try_use_at</span>(<span class="n">1.4</span>))
+    <span class="k">var</span> spawn = <span class="f">new_timer_at</span>(<span class="n">2.0</span>, <span class="n">0.0</span>)
+    <span class="f">print</span>(spawn.<span class="f">ready_at</span>(<span class="n">1.0</span>))
+    <span class="f">print</span>(spawn.<span class="f">ready_at</span>(<span class="n">2.0</span>))
+    <span class="f">print</span>(spawn.<span class="f">ready_at</span>(<span class="n">2.5</span>))
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>true
+false
+true
+false
+true
+false</pre></div>
+<p>The <code>_at</code> versions take the time, for a game with its own clock that can pause. Without <code>_at</code>, like <code>gun.try_use()</code> and <code>spawn.ready()</code>, they use the real time from <code>seconds_since_start()</code>.</p>
+<p>Try it: make a 10 by 10 <code>Grid&lt;bool&gt;</code>, set a few cells to <code>true</code>, and print how many of a cell's 8 neighbours are <code>true</code>, the first step of a Minesweeper.</p>
+<h2 id="28-when-things-go-wrong-try-and-catch">28. When things go wrong: try and catch</h2>
+<p>A run error, like a bad number, a missing file or going past the end of an array, stops the program. Put the code that might go wrong inside <code>try</code>, and say what to do instead after <code>catch</code>:</p>
+<div class="code"><pre><code><span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> typed = [<span class="s">&quot;12&quot;</span>, <span class="s">&quot;twelve&quot;</span>, <span class="s">&quot;7&quot;</span>]
+    <span class="k">var</span> total = <span class="n">0</span>
+    <span class="k">for</span> text <span class="k">in</span> typed
+        <span class="k">try</span>
+            total += <span class="t">int</span>(text)
+        <span class="k">catch</span> problem
+            <span class="f">print</span>(<span class="s">&quot;Skipped: &quot;</span> + problem)
+        <span class="k">end</span>
+    <span class="k">end</span>
+    <span class="f">print</span>(total)
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>Skipped: can&#x27;t turn &quot;twelve&quot; into an int
+19</pre></div>
+<ul><li>The name after <code>catch</code> holds the error's words as a string. Leave it out, with just <code>catch</code>, when you don't need them.</li><li>An error anywhere inside the <code>try</code>, even deep inside functions it calls, jumps straight to the <code>catch</code>. The rest of the <code>try</code> is skipped. With no error, the <code>catch</code> is skipped.</li><li><code>fail(&quot;words&quot;)</code> makes your own error, and a <code>try</code> catches it like any other. That's how a function says "I can't do this" and lets the code that called it decide what to do.</li><li><code>try</code> can go inside <code>try</code>. An error goes to the nearest <code>catch</code>, and an error inside a <code>catch</code> goes to the next one out.</li><li><code>return</code>, <code>break</code> and <code>continue</code> work inside both parts.</li><li>Running out of memory can't be caught, and neither can an error inside a function Windows calls back, like a window's message handler. Those still stop the program.</li></ul>
+<div class="code"><pre><code><span class="k">func</span> <span class="f">safe_divide</span>(a: <span class="t">int</span>, b: <span class="t">int</span>): <span class="t">int</span>
+    <span class="k">try</span>
+        <span class="k">return</span> a / b
+    <span class="k">catch</span>
+        <span class="k">return</span> <span class="n">0</span>
+    <span class="k">end</span>
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="f">check_age</span>(age: <span class="t">int</span>): <span class="t">int</span>
+    <span class="k">if</span> age &lt; <span class="n">0</span>
+        <span class="f">fail</span>(f<span class="s">&quot;an age can&#x27;t be {age}&quot;</span>)
+    <span class="k">end</span>
+    <span class="k">return</span> age
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="f">print</span>(<span class="f">safe_divide</span>(<span class="n">10</span>, <span class="n">2</span>))
+    <span class="f">print</span>(<span class="f">safe_divide</span>(<span class="n">10</span>, <span class="n">0</span>))
+    <span class="k">try</span>
+        <span class="f">print</span>(<span class="f">check_age</span>(<span class="n">30</span>))
+        <span class="f">print</span>(<span class="f">check_age</span>(-<span class="n">4</span>))
+    <span class="k">catch</span> problem
+        <span class="f">print</span>(problem)
+    <span class="k">end</span>
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>5
+0
+30
+an age can&#x27;t be -4</pre></div>
+<p>Try it: ask for numbers with <code>input()</code> until one is typed correctly, using <code>try</code> around <code>int(input())</code>.</p>
+<h2 id="29-functions-as-values">29. Functions as values</h2>
+<p>A function's name without <code>( )</code> is the function itself, as a value. It can go in a variable, an array or a struct, and be passed to another function, which calls it like any function. Its type is written <code>func(int, int): bool</code>: the inputs' types in <code>( )</code>, then <code>:</code> and the answer's type, or nothing after the <code>)</code> when it gives back nothing.</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;list.jamo&quot;</span>
+
+<span class="k">struct</span> <span class="t">Player</span>
+    name: <span class="t">string</span>
+    score: <span class="t">int</span>
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="f">by_score</span>(a: <span class="t">Player</span>, b: <span class="t">Player</span>): <span class="t">bool</span>
+    <span class="k">return</span> a.score &gt; b.score
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="f">double</span>(n: <span class="t">int</span>): <span class="t">int</span>
+    <span class="k">return</span> n * <span class="n">2</span>
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="f">apply</span>(change: <span class="k">func</span>(<span class="t">int</span>): <span class="t">int</span>, x: <span class="t">int</span>): <span class="t">int</span>
+    <span class="k">return</span> <span class="f">change</span>(x)
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> players = [<span class="t">Player</span>{name: <span class="s">&quot;Ana&quot;</span>, score: <span class="n">30</span>}, <span class="t">Player</span>{name: <span class="s">&quot;Bo&quot;</span>, score: <span class="n">70</span>}, <span class="t">Player</span>{name: <span class="s">&quot;Cy&quot;</span>, score: <span class="n">50</span>}]
+    <span class="f">sort_with</span>(players, by_score)
+    <span class="k">for</span> p <span class="k">in</span> players
+        <span class="f">print</span>(p.name)
+    <span class="k">end</span>
+    <span class="f">print</span>(<span class="f">apply</span>(double, <span class="n">21</span>))
+    <span class="k">var</span> steps: [<span class="k">func</span>(<span class="t">int</span>): <span class="t">int</span>] = [double, double]
+    <span class="k">var</span> n = <span class="n">5</span>
+    <span class="k">for</span> step <span class="k">in</span> steps
+        n = <span class="f">step</span>(n)
+    <span class="k">end</span>
+    <span class="f">print</span>(n)
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>Bo
+Cy
+Ana
+42
+20</pre></div>
+<ul><li><code>sort_with(items, before)</code> sorts any array with your own rule: <code>before(a, b)</code> says whether <code>a</code> comes first. <code>filtered(items, keep)</code> keeps the items where <code>keep</code> is true, and <code>mapped(items, change)</code> gives a new array of <code>change(item)</code> for each. All three are in <code>list.jamo</code>.</li><li>A struct can hold a function, and calling it looks like calling a method: with <code>on_click: func(int): int</code> in a <code>Button</code>, <code>button.on_click(3)</code> calls whatever function is in it. That's handy for buttons and game events.</li><li>A generic function can take functions too, like <code>func best&lt;T&gt;(items: [T], better: func(T, T): bool): T</code>, and its types are worked out from them.</li><li>Only named Jamo functions can be values. Methods, generic functions and <code>extern</code> Windows functions can't, so write a small function that calls one, and use that. Function values can't be compared with <code>==</code>, and printing one shows its type.</li></ul>
+<h3 id="functions-written-in-place">Functions written in place</h3>
+<p>A small function can be written right where it's needed: <code>func</code>, its inputs, then <code>=&gt;</code> and what it gives back. It can use the variables around it, and keeps their values from when it was made:</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;list.jamo&quot;</span>
+
+<span class="k">func</span> <span class="f">make_adder</span>(k: <span class="t">int</span>): <span class="k">func</span>(<span class="t">int</span>): <span class="t">int</span>
+    <span class="k">return</span> <span class="k">func</span>(x: <span class="t">int</span>): <span class="t">int</span> =&gt; x + k
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> limit = <span class="n">50</span>
+    <span class="k">var</span> prices = [<span class="n">10</span>, <span class="n">80</span>, <span class="n">45</span>, <span class="n">51</span>, <span class="n">3</span>]
+    <span class="f">print</span>(<span class="f">filtered</span>(prices, <span class="k">func</span>(p: <span class="t">int</span>): <span class="t">bool</span> =&gt; p &lt; limit))
+    <span class="k">var</span> add5 = <span class="f">make_adder</span>(<span class="n">5</span>)
+    <span class="f">print</span>(<span class="f">add5</span>(<span class="n">1</span>))
+    <span class="k">var</span> steps = [<span class="f">make_adder</span>(<span class="n">1</span>), <span class="f">make_adder</span>(<span class="n">10</span>)]
+    <span class="f">print</span>(steps[<span class="n">1</span>](<span class="n">2</span>))
+    <span class="k">var</span> say = <span class="k">func</span>(name: <span class="t">string</span>) =&gt; <span class="f">print_hello</span>(name)
+    <span class="f">say</span>(<span class="s">&quot;Sam&quot;</span>)
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="f">print_hello</span>(name: <span class="t">string</span>)
+    <span class="f">print</span>(<span class="s">&quot;Hello, &quot;</span> + name)
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>[10, 45, 3]
+6
+12
+Hello, Sam</pre></div>
+<ul><li>The answer's type after the <code>)</code> can be left out, and Jamo works it out from what's after <code>=&gt;</code>.</li><li>It keeps a copy of each variable it uses, made when the function is. Changing the variable afterwards doesn't change the function. Arrays and structs are shared as always, so adding to an array it uses works.</li><li>Any value holding a function can be called straight away, like <code>steps[1](2)</code> or <code>make_adder(5)(1)</code>.</li></ul>
+<p>For more than one expression, leave out <code>=&gt;</code> and write lines, then <code>end</code>. A function can also go inside another one, by name. Both keep copies of the variables around them, the same way:</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;list.jamo&quot;</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> limit = <span class="n">50</span>
+    <span class="k">func</span> <span class="f">cheap</span>(price: <span class="t">int</span>): <span class="t">bool</span>
+        <span class="k">if</span> price &lt; <span class="n">0</span>
+            <span class="k">return</span> <span class="k">false</span>
+        <span class="k">end</span>
+        <span class="k">return</span> price &lt; limit
+    <span class="k">end</span>
+    <span class="f">print</span>(<span class="f">filtered</span>([<span class="n">10</span>, <span class="n">80</span>, -<span class="n">5</span>, <span class="n">45</span>], cheap))
+    <span class="k">func</span> <span class="f">double</span>(n: <span class="t">int</span>): <span class="t">int</span> =&gt; n * <span class="n">2</span>
+    <span class="f">print</span>(<span class="f">double</span>(<span class="n">21</span>))
+    <span class="k">var</span> shout = <span class="k">func</span>(word: <span class="t">string</span>): <span class="t">string</span>
+        <span class="k">var</span> loud = word + <span class="s">&quot;!&quot;</span>
+        <span class="k">return</span> loud + loud
+    <span class="k">end</span>
+    <span class="f">print</span>(<span class="f">shout</span>(<span class="s">&quot;hey&quot;</span>))
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>[10, 45]
+42
+hey!hey!</pre></div>
+<ul><li>A function inside a function is made where it's written, like a variable, so it can't call itself. For that, write it outside.</li><li>It can't change the variables it copied. To share a value that changes, keep it in an array or a struct: adding to an array it uses works.</li></ul>
+<p>Try it: make an array of three functions that each change a number, and run a number through all of them in a loop.</p>
+<h2 id="30-maybe-there-maybe-not-and-giving-back-two-things">30. Maybe there, maybe not, and giving back two things</h2>
+<p><code>use &quot;maybe.jamo&quot;</code> helps when a function might not find anything, or needs to give back more than one value.</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;maybe.jamo&quot;</span>
+
+<span class="k">func</span> <span class="f">divide</span>(a: <span class="t">int</span>, b: <span class="t">int</span>): <span class="t">Maybe</span>&lt;<span class="t">int</span>&gt;
+    <span class="k">if</span> b == <span class="n">0</span>
+        <span class="k">return</span> none&lt;<span class="t">int</span>&gt;()
+    <span class="k">end</span>
+    <span class="k">return</span> <span class="f">some</span>(a / b)
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="f">min_and_max</span>(items: [<span class="t">int</span>]): <span class="t">Pair</span>&lt;<span class="t">int</span>, <span class="t">int</span>&gt;
+    <span class="k">var</span> low = items[<span class="n">0</span>]
+    <span class="k">var</span> high = items[<span class="n">0</span>]
+    <span class="k">for</span> n <span class="k">in</span> items
+        <span class="k">if</span> n &lt; low
+            low = n
+        <span class="k">end</span>
+        <span class="k">if</span> n &gt; high
+            high = n
+        <span class="k">end</span>
+    <span class="k">end</span>
+    <span class="k">return</span> <span class="f">pair</span>(low, high)
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> answer = <span class="f">divide</span>(<span class="n">10</span>, <span class="n">0</span>)
+    <span class="k">if</span> answer.<span class="f">has</span>()
+        <span class="f">print</span>(answer.<span class="f">get</span>())
+    <span class="k">else</span>
+        <span class="f">print</span>(<span class="s">&quot;can&#x27;t divide by 0&quot;</span>)
+    <span class="k">end</span>
+    <span class="f">print</span>(<span class="f">divide</span>(<span class="n">9</span>, <span class="n">3</span>).<span class="f">or_else</span>(<span class="n">0</span>))
+    <span class="k">var</span> spread = <span class="f">min_and_max</span>([<span class="n">4</span>, -<span class="n">2</span>, <span class="n">9</span>])
+    <span class="f">print</span>(f<span class="s">&quot;from {spread.first} to {spread.second}&quot;</span>)
+    <span class="f">print</span>(<span class="f">find_first</span>([<span class="n">3</span>, <span class="n">8</span>, <span class="n">11</span>], <span class="k">func</span>(n: <span class="t">int</span>): <span class="t">bool</span> =&gt; n &gt; <span class="n">5</span>).<span class="f">or_else</span>(-<span class="n">1</span>))
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>can&#x27;t divide by 0
+3
+from -2 to 9
+8</pre></div>
+<p><code>some(value)</code> holds a value and <code>none&lt;int&gt;()</code> holds nothing (its type has to be given). <code>has()</code> says which, <code>get()</code> gives the value (and stops with a clear error when there isn't one), and <code>or_else(fallback)</code> gives the value or the fallback. <code>find_first(items, keep)</code> gives the first item <code>keep</code> says yes to. <code>pair(a, b)</code> and <code>triple(a, b, c)</code> bundle values into a <code>Pair</code> or <code>Triple</code>, read with <code>.first</code>, <code>.second</code> and <code>.third</code>.</p>
+<h2 id="31-testing-with-jamo-test">31. Testing with jamo test</h2>
+<p>As a program grows, a change in one place can break something somewhere else. Tests catch that. Put them in a file whose name ends in <code>_test.jamo</code>, next to the code they check. Each test is a function whose name starts with <code>test_</code>, and it has no <code>main</code>:</p>
+<div class="code"><div class="file">score_test.jamo</div><pre><code><span class="k">use</span> <span class="s">&quot;test.jamo&quot;</span>
+
+<span class="k">func</span> <span class="f">points_for</span>(hits: <span class="t">int</span>): <span class="t">int</span>
+    <span class="k">return</span> hits * <span class="n">100</span>
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="f">test_points</span>()
+    <span class="f">expect_equal</span>(<span class="f">points_for</span>(<span class="n">3</span>), <span class="n">300</span>)
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="f">test_no_hits</span>()
+    <span class="f">expect_equal</span>(<span class="f">points_for</span>(<span class="n">0</span>), <span class="n">0</span>)
+<span class="k">end</span></code></pre></div>
+<p>Then type <code>jamo test</code>. It finds every <code>_test.jamo</code> file in the folder and the folders inside it, and runs each test as its own little program, so one that crashes can't stop the rest:</p>
+<div class="output"><div class="file">Output</div><pre>score_test.jamo
+  ok    test_points
+  ok    test_no_hits
+
+2 tests passed.</pre></div>
+<p>When a test fails, you see what went wrong and the line it happened on, along with anything the test printed:</p>
+<div class="output"><div class="file">Output</div><pre>  FAIL  test_points
+        Error: got 200, wanted 300
+            called from test_points, score_test.jamo line 8</pre></div>
+<p>The checks are <code>expect(ok)</code>, <code>expect_equal(got, want)</code> for whole numbers, <code>expect_text(got, want)</code> and <code>expect_near(got, want, close)</code> for floats. <code>jamo test some_folder</code> tests just that folder, and <code>jamo test score_test.jamo</code> just that file. Each test runs in its own file's folder, so it can read files that sit beside it.</p>
+<h2 id="32-interfaces-different-structs-in-one-list">32. Interfaces: different structs in one list</h2>
+<p>A game is full of different things that all need the same calls: every frame, each enemy, coin and bullet gets <code>update</code> and <code>draw</code>. An <code>interface</code> lists the functions they share, and then they can all go in one list:</p>
+<div class="code"><pre><code><span class="k">interface</span> <span class="t">Animal</span>
+    <span class="k">func</span> <span class="f">name</span>(): <span class="t">string</span>
+    <span class="k">func</span> <span class="f">sound</span>(): <span class="t">string</span>
+<span class="k">end</span>
+
+<span class="k">struct</span> <span class="t">Dog</span>
+    tricks: <span class="t">int</span>
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="t">Dog</span>.<span class="f">name</span>(): <span class="t">string</span>
+    <span class="k">return</span> <span class="s">&quot;dog&quot;</span>
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="t">Dog</span>.<span class="f">sound</span>(): <span class="t">string</span>
+    <span class="k">return</span> <span class="s">&quot;woof&quot;</span>
+<span class="k">end</span>
+
+<span class="k">struct</span> <span class="t">Cat</span>
+    lives: <span class="t">int</span>
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="t">Cat</span>.<span class="f">name</span>(): <span class="t">string</span>
+    <span class="k">return</span> <span class="s">&quot;cat&quot;</span>
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="t">Cat</span>.<span class="f">sound</span>(): <span class="t">string</span>
+    <span class="k">return</span> <span class="s">&quot;meow&quot;</span>
+<span class="k">end</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> pets: [<span class="t">Animal</span>] = [<span class="t">Dog</span>{tricks: <span class="n">3</span>}, <span class="t">Cat</span>{lives: <span class="n">9</span>}]
+    <span class="k">for</span> pet <span class="k">in</span> pets
+        <span class="f">print</span>(pet.<span class="f">name</span>() + <span class="s">&quot; says &quot;</span> + pet.<span class="f">sound</span>())
+    <span class="k">end</span>
+<span class="k">end</span></code></pre></div>
+<div class="output"><div class="file">Output</div><pre>dog says woof
+cat says meow</pre></div>
+<p>A struct doesn't have to say it's an <code>Animal</code>. If it has every function the interface lists, with the same inputs and answer, it fits, and Jamo turns it into one wherever an <code>Animal</code> is wanted: in a list, a variable, or a function's input. It's still the same struct underneath, so <code>pet.update(dt)</code> changes the real dog.</p>
+<p>If something's missing, Jamo says what:</p>
+<pre class="plain">Square can&#x27;t be a Shape, because it has no grow function.
+Shape needs grow to be func(float).</pre>
+<h2 id="33-finding-bugs-with-the-debugger">33. Finding bugs with the debugger</h2>
+<p>When a program does something strange, the debugger lets you stop it on any line and look inside: which function it's in, how it got there, and what every variable holds right then.</p>
+<p>In the console, type <code>jamo debug game.jamo</code>. It stops at the first line and waits for you:</p>
+<pre class="plain">Debugging game.jamo. It stops at its first line. Type help for the commands.
+Stopped at game.jamo line 20
+  20 | var count = 3
+(jamo) b 14
+  Breakpoint at game.jamo line 14.
+(jamo) c
+Stopped at game.jamo line 14 (breakpoint)
+  14 | var left = e.hp - amount
+(jamo) v
+  amount: int = 4
+  e: Enemy = Enemy{name: &quot;orc&quot;, hp: 10, speed: 1.5, mood: Mood.ANGRY}</pre>
+<p><code>b 14</code> puts a breakpoint on line 14 (<code>b enemy.jamo:14</code> for another file), and <code>c</code> runs until it gets to one. <code>n</code> runs one line, stepping over any calls on it, <code>s</code> steps into a call, and <code>o</code> runs until this function gives back its answer. <code>v</code> shows the variables, <code>p name</code> shows one, <code>w</code> shows the calls it's in, and <code>q</code> stops the program. Pressing Enter on its own does the last <code>c</code>, <code>n</code>, <code>s</code> or <code>o</code> again.</p>
+<p>In VS Code with the Jamo extension, it's even easier: click left of a line number to put a red breakpoint dot there, then press F5. The program stops on that line, the variables show on the left, and the buttons at the top step and continue.</p>
+<p>A program built for the debugger runs a little slower, but only while you're debugging. <code>jamo build</code> and <code>jamo run</code> work as before.</p>
+<h2 id="what-jamo-can-t-do-yet">What Jamo can't do yet</h2>
+<p>Jamo is young, so it's better to know this up front:</p>
+<ul><li>It only runs on Windows.</li><li><code>len</code> and <code>text[i]</code> count bytes. <code>letter_count</code> and <code>letters</code> count whole letters, and <code>upper</code> and <code>lower</code> change English, accented, Greek and Cyrillic letters, but not every language's.</li></ul>
+<h2 id="where-to-go-next">Where to go next</h2>
+<p>The <code>examples</code> folder has sixteen small programs to read and change. In the console: a guessing game, a calculator, a to-do list, a text adventure, a word counter, a prime finder and a lunar lander game. In a window: Sky Hopper (a platformer), Beat Run (a rhythm game with music made in code), Star Guard (an arena shooter that also works with a controller), bouncing balls with sound, Breakout, Snake, a sign-up form and a spinning 3D scene. And <code>fetch_page.jamo</code> downloads a web page. <code>LANGUAGE.md</code> has the exact rules of the language.</p></main></div>
+<footer><p>Jamo is free and open source, under the MIT license. <a href="https://github.com/jamolang/jamo">Code on GitHub</a> · <a href="https://github.com/jamolang/jamo/releases">Every release</a> · <a href="https://github.com/jamolang/jamo/blob/main/CHANGELOG.md">What changed</a></p>
+<p class="small">Made with jam.</p></footer>
+</body>
+</html>

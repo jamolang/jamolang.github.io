@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../img/jamo_logo.png">
+<title>maybe.jamo docs</title>
+<style>:root{--plum:#1a0f22;--plum2:#2a1834;--jam:#d6245a;--pink:#f2557f;--cream:#fff3e6;--soft:#e9dcef;--dim:#bfa9c9}*{box-sizing:border-box}body{margin:0;background:var(--plum);color:var(--soft);font:16px/1.6 'Segoe UI',system-ui,sans-serif;display:flex}aside{position:sticky;top:0;height:100vh;overflow:auto;width:280px;flex:none;background:var(--plum2);padding:24px 16px}aside h1{color:var(--cream);font-size:22px;margin:0 0 16px}aside h2{color:var(--pink);font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin:24px 0 8px}aside a{display:block;color:var(--soft);text-decoration:none;padding:2px 8px;border-radius:6px;font-family:Consolas,monospace;font-size:14px}aside a:hover{background:var(--plum);color:var(--cream)}#find{width:100%;padding:8px 12px;border-radius:8px;border:1px solid #4a2f57;background:var(--plum);color:var(--cream);font-size:15px}main{padding:32px 48px;max-width:900px;min-width:0}main>section>h2{color:var(--cream);font-size:28px;border-bottom:2px solid var(--jam);padding-bottom:8px}article{background:var(--plum2);border-radius:12px;padding:16px 24px;margin:16px 0}h3{margin:0 0 8px;color:var(--cream);font-family:Consolas,monospace;font-size:18px}.kind{color:var(--pink);font-weight:normal;margin-right:8px}pre{background:#0f0814;border-radius:8px;padding:12px 16px;overflow:auto;font:14px/1.5 Consolas,monospace;color:var(--soft)}.about{color:var(--dim)}footer{color:var(--dim);font-size:13px;margin-top:48px}</style>
+</head>
+<body>
+<aside><a href="index.html" style="display:block;margin:0 0 16px;color:var(--pink);text-decoration:none;font-weight:600">&larr; All libraries</a><h1>maybe.jamo</h1><input id="find" placeholder="Search" aria-label="Search"><h2>maybe.jamo (built in)</h2><a href="#item1" data-name="maybe">Maybe</a><a href="#item2" data-name="some">some</a><a href="#item3" data-name="none">none</a><a href="#item4" data-name="maybe.has">Maybe.has</a><a href="#item5" data-name="maybe.get">Maybe.get</a><a href="#item6" data-name="maybe.or_else">Maybe.or_else</a><a href="#item7" data-name="find_first">find_first</a><a href="#item8" data-name="pair">Pair</a><a href="#item9" data-name="triple">Triple</a><a href="#item10" data-name="pair">pair</a><a href="#item11" data-name="triple">triple</a></aside>
+<main><section><h2>maybe.jamo (built in)</h2><p class="about">maybe: a value that might not be there, and pairs and triples for giving back more than one thing. use "maybe.jamo"</p><p class="about">A Maybe&lt;T&gt; holds one value or nothing. A function that might not find anything gives back a Maybe, and the code that called it checks has() before get(), or uses or_else for a fallback:</p><pre>var hit = find_first(enemies, func(e: Enemy): bool =&gt; e.health &gt; 0)
+if hit.has()
+    hit.get().health -= 10
+end
+</pre><p class="about">pair(a, b) and triple(a, b, c) bundle values, so a function can give back two or three things at once.</p><article id="item1" data-name="maybe"><h3><span class="kind">struct</span>Maybe</h3><pre>struct Maybe&lt;T&gt;
+    items: [T]
+end</pre></article><article id="item2" data-name="some"><h3><span class="kind">func</span>some</h3><pre>func some&lt;T&gt;(value: T): Maybe&lt;T&gt;</pre><p class="note">A Maybe holding a value</p></article><article id="item3" data-name="none"><h3><span class="kind">func</span>none</h3><pre>func none&lt;T&gt;(): Maybe&lt;T&gt;</pre><p class="note">A Maybe holding nothing. Its type has to be given, like none&lt;int&gt;()</p></article><article id="item4" data-name="maybe.has"><h3><span class="kind">func</span>Maybe.has</h3><pre>func Maybe&lt;T&gt;.has(): bool</pre></article><article id="item5" data-name="maybe.get"><h3><span class="kind">func</span>Maybe.get</h3><pre>func Maybe&lt;T&gt;.get(): T</pre><p class="note">The value. Stops with a clear error when there isn't one, so check has() first, or use or_else</p></article><article id="item6" data-name="maybe.or_else"><h3><span class="kind">func</span>Maybe.or_else</h3><pre>func Maybe&lt;T&gt;.or_else(fallback: T): T</pre><p class="note">The value, or fallback when there isn't one</p></article><article id="item7" data-name="find_first"><h3><span class="kind">func</span>find_first</h3><pre>func find_first&lt;T&gt;(items: [T], keep: func(T): bool): Maybe&lt;T&gt;</pre><p class="note">The first item where keep(item) is true, or nothing</p></article><article id="item8" data-name="pair"><h3><span class="kind">struct</span>Pair</h3><pre>struct Pair&lt;A, B&gt;
+    first: A
+    second: B
+end</pre></article><article id="item9" data-name="triple"><h3><span class="kind">struct</span>Triple</h3><pre>struct Triple&lt;A, B, C&gt;
+    first: A
+    second: B
+    third: C
+end</pre></article><article id="item10" data-name="pair"><h3><span class="kind">func</span>pair</h3><pre>func pair&lt;A, B&gt;(first: A, second: B): Pair&lt;A, B&gt;</pre></article><article id="item11" data-name="triple"><h3><span class="kind">func</span>triple</h3><pre>func triple&lt;A, B, C&gt;(first: A, second: B, third: C): Triple&lt;A, B, C&gt;</pre></article></section><footer>Made with jamo doc</footer></main>
+<script>document.getElementById('find').addEventListener('input',function(e){var q=e.target.value.toLowerCase();document.querySelectorAll('article').forEach(function(a){a.style.display=a.dataset.name.indexOf(q)>=0?'':'none'});document.querySelectorAll('aside a').forEach(function(a){a.style.display=a.dataset.name.indexOf(q)>=0?'':'none'})})</script>
+</body>
+</html>

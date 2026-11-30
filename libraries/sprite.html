@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../img/jamo_logo.png">
+<title>sprite.jamo docs</title>
+<style>:root{--plum:#1a0f22;--plum2:#2a1834;--jam:#d6245a;--pink:#f2557f;--cream:#fff3e6;--soft:#e9dcef;--dim:#bfa9c9}*{box-sizing:border-box}body{margin:0;background:var(--plum);color:var(--soft);font:16px/1.6 'Segoe UI',system-ui,sans-serif;display:flex}aside{position:sticky;top:0;height:100vh;overflow:auto;width:280px;flex:none;background:var(--plum2);padding:24px 16px}aside h1{color:var(--cream);font-size:22px;margin:0 0 16px}aside h2{color:var(--pink);font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin:24px 0 8px}aside a{display:block;color:var(--soft);text-decoration:none;padding:2px 8px;border-radius:6px;font-family:Consolas,monospace;font-size:14px}aside a:hover{background:var(--plum);color:var(--cream)}#find{width:100%;padding:8px 12px;border-radius:8px;border:1px solid #4a2f57;background:var(--plum);color:var(--cream);font-size:15px}main{padding:32px 48px;max-width:900px;min-width:0}main>section>h2{color:var(--cream);font-size:28px;border-bottom:2px solid var(--jam);padding-bottom:8px}article{background:var(--plum2);border-radius:12px;padding:16px 24px;margin:16px 0}h3{margin:0 0 8px;color:var(--cream);font-family:Consolas,monospace;font-size:18px}.kind{color:var(--pink);font-weight:normal;margin-right:8px}pre{background:#0f0814;border-radius:8px;padding:12px 16px;overflow:auto;font:14px/1.5 Consolas,monospace;color:var(--soft)}.about{color:var(--dim)}footer{color:var(--dim);font-size:13px;margin-top:48px}</style>
+</head>
+<body>
+<aside><a href="index.html" style="display:block;margin:0 0 16px;color:var(--pink);text-decoration:none;font-weight:600">&larr; All libraries</a><h1>sprite.jamo</h1><input id="find" placeholder="Search" aria-label="Search"><h2>sprite.jamo (built in)</h2><a href="#item1" data-name="sheet">Sheet</a><a href="#item2" data-name="animation">Animation</a><a href="#item3" data-name="sheet">sheet</a><a href="#item4" data-name="gfx.sprite">Gfx.sprite</a><a href="#item5" data-name="gfx.sprite_turned">Gfx.sprite_turned</a><a href="#item6" data-name="animation">animation</a><a href="#item7" data-name="animation.update">Animation.update</a><a href="#item8" data-name="animation.frame">Animation.frame</a><a href="#item9" data-name="animation.done">Animation.done</a><a href="#item10" data-name="animation.restart">Animation.restart</a></aside>
+<main><section><h2>sprite.jamo (built in)</h2><p class="about">sprite: sprite sheets and animations, for characters that walk, jump and blink. use "sprite.jamo"</p><p class="about">A sheet is one image cut into frames of the same size, counted from 0, left to right and then down. An animation is a list of frame numbers played at so many frames a second, looping or stopping at its last one.</p><pre>var hero = sheet(screen.load_pixel_image("hero.png"), 16, 16)
+var walk = animation([0, 1, 2, 3], 8.0, true)
+...each frame:
+walk.update(window.frame_time())
+screen.sprite(hero, walk.frame(), x, y, 4.0, facing_left)
+</pre><article id="item1" data-name="sheet"><h3><span class="kind">struct</span>Sheet</h3><pre>struct Sheet
+    image: Image
+    frame_width: int
+    frame_height: int
+    columns: int
+    count: int
+end</pre></article><article id="item2" data-name="animation"><h3><span class="kind">struct</span>Animation</h3><pre>struct Animation
+    frames: [int]
+    seconds_each: float
+    time: float
+    looping: bool
+end</pre></article><article id="item3" data-name="sheet"><h3><span class="kind">func</span>sheet</h3><pre>func sheet(image: Image, frame_width: int, frame_height: int): Sheet</pre><p class="note">Cuts an image into frames frame_width by frame_height pixels. Any part left over at the right or bottom is skipped</p></article><article id="item4" data-name="gfx.sprite"><h3><span class="kind">func</span>Gfx.sprite</h3><pre>func Gfx.sprite(sheet: Sheet, frame: int, x: float, y: float, scale: float, flipped: bool)</pre><p class="note">Draws one frame with its top left corner at x, y, scale times its size, mirrored left to right when flipped</p></article><article id="item5" data-name="gfx.sprite_turned"><h3><span class="kind">func</span>Gfx.sprite_turned</h3><pre>func Gfx.sprite_turned(sheet: Sheet, frame: int, center_x: float, center_y: float, scale: float, angle: float, flipped: bool)</pre><p class="note">Draws one frame around its middle at center_x, center_y, turned by angle in radians</p></article><article id="item6" data-name="animation"><h3><span class="kind">func</span>animation</h3><pre>func animation(frames: [int], frames_a_second: float, looping: bool): Animation</pre><p class="note">Plays these frame numbers in order, frames_a_second of them each second</p></article><article id="item7" data-name="animation.update"><h3><span class="kind">func</span>Animation.update</h3><pre>func Animation.update(seconds: float)</pre><p class="note">Moves the animation on by seconds, usually window.frame_time()</p></article><article id="item8" data-name="animation.frame"><h3><span class="kind">func</span>Animation.frame</h3><pre>func Animation.frame(): int</pre><p class="note">The frame number to draw now</p></article><article id="item9" data-name="animation.done"><h3><span class="kind">func</span>Animation.done</h3><pre>func Animation.done(): bool</pre><p class="note">True once an animation that doesn't loop has shown its last frame for its full time</p></article><article id="item10" data-name="animation.restart"><h3><span class="kind">func</span>Animation.restart</h3><pre>func Animation.restart()</pre><p class="note">Back to the first frame</p></article></section><footer>Made with jamo doc</footer></main>
+<script>document.getElementById('find').addEventListener('input',function(e){var q=e.target.value.toLowerCase();document.querySelectorAll('article').forEach(function(a){a.style.display=a.dataset.name.indexOf(q)>=0?'':'none'});document.querySelectorAll('aside a').forEach(function(a){a.style.display=a.dataset.name.indexOf(q)>=0?'':'none'})})</script>
+</body>
+</html>

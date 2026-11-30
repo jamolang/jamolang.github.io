@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jamo: a friendly programming language</title>
+<meta name="description" content="Jamo is a friendly programming language that makes small, fast Windows programs and games.">
+<meta property="og:title" content="Jamo: a friendly programming language">
+<meta property="og:description" content="Jamo is a friendly programming language that makes small, fast Windows programs and games.">
+<meta property="og:image" content="https://jamolang.online/img/jamo_logo.png">
+<link rel="icon" href="img/jamo_logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html"><img src="img/jamo_logo.png" alt="" width="34" height="34"><span>Jamo</span></a>
+<nav><a href="index.html" class="on">Home</a><a href="download.html">Download</a><a href="guide.html">Guide</a><a href="libraries/index.html">Libraries</a><a href="https://github.com/jamolang/jamo" class="gh">GitHub</a></nav></header>
+<main class="home">
+<section class="hero"><picture><source media="(prefers-color-scheme: dark)" srcset="img/banner_v2.svg"><img src="img/banner_light.svg" alt="Jamo: a friendly programming language"></picture>
+<p class="lead">A friendly programming language for making games and tools on Windows. Write a little code, get a small, fast <code>.exe</code> that runs anywhere, with nothing to install.</p>
+<p class="buttons"><a class="button" href="download.html">Download Jamo 0.7.0</a><a class="button soft" href="guide.html">Learn it from zero</a></p></section>
+<section class="cards"><div class="card"><h3>Tiny .exe files</h3><p>Games come out under 120 KB and need nothing installed. Send one to a friend and it just runs.</p></div><div class="card"><h3>Games built in</h3><p>Windows, drawing, sprites, sound, particles and controllers come with it, ready to use.</p></div><div class="card"><h3>Fast</h3><p>It compiles straight to x86-64 machine code. No virtual machine, no waiting.</p></div><div class="card"><h3>Friendly</h3><p>Error messages say what went wrong and how to fix it, like <code>Did you mean foes.Enemy?</code></p></div><div class="card"><h3>A real debugger</h3><p>Stop on any line, step through, and see every variable, in the console or in VS Code.</p></div><div class="card"><h3>Written in Jamo</h3><p>Its own compiler is a Jamo program that builds itself, byte for byte the same.</p></div></section>
+<section><h2>A whole game, in a few lines</h2>
+<div class="code"><div class="file">game.jamo</div><pre><code><span class="k">use</span> <span class="s">&quot;gfx.jamo&quot;</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> window = <span class="f">open_window</span>(<span class="s">&quot;Catch the coin&quot;</span>, <span class="n">640</span>, <span class="n">480</span>)
+    <span class="k">var</span> screen = <span class="f">start_gfx</span>(window)
+    <span class="k">var</span> x = <span class="n">300.0</span>
+    <span class="k">while</span> window.<span class="f">is_open</span>()
+        <span class="k">if</span> window.<span class="f">key_down</span>(<span class="s">&quot;left&quot;</span>)
+            x -= <span class="n">4.0</span>
+        <span class="k">end</span>
+        <span class="k">if</span> window.<span class="f">key_down</span>(<span class="s">&quot;right&quot;</span>)
+            x += <span class="n">4.0</span>
+        <span class="k">end</span>
+        screen.<span class="f">clear</span>(<span class="f">rgb</span>(<span class="n">26</span>, <span class="n">15</span>, <span class="n">34</span>))
+        screen.<span class="f">rect</span>(x, <span class="n">400.0</span>, <span class="n">40.0</span>, <span class="n">40.0</span>, <span class="f">rgb</span>(<span class="n">214</span>, <span class="n">36</span>, <span class="n">90</span>))
+        screen.<span class="f">show</span>()
+        window.<span class="f">wait_frame</span>(<span class="n">60</span>)
+    <span class="k">end</span>
+<span class="k">end</span></code></pre></div>
+<p class="center">Type <code>jamo run game.jamo</code> and a window opens. <code>jamo build game.jamo</code> makes <code>game.exe</code>.</p></section>
+<section><h2>Made with Jamo</h2><div class="games"><a class="game" href="https://github.com/jamolang/jamo/blob/main/examples/star_guard.jamo"><img src="img/star_guard.gif" alt="Star Guard playing" loading="lazy"><strong>Star Guard</strong><span>An arena shooter against waves of alien drones</span></a><a class="game" href="https://github.com/jamolang/jamo/blob/main/examples/platformer.jamo"><img src="img/sky_hopper.gif" alt="Sky Hopper playing" loading="lazy"><strong>Sky Hopper</strong><span>A three-level platformer with springs, spikes and coins</span></a><a class="game" href="https://github.com/jamolang/jamo/blob/main/examples/beat_run.jamo"><img src="img/beat_run.gif" alt="Beat Run playing" loading="lazy"><strong>Beat Run</strong><span>A one-button rhythm game whose music is made in code</span></a></div></section>
+<section><picture><source media="(prefers-color-scheme: dark)" srcset="img/factory.svg"><img src="img/factory_light.svg" alt="The Jamo factory: code goes in, a tiny .exe comes out" class="wide"></picture></section>
+<section><a href="https://github.com/jamolang/jamo/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="img/versions.svg"><img src="img/versions_light.svg" alt="One jam jar for every release" class="wide"></picture></a></section>
+<section><a href="download.html"><picture><source media="(prefers-color-scheme: dark)" srcset="img/mascot_v3.svg"><img src="img/mascot_v3_light.svg" alt="The jam blob waves and points at the download button" class="wide"></picture></a></section>
+</main>
+<footer><p>Jamo is free and open source, under the MIT license. <a href="https://github.com/jamolang/jamo">Code on GitHub</a> · <a href="https://github.com/jamolang/jamo/releases">Every release</a> · <a href="https://github.com/jamolang/jamo/blob/main/CHANGELOG.md">What changed</a></p>
+<p class="small">Made with jam.</p></footer>
+</body>
+</html>
