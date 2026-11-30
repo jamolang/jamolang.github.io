@@ -3,49 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jamo: a friendly programming language</title>
+<title>Jamo: small, fast programs, friendly code</title>
 <meta name="description" content="Jamo is a friendly programming language that makes small, fast Windows programs and games.">
-<meta property="og:title" content="Jamo: a friendly programming language">
+<meta property="og:title" content="Jamo: small, fast programs, friendly code">
 <meta property="og:description" content="Jamo is a friendly programming language that makes small, fast Windows programs and games.">
 <meta property="og:image" content="https://jamolang.online/img/jamo_logo.png">
 <link rel="icon" href="img/jamo_logo.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top"><a class="brand" href="index.html"><img src="img/jamo_logo.png" alt="" width="34" height="34"><span>Jamo</span></a>
-<nav><a href="index.html" class="on">Home</a><a href="download.html">Download</a><a href="guide.html">Guide</a><a href="libraries/index.html">Libraries</a><a href="https://github.com/jamolang/jamo" class="gh">GitHub</a></nav></header>
+<header class="top"><div class="bar"><a class="brand" href="index.html"><img src="img/jamo_logo.png" alt="" width="30" height="30"><span>Jamo</span></a>
+<nav><a href="download.html">Download</a><a href="guide.html">Guide</a><a href="libraries/index.html">Libraries</a><a href="https://github.com/jamolang/jamo" class="gh"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav></div></header>
 <main class="home">
-<section class="hero"><picture><source media="(prefers-color-scheme: dark)" srcset="img/banner_v2.svg"><img src="img/banner_light.svg" alt="Jamo: a friendly programming language"></picture>
-<p class="lead">A friendly programming language for making games and tools on Windows. Write a little code, get a small, fast <code>.exe</code> that runs anywhere, with nothing to install.</p>
-<p class="buttons"><a class="button" href="download.html">Download Jamo 0.7.0</a><a class="button soft" href="guide.html">Learn it from zero</a></p></section>
-<section class="cards"><div class="card"><h3>Tiny .exe files</h3><p>Games come out under 120 KB and need nothing installed. Send one to a friend and it just runs.</p></div><div class="card"><h3>Games built in</h3><p>Windows, drawing, sprites, sound, particles and controllers come with it, ready to use.</p></div><div class="card"><h3>Fast</h3><p>It compiles straight to x86-64 machine code. No virtual machine, no waiting.</p></div><div class="card"><h3>Friendly</h3><p>Error messages say what went wrong and how to fix it, like <code>Did you mean foes.Enemy?</code></p></div><div class="card"><h3>A real debugger</h3><p>Stop on any line, step through, and see every variable, in the console or in VS Code.</p></div><div class="card"><h3>Written in Jamo</h3><p>Its own compiler is a Jamo program that builds itself, byte for byte the same.</p></div></section>
-<section><h2>A whole game, in a few lines</h2>
-<div class="code"><div class="file">game.jamo</div><pre><code><span class="k">use</span> <span class="s">&quot;gfx.jamo&quot;</span>
+<section class="hero"><div class="hero-text">
+<a class="pill" href="https://github.com/jamolang/jamo/releases/latest"><span>New</span>Jamo 0.7 has a debugger &rarr;</a>
+<h1>Small, fast programs.<br><em>Friendly code.</em></h1>
+<p class="lead">Jamo is a programming language for making games and tools on Windows. Write a few lines, and get a tiny <code>.exe</code> that runs anywhere, with nothing to install.</p>
+<div class="buttons"><a class="button" href="download.html">Download Jamo 0.7</a><a class="button ghost" href="guide.html">Read the guide</a></div>
+<p class="meta">Windows 10 and 11 &middot; Free and open source &middot; VS Code extension</p>
+</div>
+<div class="window"><div class="titlebar"><i></i><i></i><i></i><span>hello.jamo</span></div>
+<pre><code><span class="k">use</span> <span class="s">&quot;gfx.jamo&quot;</span>
 
 <span class="k">func</span> <span class="f">main</span>()
-    <span class="k">var</span> window = <span class="f">open_window</span>(<span class="s">&quot;Catch the coin&quot;</span>, <span class="n">640</span>, <span class="n">480</span>)
+    <span class="k">var</span> window = <span class="f">open_window</span>(<span class="s">&quot;Hello&quot;</span>, <span class="n">640</span>, <span class="n">480</span>)
     <span class="k">var</span> screen = <span class="f">start_gfx</span>(window)
-    <span class="k">var</span> x = <span class="n">300.0</span>
+    <span class="k">var</span> cream = <span class="f">rgb</span>(<span class="n">255</span>, <span class="n">243</span>, <span class="n">230</span>)
     <span class="k">while</span> window.<span class="f">is_open</span>()
-        <span class="k">if</span> window.<span class="f">key_down</span>(<span class="s">&quot;left&quot;</span>)
-            x -= <span class="n">4.0</span>
-        <span class="k">end</span>
-        <span class="k">if</span> window.<span class="f">key_down</span>(<span class="s">&quot;right&quot;</span>)
-            x += <span class="n">4.0</span>
-        <span class="k">end</span>
-        screen.<span class="f">clear</span>(<span class="f">rgb</span>(<span class="n">26</span>, <span class="n">15</span>, <span class="n">34</span>))
-        screen.<span class="f">rect</span>(x, <span class="n">400.0</span>, <span class="n">40.0</span>, <span class="n">40.0</span>, <span class="f">rgb</span>(<span class="n">214</span>, <span class="n">36</span>, <span class="n">90</span>))
+        screen.<span class="f">clear</span>(<span class="f">rgb</span>(<span class="n">20</span>, <span class="n">12</span>, <span class="n">26</span>))
+        screen.<span class="f">circle</span>(<span class="n">320.0</span>, <span class="n">240.0</span>, <span class="n">80.0</span>, <span class="f">rgb</span>(<span class="n">214</span>, <span class="n">36</span>, <span class="n">90</span>))
+        screen.<span class="f">text</span>(<span class="s">&quot;Hello from Jamo!&quot;</span>, <span class="n">210.0</span>, <span class="n">380.0</span>, <span class="n">28.0</span>, cream)
         screen.<span class="f">show</span>()
         window.<span class="f">wait_frame</span>(<span class="n">60</span>)
     <span class="k">end</span>
-<span class="k">end</span></code></pre></div>
-<p class="center">Type <code>jamo run game.jamo</code> and a window opens. <code>jamo build game.jamo</code> makes <code>game.exe</code>.</p></section>
-<section><h2>Made with Jamo</h2><div class="games"><a class="game" href="https://github.com/jamolang/jamo/blob/main/examples/star_guard.jamo"><img src="img/star_guard.gif" alt="Star Guard playing" loading="lazy"><strong>Star Guard</strong><span>An arena shooter against waves of alien drones</span></a><a class="game" href="https://github.com/jamolang/jamo/blob/main/examples/platformer.jamo"><img src="img/sky_hopper.gif" alt="Sky Hopper playing" loading="lazy"><strong>Sky Hopper</strong><span>A three-level platformer with springs, spikes and coins</span></a><a class="game" href="https://github.com/jamolang/jamo/blob/main/examples/beat_run.jamo"><img src="img/beat_run.gif" alt="Beat Run playing" loading="lazy"><strong>Beat Run</strong><span>A one-button rhythm game whose music is made in code</span></a></div></section>
-<section><picture><source media="(prefers-color-scheme: dark)" srcset="img/factory.svg"><img src="img/factory_light.svg" alt="The Jamo factory: code goes in, a tiny .exe comes out" class="wide"></picture></section>
-<section><a href="https://github.com/jamolang/jamo/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="img/versions.svg"><img src="img/versions_light.svg" alt="One jam jar for every release" class="wide"></picture></a></section>
-<section><a href="download.html"><picture><source media="(prefers-color-scheme: dark)" srcset="img/mascot_v3.svg"><img src="img/mascot_v3_light.svg" alt="The jam blob waves and points at the download button" class="wide"></picture></a></section>
+<span class="k">end</span></code></pre>
+<div class="terminal"><div><b>&gt;</b> jamo build hello.jamo</div><div class="ok">Built hello.exe &middot; 56 KB &middot; nothing else needed</div><div><b>&gt;</b> <span class="caret"></span></div></div>
+</div></section>
+<section class="stats"><div><strong>99 KB</strong><span>a whole game, as one .exe</span></div><div><strong>0.2 s</strong><span>to build its own 16,000-line compiler</span></div><div><strong>0</strong><span>things to install to run what you make</span></div><div><strong>MIT</strong><span>free and open source</span></div></section>
+<section><p class="kicker">Why Jamo</p><h2>Everything you need to make things</h2>
+<div class="features"><div class="feature"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/></svg><h3>Tiny programs</h3><p>A whole game comes out as one 99 KB <code>.exe</code>. Send it to a friend and it runs, with nothing to install.</p></div><div class="feature"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01M7.5 6h9A5.5 5.5 0 0122 11.5v1a4.5 4.5 0 01-8 2.8L13 14h-2l-1 1.3A4.5 4.5 0 012 12.5v-1A5.5 5.5 0 017.5 6z"/></svg><h3>Made for games</h3><p>Windows, drawing, sprites, sound, particles and controllers are built in and ready to use.</p></div><div class="feature"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg><h3>Fast to build and run</h3><p>Compiles straight to x86-64 machine code. No virtual machine, no long waits.</p></div><div class="feature"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1.1-4.6A8 8 0 1121 12zM9 11h.01M12 11h.01M15 11h.01"/></svg><h3>Friendly errors</h3><p>Mistakes say what went wrong and how to fix it, like <code>Did you mean foes.Enemy?</code></p></div><div class="feature"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6a4 4 0 018 0M6 10h12v4a6 6 0 01-12 0v-4zM12 10v10M3 13h3M18 13h3M4 7l3 2M20 7l-3 2M4 19l3-2M20 19l-3-2"/></svg><h3>A real debugger</h3><p>Breakpoints, stepping and every variable, in the console or right inside VS Code.</p></div><div class="feature"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 01-3 3H3"/></svg><h3>Built in itself</h3><p>Jamo's compiler is written in Jamo, and builds itself byte for byte the same.</p></div></div></section>
+<section><p class="kicker">Showcase</p><h2>Made with Jamo</h2>
+<div class="games"><a class="game" href="https://github.com/jamolang/jamo/blob/main/examples/star_guard.jamo"><img src="img/star_guard.gif" alt="Star Guard playing" loading="lazy"><div><strong>Star Guard</strong><span>An arena shooter against waves of alien drones.</span><em>See the code &rarr;</em></div></a><a class="game" href="https://github.com/jamolang/jamo/blob/main/examples/platformer.jamo"><img src="img/sky_hopper.gif" alt="Sky Hopper playing" loading="lazy"><div><strong>Sky Hopper</strong><span>A three-level platformer with springs, spikes and coins.</span><em>See the code &rarr;</em></div></a><a class="game" href="https://github.com/jamolang/jamo/blob/main/examples/beat_run.jamo"><img src="img/beat_run.gif" alt="Beat Run playing" loading="lazy"><div><strong>Beat Run</strong><span>A one-button rhythm game whose music is made in code.</span><em>See the code &rarr;</em></div></a></div></section>
+<section><p class="kicker">Get started</p><h2>From zero to a game in a minute</h2>
+<div class="steps">
+<div class="step"><b>1</b><h3>Install</h3><p><a href="download.html">Download Jamo</a>, unzip it and double-click <code>install.cmd</code>.</p></div>
+<div class="step"><b>2</b><h3>Make a game</h3><p>Open a terminal and type:</p><pre class="cmd">jamo new --game mygame</pre></div>
+<div class="step"><b>3</b><h3>Play it</h3><p>Run it, then change the code and run it again:</p><pre class="cmd">jamo run mygame\main.jamo</pre></div>
+</div></section>
+<section class="cta"><h2>Ready to make something?</h2><p>The guide teaches Jamo from zero, one small step at a time. No other language needed.</p>
+<div class="buttons"><a class="button" href="download.html">Download Jamo 0.7</a><a class="button ghost" href="guide.html">Start the guide</a></div></section>
 </main>
-<footer><p>Jamo is free and open source, under the MIT license. <a href="https://github.com/jamolang/jamo">Code on GitHub</a> · <a href="https://github.com/jamolang/jamo/releases">Every release</a> · <a href="https://github.com/jamolang/jamo/blob/main/CHANGELOG.md">What changed</a></p>
-<p class="small">Made with jam.</p></footer>
+<footer><div class="cols">
+<div class="about"><a class="brand" href="index.html"><img src="img/jamo_logo.png" alt="" width="26" height="26"><span>Jamo</span></a>
+<p>A friendly programming language for small, fast Windows programs and games.</p></div>
+<div><h4>Learn</h4><a href="guide.html">The guide</a><a href="libraries/index.html">Libraries</a><a href="https://github.com/jamolang/jamo/blob/main/LANGUAGE.md">Language rules</a></div>
+<div><h4>Get Jamo</h4><a href="download.html">Download</a><a href="download.html#vs-code">VS Code extension</a><a href="https://github.com/jamolang/jamo/releases">Every release</a></div>
+<div><h4>Project</h4><a href="https://github.com/jamolang/jamo">GitHub</a><a href="https://github.com/jamolang/jamo/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/jamolang/jamo/blob/main/LICENSE">MIT license</a></div>
+</div><p class="fine">Jamo is free and open source.</p></footer>
 </body>
 </html>
