@@ -1,0 +1,28 @@
+# Posts each new jamolang.online blog post in the Discord's #announcements, through the DISCORD_WEBHOOK secret.
+# "Run workflow" on the Actions page posts the newest post again, as a test.
+# This file lives in _claude_tools/jamo_site/github and build_site.py copies it into the site.
+name: Post blog posts to Discord
+
+on:
+  push:
+    branches: [main]
+    paths: ["blog/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Post to Discord
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          TEST: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+        run: python3 .github/scripts/discord_blog.py
