@@ -36,7 +36,7 @@ def read_post(path):
 
 def message(path):
     title, summary = read_post(path)
-    url = f"{SITE}/{path}"
+    url = f"{SITE}/{path.removesuffix('.html')}"
     return {
         "username": "Jamo",
         "avatar_url": LOGO,
