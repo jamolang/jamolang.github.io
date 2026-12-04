@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Jamo turns your code into an .exe - Jamo blog</title>
+<meta name="description" content="No big compiler underneath, no linker: every step from text to a Windows program, done by Jamo itself.">
+<meta property="og:title" content="How Jamo turns your code into an .exe - Jamo blog">
+<meta property="og:description" content="No big compiler underneath, no linker: every step from text to a Windows program, done by Jamo itself.">
+<meta property="og:image" content="https://jamolang.online/img/jamo_logo.png">
+<link rel="icon" href="../img/jamo_logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><div class="bar"><a class="brand" href="../index.html"><img src="../img/jamo_logo.png" alt="" width="30" height="30"><span>Jamo</span></a>
+<nav><a href="../download.html">Download</a><a href="../guide.html">Guide</a><a href="../libraries/index.html">Libraries</a><a href="../roadmap.html">Roadmap</a><a href="../blog/index.html" class="on">Blog</a><a href="https://github.com/jamolang/jamo" class="gh"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav></div></header>
+<main class="text post">
+<a class="back" href="index.html">&larr; All posts</a>
+<p class="eyebrow">December 3, 2026</p>
+<h1>How Jamo turns your code into an .exe</h1>
+<p class="lead">No big compiler underneath, no linker: every step from text to a Windows program, done by Jamo itself.</p>
+<p>Most new languages stand on the shoulders of a giant. They turn your code into something like C or LLVM, and let a huge, older compiler do the hard part. Jamo doesn't. When you type <code>jamo build game.jamo</code>, every step happens inside one small program, and what comes out is a real Windows <code>.exe</code>.</p>
+<p>Here's the trip your code takes.</p>
+<h2 id="1-reading-the-words">1. Reading the words</h2>
+<p>The <strong>lexer</strong> reads your file one character at a time and cuts it into tokens: <code>func</code>, <code>main</code>, <code>(</code>, <code>)</code>, a number, a string. Comments and spaces are dropped here, but every token remembers its line, so errors can point at the right spot later.</p>
+<h2 id="2-finding-the-shape">2. Finding the shape</h2>
+<p>The <strong>parser</strong> puts the tokens together into a tree. <code>var x = 2 + 3 * 4</code> becomes "make a variable called x, holding 2 plus (3 times 4)". If something doesn't fit, like a missing <code>end</code>, this is where you hear about it.</p>
+<h2 id="3-checking-it-makes-sense">3. Checking it makes sense</h2>
+<p>The <strong>checker</strong> walks the tree and works out the type of everything. It's what tells you <code>n is an int, not a function, so it can&#x27;t be called</code>, or asks "Did you mean foes.Enemy?". By the end of this step, Jamo knows exactly what every line means.</p>
+<h2 id="4-writing-machine-code">4. Writing machine code</h2>
+<p>The <strong>code generator</strong> turns each part of the tree into x86-64 instructions, the language your processor actually speaks. An <code>if</code> becomes a compare and a jump. A function call becomes the moves that put its inputs in the right registers.</p>
+<p>The <strong>assembler</strong> turns those instructions into bytes. <code>mov rbp, rsp</code> becomes the three bytes <code>48 89 e5</code>. It also fills in every jump's distance once it knows where each label landed.</p>
+<h2 id="5-building-the-exe">5. Building the .exe</h2>
+<p>Last, the <strong>PE writer</strong> packs everything into the file format Windows runs: the headers, the code, the strings, and a list of the Windows functions the program needs (like <code>WriteFile</code> to print). There's no linker. Jamo writes every byte of the file itself.</p>
+<p>One small lesson from this step: Windows <code>.exe</code> files have a checksum field that most tools fill in. Jamo 0.3 left it empty, and Windows Defender started mistaking brand new Jamo programs for malware. Since 0.4, Jamo writes the checksum like everyone else, and its programs scan clean.</p>
+<h2 id="why-do-it-this-way">Why do it this way?</h2>
+<ul><li><strong>Small programs.</strong> A whole game builds to a few hundred kilobytes, with nothing else to install.</li><li><strong>Fast builds.</strong> Jamo compiles its own compiler, thousands of lines of code, in well under a second.</li><li><strong>Nothing hidden.</strong> Every step is plain Jamo code you can read in <a href="https://github.com/jamolang/jamo/tree/main/compiler">the compiler folder</a>.</li></ul>
+<p>The price is that Jamo's code isn't as clever as a big compiler's yet. C is still about 3 to 4 times faster at most number crunching. But there's one place where Jamo <a href="faster-than-c-at-one-loop.html">already wins</a>.</p>
+<nav class="more"><a href="jamo-0-8.html"><span>Newer</span>What&#x27;s new in Jamo 0.8</a><a href="faster-than-c-at-one-loop.html"><span>Older</span>Faster than C at one loop</a></nav>
+</main>
+<footer><div class="cols">
+<div class="about"><a class="brand" href="../index.html"><img src="../img/jamo_logo.png" alt="" width="26" height="26"><span>Jamo</span></a>
+<p>A friendly programming language for small, fast Windows programs and games.</p></div>
+<div><h4>Learn</h4><a href="../guide.html">The guide</a><a href="../libraries/index.html">Libraries</a><a href="https://github.com/jamolang/jamo/blob/main/LANGUAGE.md">Language rules</a></div>
+<div><h4>Get Jamo</h4><a href="../download.html">Download</a><a href="../download.html#vs-code">VS Code extension</a><a href="https://github.com/jamolang/jamo/releases">Every release</a></div>
+<div><h4>Project</h4><a href="../roadmap.html">Roadmap</a><a href="../blog/index.html">Blog</a><a href="https://github.com/jamolang/jamo">GitHub</a><a href="https://github.com/jamolang/jamo/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/jamolang/jamo/blob/main/LICENSE">MIT license</a></div>
+</div><p class="fine">Jamo is free and open source.</p></footer>
+</body>
+</html>

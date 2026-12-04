@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jamo builds itself - Jamo blog</title>
+<meta name="description" content="The Jamo compiler is written in Jamo. Here&#x27;s how that works, and how we make sure it&#x27;s right.">
+<meta property="og:title" content="Jamo builds itself - Jamo blog">
+<meta property="og:description" content="The Jamo compiler is written in Jamo. Here&#x27;s how that works, and how we make sure it&#x27;s right.">
+<meta property="og:image" content="https://jamolang.online/img/jamo_logo.png">
+<link rel="icon" href="../img/jamo_logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><div class="bar"><a class="brand" href="../index.html"><img src="../img/jamo_logo.png" alt="" width="30" height="30"><span>Jamo</span></a>
+<nav><a href="../download.html">Download</a><a href="../guide.html">Guide</a><a href="../libraries/index.html">Libraries</a><a href="../roadmap.html">Roadmap</a><a href="../blog/index.html" class="on">Blog</a><a href="https://github.com/jamolang/jamo" class="gh"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav></div></header>
+<main class="text post">
+<a class="back" href="index.html">&larr; All posts</a>
+<p class="eyebrow">December 3, 2026</p>
+<h1>Jamo builds itself</h1>
+<p class="lead">The Jamo compiler is written in Jamo. Here&#x27;s how that works, and how we make sure it&#x27;s right.</p>
+<p>The program that turns Jamo code into <code>.exe</code> files is itself written in Jamo. When we change the compiler, we build it with the compiler. This is called <strong>self-hosting</strong>, and it's a big step for any language.</p>
+<h2 id="the-chicken-and-the-egg">The chicken and the egg</h2>
+<p>If the compiler is written in Jamo, what built the first one? A second copy of the compiler, written in C++, lives in the repo's <a href="https://github.com/jamolang/jamo/tree/main/src">src</a> folder. It came first. It's kept so that Jamo can always be rebuilt from nothing, on a PC that has never seen Jamo before.</p>
+<h2 id="three-builds-and-a-check">Three builds and a check</h2>
+<p>Running <code>build.bat</code> does this:</p>
+<ol><li>A C++ compiler builds the C++ copy of Jamo.</li><li>That copy builds the Jamo-written compiler.</li><li>The new compiler builds <strong>itself</strong> again.</li><li>The last two compilers must be exactly the same file, byte for byte.</li></ol>
+<p>Step 4 is the important one. If the Jamo-written compiler had even a tiny mistake, the copy it builds of itself would come out different, and the check fails. Two compilers written in two different languages, making the very same bytes, is a strong sign that both are right.</p>
+<h2 id="why-bother">Why bother?</h2>
+<ul><li><strong>Jamo gets tested every day.</strong> The compiler is one of the biggest Jamo programs there is. Every feature it uses gets a real workout.</li><li><strong>We feel what you feel.</strong> A confusing error message or a missing library function annoys us first, so it gets fixed sooner.</li><li><strong>You can read it.</strong> If you know Jamo, you can read the compiler. It's in the <a href="https://github.com/jamolang/jamo/tree/main/compiler">compiler folder</a>, one file for each step (there's <a href="how-jamo-makes-an-exe.html">a post on those steps</a>).</li></ul>
+<h2 id="keeping-the-two-copies-together">Keeping the two copies together</h2>
+<p>Every change to the language now happens twice: once in the C++ copy and once in the Jamo copy. It's more work, but the byte-for-byte check catches it straight away when the two drift apart. It has already caught real bugs, like a number the Jamo copy lost because a later step wrote over it.</p>
+<nav class="more"><a href="faster-than-c-at-one-loop.html"><span>Newer</span>Faster than C at one loop</a></nav>
+</main>
+<footer><div class="cols">
+<div class="about"><a class="brand" href="../index.html"><img src="../img/jamo_logo.png" alt="" width="26" height="26"><span>Jamo</span></a>
+<p>A friendly programming language for small, fast Windows programs and games.</p></div>
+<div><h4>Learn</h4><a href="../guide.html">The guide</a><a href="../libraries/index.html">Libraries</a><a href="https://github.com/jamolang/jamo/blob/main/LANGUAGE.md">Language rules</a></div>
+<div><h4>Get Jamo</h4><a href="../download.html">Download</a><a href="../download.html#vs-code">VS Code extension</a><a href="https://github.com/jamolang/jamo/releases">Every release</a></div>
+<div><h4>Project</h4><a href="../roadmap.html">Roadmap</a><a href="../blog/index.html">Blog</a><a href="https://github.com/jamolang/jamo">GitHub</a><a href="https://github.com/jamolang/jamo/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/jamolang/jamo/blob/main/LICENSE">MIT license</a></div>
+</div><p class="fine">Jamo is free and open source.</p></footer>
+</body>
+</html>
