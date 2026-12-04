@@ -207,6 +207,14 @@ blockquote { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--ac
 .more a:hover { background: var(--panel2); }
 .more a span { display: block; color: var(--dim); font-size: 13px; font-weight: 500; }
 
+/* Community */
+.join { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin: 40px 0 0; padding: 24px 28px; border-radius: 14px;
+  background: radial-gradient(500px 160px at 0% 0%, rgba(88, 101, 242, .16), transparent 70%), var(--panel); border: 1px solid var(--line); }
+.join strong { color: var(--title); font-size: 19px; }
+.join p { margin: 4px 0 0; color: var(--dim); }
+.ways { margin-top: 48px; }
+.community ol li { margin: 10px 0; }
+
 /* Footer */
 footer { border-top: 1px solid var(--line); padding: 56px 24px 32px; color: var(--dim); }
 footer .cols { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; }
