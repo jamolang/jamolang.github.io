@@ -191,7 +191,7 @@ Not zero</pre></div>
 <div class="output"><div class="file">Output</div><pre>5
 Hello, Sam!</pre></div>
 <p>Functions can be written in any order, and can call themselves.</p>
-<p>If a program stops with a problem while it's running, Jamo shows where, and which calls led there:</p>
+<p>If a program stops with a problem while it's running, <code>jamo run</code> shows the line of code where it happened, and which calls led there:</p>
 <div class="code"><a class="run" href="/playground#code=ZnVuYyBoYWxmKG46IGludCwgYnk6IGludCk6IGludAogICAgcmV0dXJuIG4gLyBieQplbmQKCmZ1bmMgbWFpbigpCiAgICBwcmludChoYWxmKDQsIDApKQplbmQ" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">func</span> <span class="f">half</span>(n: <span class="t">int</span>, by: <span class="t">int</span>): <span class="t">int</span>
     <span class="k">return</span> n / by
 <span class="k">end</span>
@@ -200,6 +200,7 @@ Hello, Sam!</pre></div>
     <span class="f">print</span>(<span class="f">half</span>(<span class="n">4</span>, <span class="n">0</span>))
 <span class="k">end</span></code></pre></div>
 <pre class="plain">main.jamo line 2: Error: division by zero
+        return n / by
     called from main, main.jamo line 6</pre>
 <p>A variable made outside every function can be used and changed by all of them:</p>
 <div class="code"><a class="run" href="/playground#code=dmFyIHNjb3JlID0gMAoKZnVuYyBhZGRfcG9pbnRzKHBvaW50czogaW50KQogICAgc2NvcmUgKz0gcG9pbnRzCmVuZAoKZnVuYyBtYWluKCkKICAgIGFkZF9wb2ludHMoNSkKICAgIGFkZF9wb2ludHMoMykKICAgIHByaW50KHNjb3JlKQplbmQ" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">var</span> score = <span class="n">0</span>
