@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=45909ccc14">
+<link rel="stylesheet" href="style.css?v=0b61aac4f1">
 </head>
 <body>
 <header class="top"><div class="bar"><a class="brand" href="./"><img src="img/jamo_logo.png" alt="" width="30" height="30"><span>Jamo</span></a>
@@ -23,7 +23,7 @@
 <p>Each step ends with something to try. Trying them is the fastest way to learn.</p>
 <h2 id="1-your-first-program">1. Your first program</h2>
 <p>Make a file called <code>hello.jamo</code> with this in it:</p>
-<div class="code"><pre><code><span class="k">func</span> <span class="f">main</span>()
+<div class="code"><a class="run" href="/playground#code=ZnVuYyBtYWluKCkKICAgIHByaW50KCJIZWxsbyEiKQplbmQ" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">func</span> <span class="f">main</span>()
     <span class="f">print</span>(<span class="s">&quot;Hello!&quot;</span>)
 <span class="k">end</span></code></pre></div>
 <p>Then run it from a terminal, in the same folder:</p>
@@ -37,7 +37,7 @@
 <p><strong>Try it:</strong> make it print your name on a second line.</p>
 <h2 id="2-values-and-variables">2. Values and variables</h2>
 <p><code>var</code> makes a variable. Jamo works out its type from its value, and you can change it with <code>=</code>.</p>
-<div class="code"><pre><code><span class="k">func</span> <span class="f">main</span>()
+<div class="code"><a class="run" href="/playground#code=ZnVuYyBtYWluKCkKICAgIHZhciBzY29yZSA9IDEwCiAgICB2YXIgc3BlZWQgPSAyLjUKICAgIHZhciBuYW1lID0gIlNhbSIKICAgIHZhciBhbGl2ZSA9IHRydWUKICAgIHNjb3JlID0gc2NvcmUgKyA1CiAgICBwcmludChzY29yZSkKICAgIHByaW50KHNwZWVkKQogICAgcHJpbnQobmFtZSkKICAgIHByaW50KGFsaXZlKQplbmQ" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">func</span> <span class="f">main</span>()
     <span class="k">var</span> score = <span class="n">10</span>
     <span class="k">var</span> speed = <span class="n">2.5</span>
     <span class="k">var</span> name = <span class="s">&quot;Sam&quot;</span>
@@ -54,7 +54,7 @@ Sam
 true</pre></div>
 <p>Those are Jamo's four simple types: <code>int</code> for whole numbers, <code>float</code> for decimals, <code>string</code> for text and <code>bool</code> for true or false.</p>
 <p>A variable always keeps its type, and Jamo tells you if you get it wrong before the program runs:</p>
-<div class="code"><pre><code><span class="k">func</span> <span class="f">main</span>()
+<div class="code"><a class="run" href="/playground#code=ZnVuYyBtYWluKCkKICAgIHZhciBzY29yZSA9IDEwCiAgICBzY29yZSA9ICJsb3RzIgogICAgcHJpbnQoc2NvcmUpCmVuZA" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">func</span> <span class="f">main</span>()
     <span class="k">var</span> score = <span class="n">10</span>
     score = <span class="s">&quot;lots&quot;</span>
     <span class="f">print</span>(score)
@@ -64,7 +64,7 @@ true</pre></div>
                 ^^^^^^</pre>
 <p><strong>Try it:</strong> make a variable for your age, then add 1 to it and print it.</p>
 <p>A constant is a name for a value that never changes. It goes at the top of the file, outside any function, and every function can use it:</p>
-<div class="code"><pre><code><span class="k">const</span> <span class="t">LIVES</span> = <span class="n">3</span>
+<div class="code"><a class="run" href="/playground#code=Y29uc3QgTElWRVMgPSAzCmNvbnN0IE5BTUUgPSAiSmFtbyIKCmZ1bmMgbWFpbigpCiAgICBwcmludChmIntOQU1FfSBzdGFydHMgd2l0aCB7TElWRVN9IGxpdmVzIikKZW5k" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">const</span> <span class="t">LIVES</span> = <span class="n">3</span>
 <span class="k">const</span> <span class="t">NAME</span> = <span class="s">&quot;Jamo&quot;</span>
 
 <span class="k">func</span> <span class="f">main</span>()
@@ -72,7 +72,7 @@ true</pre></div>
 <span class="k">end</span></code></pre></div>
 <div class="output"><div class="file">Output</div><pre>Jamo starts with 3 lives</pre></div>
 <h2 id="3-math">3. Math</h2>
-<div class="code"><pre><code><span class="k">func</span> <span class="f">main</span>()
+<div class="code"><a class="run" href="/playground#code=ZnVuYyBtYWluKCkKICAgIHByaW50KDIgKyAzICogNCkKICAgIHByaW50KCgyICsgMykgKiA0KQogICAgcHJpbnQoNyAvIDIpCiAgICBwcmludCg3ICUgMikKICAgIHByaW50KDcuMCAvIDIuMCkKICAgIHZhciBjb2lucyA9IDUKICAgIGNvaW5zICs9IDEwCiAgICBjb2lucyAqPSAyCiAgICBwcmludChjb2lucykKZW5k" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">func</span> <span class="f">main</span>()
     <span class="f">print</span>(<span class="n">2</span> + <span class="n">3</span> * <span class="n">4</span>)
     <span class="f">print</span>((<span class="n">2</span> + <span class="n">3</span>) * <span class="n">4</span>)
     <span class="f">print</span>(<span class="n">7</span> / <span class="n">2</span>)
@@ -90,7 +90,7 @@ true</pre></div>
 3.5
 30</pre></div>
 <p>Dividing two ints drops the remainder, and <code>%</code> gives you the remainder. Jamo won't mix ints and floats by itself, so convert one with <code>float(x)</code> or <code>int(x)</code>:</p>
-<div class="code"><pre><code><span class="k">func</span> <span class="f">main</span>()
+<div class="code"><a class="run" href="/playground#code=ZnVuYyBtYWluKCkKICAgIHZhciBjb3VudCA9IDMKICAgIHByaW50KGZsb2F0KGNvdW50KSAqIDEuNSkKICAgIHByaW50KGludCg0LjkpKQplbmQ" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">func</span> <span class="f">main</span>()
     <span class="k">var</span> count = <span class="n">3</span>
     <span class="f">print</span>(<span class="t">float</span>(count) * <span class="n">1.5</span>)
     <span class="f">print</span>(<span class="t">int</span>(<span class="n">4.9</span>))
@@ -100,7 +100,7 @@ true</pre></div>
 <p><strong>Try it:</strong> work out how many minutes are in a week.</p>
 <h2 id="4-text">4. Text</h2>
 <p><code>+</code> joins strings. An f-string, which starts with <code>f&quot;</code>, puts values right inside the text.</p>
-<div class="code"><pre><code><span class="k">func</span> <span class="f">main</span>()
+<div class="code"><a class="run" href="/playground#code=ZnVuYyBtYWluKCkKICAgIHZhciBuYW1lID0gIlNhbSIKICAgIHZhciBzY29yZSA9IDEyCiAgICBwcmludCgiSGkgIiArIG5hbWUpCiAgICBwcmludChmIntuYW1lfSBoYXMge3Njb3JlICsgMX0gcG9pbnRzIikKICAgIHByaW50KGxlbihuYW1lKSkKICAgIHByaW50KG5hbWVbMF0pCiAgICBwcmludCgib25lXG50d28iKQogICAgcHJpbnQoc3RyaW5nKHNjb3JlKSArICIhIikKZW5k" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">func</span> <span class="f">main</span>()
     <span class="k">var</span> name = <span class="s">&quot;Sam&quot;</span>
     <span class="k">var</span> score = <span class="n">12</span>
     <span class="f">print</span>(<span class="s">&quot;Hi &quot;</span> + name)
@@ -121,7 +121,7 @@ two
 <p><strong>Try it:</strong> print a sentence with your name and age in it, using an f-string.</p>
 <h2 id="5-making-choices">5. Making choices</h2>
 <p><code>if</code> runs code only when something is true. <code>elif</code> and <code>else</code> are optional.</p>
-<div class="code"><pre><code><span class="k">func</span> <span class="f">main</span>()
+<div class="code"><a class="run" href="/playground#code=ZnVuYyBtYWluKCkKICAgIHZhciBzY29yZSA9IDc1CiAgICBpZiBzY29yZSA-PSA5MAogICAgICAgIHByaW50KCJBbWF6aW5nIikKICAgIGVsaWYgc2NvcmUgPj0gNTAKICAgICAgICBwcmludCgiR29vZCIpCiAgICBlbHNlCiAgICAgICAgcHJpbnQoIktlZXAgdHJ5aW5nIikKICAgIGVuZAogICAgaWYgc2NvcmUgPiA1MCBhbmQgc2NvcmUgPCAxMDAKICAgICAgICBwcmludCgiSW4gdGhlIG1pZGRsZSIpCiAgICBlbmQKICAgIGlmIG5vdCAoc2NvcmUgPT0gMCkKICAgICAgICBwcmludCgiTm90IHplcm8iKQogICAgZW5kCmVuZA" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">func</span> <span class="f">main</span>()
     <span class="k">var</span> score = <span class="n">75</span>
     <span class="k">if</span> score &gt;= <span class="n">90</span>
         <span class="f">print</span>(<span class="s">&quot;Amazing&quot;</span>)
@@ -144,7 +144,7 @@ Not zero</pre></div>
 <p><strong>Try it:</strong> print whether a number is even or odd. <code>%</code> will help.</p>
 <h2 id="6-loops">6. Loops</h2>
 <p><code>for</code> counts, and it stops before the last number. <code>while</code> keeps going as long as something is true.</p>
-<div class="code"><pre><code><span class="k">func</span> <span class="f">main</span>()
+<div class="code"><a class="run" href="/playground#code=ZnVuYyBtYWluKCkKICAgIGZvciBpIGluIDAuLjMKICAgICAgICBwcmludChpKQogICAgZW5kCiAgICB2YXIgbGVmdCA9IDMKICAgIHdoaWxlIGxlZnQgPiAwCiAgICAgICAgcHJpbnQoZiJ7bGVmdH0gbGVmdCIpCiAgICAgICAgbGVmdCAtPSAxCiAgICBlbmQKICAgIGZvciBpIGluIDAuLjEwCiAgICAgICAgaWYgaSA9PSAxCiAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgZW5kCiAgICAgICAgaWYgaSA9PSAzCiAgICAgICAgICAgIGJyZWFrCiAgICAgICAgZW5kCiAgICAgICAgcHJpbnQoaSAqIDEwMCkKICAgIGVuZAplbmQ" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">func</span> <span class="f">main</span>()
     <span class="k">for</span> i <span class="k">in</span> <span class="n">0</span>..<span class="n">3</span>
         <span class="f">print</span>(i)
     <span class="k">end</span>
@@ -175,7 +175,7 @@ Not zero</pre></div>
 <p><strong>Try it:</strong> add up all the numbers from 1 to 100. You should get 5050.</p>
 <h2 id="7-functions">7. Functions</h2>
 <p>A function has a name, and can take inputs and give back a value. Inputs and the answer need their types written out.</p>
-<div class="code"><pre><code><span class="k">func</span> <span class="f">add</span>(a: <span class="t">int</span>, b: <span class="t">int</span>): <span class="t">int</span>
+<div class="code"><a class="run" href="/playground#code=ZnVuYyBhZGQoYTogaW50LCBiOiBpbnQpOiBpbnQKICAgIHJldHVybiBhICsgYgplbmQKCmZ1bmMgZ3JlZXQobmFtZTogc3RyaW5nKQogICAgcHJpbnQoZiJIZWxsbywge25hbWV9ISIpCmVuZAoKZnVuYyBtYWluKCkKICAgIHByaW50KGFkZCgyLCAzKSkKICAgIGdyZWV0KCJTYW0iKQplbmQ" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">func</span> <span class="f">add</span>(a: <span class="t">int</span>, b: <span class="t">int</span>): <span class="t">int</span>
     <span class="k">return</span> a + b
 <span class="k">end</span>
 
@@ -191,7 +191,7 @@ Not zero</pre></div>
 Hello, Sam!</pre></div>
 <p>Functions can be written in any order, and can call themselves.</p>
 <p>If a program stops with a problem while it's running, Jamo shows where, and which calls led there:</p>
-<div class="code"><pre><code><span class="k">func</span> <span class="f">half</span>(n: <span class="t">int</span>, by: <span class="t">int</span>): <span class="t">int</span>
+<div class="code"><a class="run" href="/playground#code=ZnVuYyBoYWxmKG46IGludCwgYnk6IGludCk6IGludAogICAgcmV0dXJuIG4gLyBieQplbmQKCmZ1bmMgbWFpbigpCiAgICBwcmludChoYWxmKDQsIDApKQplbmQ" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">func</span> <span class="f">half</span>(n: <span class="t">int</span>, by: <span class="t">int</span>): <span class="t">int</span>
     <span class="k">return</span> n / by
 <span class="k">end</span>
 
@@ -201,7 +201,7 @@ Hello, Sam!</pre></div>
 <pre class="plain">main.jamo line 2: Error: division by zero
     called from main, main.jamo line 6</pre>
 <p>A variable made outside every function can be used and changed by all of them:</p>
-<div class="code"><pre><code><span class="k">var</span> score = <span class="n">0</span>
+<div class="code"><a class="run" href="/playground#code=dmFyIHNjb3JlID0gMAoKZnVuYyBhZGRfcG9pbnRzKHBvaW50czogaW50KQogICAgc2NvcmUgKz0gcG9pbnRzCmVuZAoKZnVuYyBtYWluKCkKICAgIGFkZF9wb2ludHMoNSkKICAgIGFkZF9wb2ludHMoMykKICAgIHByaW50KHNjb3JlKQplbmQ" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">var</span> score = <span class="n">0</span>
 
 <span class="k">func</span> <span class="f">add_points</span>(points: <span class="t">int</span>)
     score += points
@@ -217,7 +217,7 @@ Hello, Sam!</pre></div>
 <p><strong>Try it:</strong> write a function that gives back the bigger of two numbers.</p>
 <h2 id="8-arrays">8. Arrays</h2>
 <p>An array is a list of values that all share one type.</p>
-<div class="code"><pre><code><span class="k">func</span> <span class="f">total</span>(items: [<span class="t">int</span>]): <span class="t">int</span>
+<div class="code"><a class="run" href="/playground#code=ZnVuYyB0b3RhbChpdGVtczogW2ludF0pOiBpbnQKICAgIHZhciBzdW0gPSAwCiAgICBmb3IgaXRlbSBpbiBpdGVtcwogICAgICAgIHN1bSArPSBpdGVtCiAgICBlbmQKICAgIHJldHVybiBzdW0KZW5kCgpmdW5jIG1haW4oKQogICAgdmFyIGl0ZW1zID0gWzEsIDIsIDNdCiAgICBpdGVtcy5hZGQoNCkKICAgIGl0ZW1zWzBdID0gMTAKICAgIHByaW50KGl0ZW1zKQogICAgcHJpbnQobGVuKGl0ZW1zKSkKICAgIHByaW50KHRvdGFsKGl0ZW1zKSkKICAgIHByaW50KGl0ZW1zLnBvcCgpKQogICAgcHJpbnQoaXRlbXMpCiAgICB2YXIgbmFtZXM6IFtzdHJpbmddID0gW10KICAgIG5hbWVzLmFkZCgiU2FtIikKICAgIHByaW50KG5hbWVzKQplbmQ" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">func</span> <span class="f">total</span>(items: [<span class="t">int</span>]): <span class="t">int</span>
     <span class="k">var</span> sum = <span class="n">0</span>
     <span class="k">for</span> item <span class="k">in</span> items
         sum += item
@@ -248,7 +248,7 @@ Hello, Sam!</pre></div>
 <p><strong>Try it:</strong> make an array of numbers, then print the largest one.</p>
 <h2 id="9-structs">9. Structs</h2>
 <p>A struct groups values together. A method is a function that belongs to a struct, and <code>self</code> is the one it was called on.</p>
-<div class="code"><pre><code><span class="k">struct</span> <span class="t">Enemy</span>
+<div class="code"><a class="run" href="/playground#code=c3RydWN0IEVuZW15CiAgICBuYW1lOiBzdHJpbmcKICAgIGhlYWx0aDogaW50CmVuZAoKZnVuYyBFbmVteS5oaXQoZGFtYWdlOiBpbnQpCiAgICBzZWxmLmhlYWx0aCAtPSBkYW1hZ2UKZW5kCgpmdW5jIEVuZW15LmlzX2FsaXZlKCk6IGJvb2wKICAgIHJldHVybiBzZWxmLmhlYWx0aCA-IDAKZW5kCgpmdW5jIG1haW4oKQogICAgdmFyIGltcCA9IEVuZW15e25hbWU6ICJpbXAiLCBoZWFsdGg6IDN9CiAgICBpbXAuaGl0KDEpCiAgICBwcmludChpbXApCiAgICBwcmludChpbXAuaXNfYWxpdmUoKSkKICAgIGltcC5oZWFsdGggPSAwCiAgICBwcmludChpbXAuaXNfYWxpdmUoKSkKICAgIHZhciBlbmVtaWVzID0gW2ltcCwgRW5lbXl7bmFtZTogImJhdCIsIGhlYWx0aDogMX1dCiAgICBmb3IgZW5lbXkgaW4gZW5lbWllcwogICAgICAgIGVuZW15LmhpdCgxKQogICAgZW5kCiAgICBwcmludChlbmVtaWVzWzFdLmhlYWx0aCkKZW5k" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">struct</span> <span class="t">Enemy</span>
     name: <span class="t">string</span>
     health: <span class="t">int</span>
 <span class="k">end</span>
@@ -282,7 +282,7 @@ false
 <p><strong>Try it:</strong> make a <code>Player</code> struct with a score, and a method that adds to it.</p>
 <h2 id="10-enums-and-match">10. Enums and match</h2>
 <p>An enum is a type with a fixed list of values. <code>match</code> picks one case to run.</p>
-<div class="code"><pre><code><span class="k">enum</span> <span class="t">Mood</span>
+<div class="code"><a class="run" href="/playground#code=ZW51bSBNb29kCiAgICBDQUxNCiAgICBBTkdSWQplbmQKCmZ1bmMgZGVzY3JpYmUobW9vZDogTW9vZCk6IHN0cmluZwogICAgbWF0Y2ggbW9vZAogICAgICAgIGNhc2UgTW9vZC5DQUxNCiAgICAgICAgICAgIHJldHVybiAicmVsYXhlZCIKICAgICAgICBjYXNlIE1vb2QuQU5HUlkKICAgICAgICAgICAgcmV0dXJuICJmdXJpb3VzIgogICAgZW5kCmVuZAoKZnVuYyBtYWluKCkKICAgIHZhciBtb29kID0gTW9vZC5BTkdSWQogICAgcHJpbnQoZGVzY3JpYmUobW9vZCkpCiAgICBwcmludChtb29kID09IE1vb2QuQ0FMTSkKICAgIG1hdGNoIDIgKyAyCiAgICAgICAgY2FzZSA0CiAgICAgICAgICAgIHByaW50KCJmb3VyIikKICAgICAgICBlbHNlCiAgICAgICAgICAgIHByaW50KCJzb21ldGhpbmcgZWxzZSIpCiAgICBlbmQKZW5k" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">enum</span> <span class="t">Mood</span>
     <span class="t">CALM</span>
     <span class="t">ANGRY</span>
 <span class="k">end</span>
@@ -314,7 +314,7 @@ four</pre></div>
 <p><strong>Try it:</strong> add a <code>SLEEPY</code> mood, and see what Jamo says before you fix <code>describe</code>.</p>
 <h3 id="members-that-carry-values">Members that carry values</h3>
 <p>A member can carry values of its own, written in <code>( )</code> after its name. Each member carries different things, and <code>match</code> takes them out again: <code>case Shape.CIRCLE(r)</code> runs when the shape is a circle, with its radius in <code>r</code>.</p>
-<div class="code"><pre><code><span class="k">enum</span> <span class="t">Shape</span>
+<div class="code"><a class="run" href="/playground#code=ZW51bSBTaGFwZQogICAgQ0lSQ0xFKHJhZGl1czogZmxvYXQpCiAgICBSRUNUKHdpZHRoOiBmbG9hdCwgaGVpZ2h0OiBmbG9hdCkKICAgIEVNUFRZCmVuZAoKZnVuYyBhcmVhKHNoYXBlOiBTaGFwZSk6IGZsb2F0CiAgICBtYXRjaCBzaGFwZQogICAgICAgIGNhc2UgU2hhcGUuQ0lSQ0xFKHIpCiAgICAgICAgICAgIHJldHVybiAzLjE0ICogciAqIHIKICAgICAgICBjYXNlIFNoYXBlLlJFQ1QodywgaCkKICAgICAgICAgICAgcmV0dXJuIHcgKiBoCiAgICAgICAgY2FzZSBTaGFwZS5FTVBUWQogICAgICAgICAgICByZXR1cm4gMC4wCiAgICBlbmQKZW5kCgpmdW5jIG1haW4oKQogICAgdmFyIHNoYXBlcyA9IFtTaGFwZS5DSVJDTEUoMS4wKSwgU2hhcGUuUkVDVCgyLjAsIDMuMCksIFNoYXBlLkVNUFRZXQogICAgZm9yIHNoYXBlIGluIHNoYXBlcwogICAgICAgIHByaW50KGYie3NoYXBlfToge2FyZWEoc2hhcGUpfSIpCiAgICBlbmQKZW5k" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">enum</span> <span class="t">Shape</span>
     <span class="f">CIRCLE</span>(radius: <span class="t">float</span>)
     <span class="f">RECT</span>(width: <span class="t">float</span>, height: <span class="t">float</span>)
     <span class="t">EMPTY</span>
@@ -344,7 +344,7 @@ Shape.EMPTY: 0.0</pre></div>
 <p><strong>Try it:</strong> add a <code>TRIANGLE(base: float, height: float)</code> member, and see what Jamo says before you fix <code>area</code>.</p>
 <h2 id="11-typing-and-files">11. Typing and files</h2>
 <p><code>input()</code> reads a line that someone types. <code>int(text)</code> and <code>float(text)</code> turn text into numbers.</p>
-<div class="code"><pre><code><span class="k">func</span> <span class="f">main</span>()
+<div class="code"><a class="run" href="/playground#code=ZnVuYyBtYWluKCkKICAgIHByaW50KCJXaGF0J3MgeW91ciBuYW1lPyIpCiAgICB2YXIgbmFtZSA9IGlucHV0KCkKICAgIHByaW50KCJIb3cgb2xkIGFyZSB5b3U_IikKICAgIHZhciBhZ2UgPSBpbnQoaW5wdXQoKSkKICAgIHByaW50KGYie25hbWV9IHdpbGwgYmUge2FnZSArIDF9IG5leHQgeWVhci4iKQplbmQ" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">func</span> <span class="f">main</span>()
     <span class="f">print</span>(<span class="s">&quot;What&#x27;s your name?&quot;</span>)
     <span class="k">var</span> name = <span class="f">input</span>()
     <span class="f">print</span>(<span class="s">&quot;How old are you?&quot;</span>)
@@ -365,7 +365,7 @@ Sam will be 13 next year.</pre></div>
 <span class="k">end</span></code></pre></div>
 <div class="output"><div class="file">Output</div><pre>42</pre></div>
 <p>If a program can't read a file, or the text isn't a number, it stops with a clear error. So check first: <code>exists(path)</code> says whether a file is there, and <code>is_int(text)</code> and <code>is_float(text)</code> from <code>text.jamo</code> say whether <code>int</code> and <code>float</code> will work:</p>
-<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;text.jamo&quot;</span>
+<div class="code"><a class="run" href="/playground#code=dXNlICJ0ZXh0LmphbW8iCgpmdW5jIG1haW4oKQogICAgcHJpbnQoIkhvdyBtYW55IGxpdmVzPyIpCiAgICB2YXIgdHlwZWQgPSBpbnB1dCgpCiAgICBpZiBpc19pbnQodHlwZWQpCiAgICAgICAgcHJpbnQoZiJTdGFydGluZyB3aXRoIHtpbnQodHlwZWQpfSBsaXZlcyIpCiAgICBlbHNlCiAgICAgICAgcHJpbnQoZiJ7dHlwZWR9IGlzbid0IGEgd2hvbGUgbnVtYmVyIikKICAgIGVuZAplbmQ" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">use</span> <span class="s">&quot;text.jamo&quot;</span>
 
 <span class="k">func</span> <span class="f">main</span>()
     <span class="f">print</span>(<span class="s">&quot;How many lives?&quot;</span>)
@@ -380,7 +380,7 @@ Sam will be 13 next year.</pre></div>
 <div class="output"><div class="file">Output</div><pre>How many lives?
 lots isn&#x27;t a whole number</pre></div>
 <p>Or, when a fallback is all you need, the <code>_or</code> versions never stop the program. <code>int_or</code> and <code>float_or</code> are in <code>text.jamo</code>, and <code>read_file_or</code> and <code>try_write_file</code> in <code>files.jamo</code>:</p>
-<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;text.jamo&quot;</span>
+<div class="code"><a class="run" href="/playground#code=dXNlICJ0ZXh0LmphbW8iCnVzZSAiZmlsZXMuamFtbyIKCmZ1bmMgbWFpbigpCiAgICB2YXIgbGl2ZXMgPSBpbnRfb3IoImxvdHMiLCAzKQogICAgcHJpbnQobGl2ZXMpCiAgICB2YXIgc2F2ZWQgPSByZWFkX2ZpbGVfb3IoIm5vIHNhdmUgeWV0LnR4dCIsICJuZXcgZ2FtZSIpCiAgICBwcmludChzYXZlZCkKICAgIHByaW50KHRyeV93cml0ZV9maWxlKCJubyBzdWNoIGZvbGRlclxcc2F2ZS50eHQiLCAibGV2ZWwgMiIpKQplbmQ" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">use</span> <span class="s">&quot;text.jamo&quot;</span>
 <span class="k">use</span> <span class="s">&quot;files.jamo&quot;</span>
 
 <span class="k">func</span> <span class="f">main</span>()
@@ -450,7 +450,7 @@ boo
 <p>Inside <code>goblins.jamo</code> nothing changes: it calls its own <code>make_noise()</code> as usual. Other files reach everything in it through the name: <code>goblins.SPEED</code>, <code>goblins.Goblin</code> as a type, <code>goblins.Goblin{hp: 3}</code> to make one, and <code>goblins.Mood.ANGRY</code>. So two files can each have their own <code>Enemy</code> struct too. A file used with <code>as</code> has to be used with <code>as</code> everywhere it's used. Interfaces are the one thing still shared by the whole program.</p>
 <h2 id="13-a-window">13. A window</h2>
 <p><code>use &quot;window.jamo&quot;</code> opens a real window, and reads the keyboard and mouse. It comes with Jamo, so there's nothing to download.</p>
-<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;window.jamo&quot;</span>
+<div class="code"><a class="run" href="/playground#code=dXNlICJ3aW5kb3cuamFtbyIKCmZ1bmMgbWFpbigpCiAgICB2YXIgd2luZG93ID0gb3Blbl93aW5kb3coIk15IGdhbWUiLCA2NDAsIDM2MCkKICAgIHZhciB4ID0gMAogICAgd2hpbGUgd2luZG93LmlzX29wZW4oKQogICAgICAgIGlmIHdpbmRvdy5rZXlfZG93bigicmlnaHQiKQogICAgICAgICAgICB4ICs9IDEKICAgICAgICBlbmQKICAgICAgICBpZiB3aW5kb3cua2V5X3ByZXNzZWQoInNwYWNlIikKICAgICAgICAgICAgcHJpbnQoZiJKdW1wIGF0IHt4fSEiKQogICAgICAgIGVuZAogICAgICAgIGlmIHdpbmRvdy5rZXlfZG93bigiZXNjYXBlIikKICAgICAgICAgICAgd2luZG93LmNsb3NlKCkKICAgICAgICBlbmQKICAgICAgICB3aW5kb3cud2FpdF9mcmFtZSg2MCkKICAgIGVuZAplbmQ" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">use</span> <span class="s">&quot;window.jamo&quot;</span>
 
 <span class="k">func</span> <span class="f">main</span>()
     <span class="k">var</span> window = <span class="f">open_window</span>(<span class="s">&quot;My game&quot;</span>, <span class="n">640</span>, <span class="n">360</span>)
@@ -472,7 +472,7 @@ boo
 <p><code>is_open()</code> handles everything Windows sends, so call it once a frame. <code>wait_frame(60)</code> keeps it at 60 frames a second. A window also knows <code>key_released</code>, <code>key_repeated</code> (true again while a key is held), <code>typed()</code> (the letters typed this frame), <code>mouse_x</code>, <code>mouse_y</code>, <code>mouse_down(&quot;left&quot;)</code>, <code>mouse_pressed(&quot;left&quot;)</code>, <code>wheel</code>, <code>width</code>, <code>height</code>, <code>frame_time</code>, <code>set_title</code>, <code>move</code> and <code>resize</code>. Keys are named like <code>&quot;a&quot;</code>, <code>&quot;5&quot;</code>, <code>&quot;left&quot;</code>, <code>&quot;space&quot;</code> and <code>&quot;enter&quot;</code>.</p>
 <h2 id="14-drawing">14. Drawing</h2>
 <p><code>use &quot;gfx.jamo&quot;</code> draws shapes, text and PNG pictures in a window. It loads <code>window.jamo</code> for you.</p>
-<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;gfx.jamo&quot;</span>
+<div class="code"><a class="run" href="/playground#code=dXNlICJnZnguamFtbyIKCmZ1bmMgbWFpbigpCiAgICB2YXIgd2luZG93ID0gb3Blbl93aW5kb3coIkRyYXdpbmciLCA2NDAsIDM2MCkKICAgIHZhciBzY3JlZW4gPSBzdGFydF9nZngod2luZG93KQogICAgdmFyIHggPSA0MC4wCiAgICB3aGlsZSB3aW5kb3cuaXNfb3BlbigpCiAgICAgICAgeCArPSAyLjAKICAgICAgICBpZiB4ID4gNjAwLjAKICAgICAgICAgICAgeCA9IDQwLjAKICAgICAgICBlbmQKICAgICAgICBzY3JlZW4uY2xlYXIocmdiKDIwLCAyNCwgNDApKQogICAgICAgIHNjcmVlbi5yZWN0KDIwLjAsIDMwMC4wLCA2MDAuMCwgMjAuMCwgcmdiKDgwLCAyMDAsIDEyMCkpCiAgICAgICAgc2NyZWVuLmNpcmNsZSh4LCAyNzAuMCwgMzAuMCwgcmdiKDI1NSwgODAsIDYwKSkKICAgICAgICBzY3JlZW4ubGluZSgyMC4wLCAyMC4wLCA2MjAuMCwgNjAuMCwgMy4wLCByZ2IoMjU1LCAyMTAsIDYwKSkKICAgICAgICBzY3JlZW4udGV4dChmInggaXMge2ludCh4KX0iLCAyMC4wLCA4MC4wLCAyNC4wLCByZ2IoMjU1LCAyNTUsIDI1NSkpCiAgICAgICAgc2NyZWVuLnNob3coKQogICAgICAgIHdpbmRvdy53YWl0X2ZyYW1lKDYwKQogICAgZW5kCmVuZA" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">use</span> <span class="s">&quot;gfx.jamo&quot;</span>
 
 <span class="k">func</span> <span class="f">main</span>()
     <span class="k">var</span> window = <span class="f">open_window</span>(<span class="s">&quot;Drawing&quot;</span>, <span class="n">640</span>, <span class="n">360</span>)
@@ -495,7 +495,7 @@ boo
 <p>Positions are floats, counting pixels from the window's top left. Colors use <code>rgb(red, green, blue)</code> from 0 to 255, or <code>rgba</code> with a fourth number for how see-through it is. <code>screen.load_image(&quot;ship.png&quot;)</code> loads a PNG picture to draw with <code>screen.image(picture, x, y)</code> or <code>image_sized</code>. Call <code>show()</code> once a frame to put what you drew on the window.</p>
 <h3 id="sprites-and-animation">Sprites and animation</h3>
 <p><code>use &quot;sprite.jamo&quot;</code> draws characters that move. A sprite sheet is one picture cut into frames of the same size, counted from 0, left to right and then down. You can load one with <code>screen.load_pixel_image(&quot;hero.png&quot;)</code>, which keeps pixel art sharp, or write it as text right in your code: each letter picks a color from a list, <code>0</code> to <code>9</code> and then <code>a</code> to <code>z</code>, and <code>.</code> is see-through.</p>
-<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;sprite.jamo&quot;</span>
+<div class="code"><a class="run" href="/playground#code=dXNlICJzcHJpdGUuamFtbyIKCmZ1bmMgbWFpbigpCiAgICB2YXIgd2luZG93ID0gb3Blbl93aW5kb3coIkJsaW5raW5nIGZhY2UiLCAzMjAsIDI0MCkKICAgIHZhciBzY3JlZW4gPSBzdGFydF9nZngod2luZG93KQogICAgdmFyIHllbGxvdyA9IHJnYigyNTUsIDIxMCwgNjApCiAgICB2YXIgZGFyayA9IHJnYig0MCwgMzAsIDIwKQogICAgIyBUd28gNiBieSA2IGZyYW1lcyBzaWRlIGJ5IHNpZGU6IGV5ZXMgb3BlbiwgdGhlbiBleWVzIHNodXQKICAgIHZhciBhcnQgPSBzY3JlZW4uaW1hZ2VfZnJvbV90ZXh0KFsiLjAwMDAuLjAwMDAuIiwgIjAxMDAxMDAwMDAwMCIsICIwMDAwMDAwMTExMTAiLCAiMDEwMDEwMDAwMDAwIiwgIjAwMTEwMDAwMTEwMCIsICIuMDAwMC4uMDAwMC4iXSwgW3llbGxvdywgZGFya10pCiAgICB2YXIgZmFjZSA9IHNoZWV0KGFydCwgNiwgNikKICAgIHZhciBibGluayA9IGFuaW1hdGlvbihbMCwgMCwgMCwgMCwgMV0sIDQuMCwgdHJ1ZSkKICAgIHZhciB4ID0gMTIwLjAKICAgIHZhciBmYWNpbmdfbGVmdCA9IGZhbHNlCiAgICB3aGlsZSB3aW5kb3cuaXNfb3BlbigpCiAgICAgICAgaWYgd2luZG93LmtleV9kb3duKCJsZWZ0IikKICAgICAgICAgICAgeCAtPSAzLjAKICAgICAgICAgICAgZmFjaW5nX2xlZnQgPSB0cnVlCiAgICAgICAgZW5kCiAgICAgICAgaWYgd2luZG93LmtleV9kb3duKCJyaWdodCIpCiAgICAgICAgICAgIHggKz0gMy4wCiAgICAgICAgICAgIGZhY2luZ19sZWZ0ID0gZmFsc2UKICAgICAgICBlbmQKICAgICAgICBibGluay51cGRhdGUod2luZG93LmZyYW1lX3RpbWUoKSkKICAgICAgICBzY3JlZW4uY2xlYXIocmdiKDMwLCA2MCwgOTApKQogICAgICAgIHNjcmVlbi5zcHJpdGUoZmFjZSwgYmxpbmsuZnJhbWUoKSwgeCwgOTAuMCwgMTAuMCwgZmFjaW5nX2xlZnQpCiAgICAgICAgc2NyZWVuLnNob3coKQogICAgICAgIHdpbmRvdy53YWl0X2ZyYW1lKDYwKQogICAgZW5kCmVuZA" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">use</span> <span class="s">&quot;sprite.jamo&quot;</span>
 
 <span class="k">func</span> <span class="f">main</span>()
     <span class="k">var</span> window = <span class="f">open_window</span>(<span class="s">&quot;Blinking face&quot;</span>, <span class="n">320</span>, <span class="n">240</span>)
@@ -527,7 +527,7 @@ boo
 <ul><li><code>screen.sprite(sheet, frame, x, y, scale, flipped)</code> draws a frame with its top left at x, y, <code>scale</code> times its size, mirrored when <code>flipped</code> is true. <code>sprite_turned</code> draws it around its middle, turned by an angle in radians.</li><li><code>animation(frames, frames_a_second, looping)</code> plays a list of frame numbers. Call <code>update(seconds)</code> once a frame and draw <code>frame()</code>. One that doesn't loop stops on its last frame, and <code>done()</code> says when it has finished. <code>restart()</code> starts it over.</li><li>Without a sheet, <code>image_part</code> draws part of any image, and <code>image_turned</code> turns and mirrors a whole one.</li></ul>
 <h3 id="particles">Particles</h3>
 <p><code>use &quot;particles.jamo&quot;</code> adds sparks, explosions and smoke. Keep one <code>Particles</code> for the game, add to it when something happens, and update and draw it every frame:</p>
-<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;particles.jamo&quot;</span>
+<div class="code"><a class="run" href="/playground#code=dXNlICJwYXJ0aWNsZXMuamFtbyIKCmZ1bmMgbWFpbigpCiAgICB2YXIgd2luZG93ID0gb3Blbl93aW5kb3coIlNwYXJrcyIsIDY0MCwgNDgwKQogICAgdmFyIHNjcmVlbiA9IHN0YXJ0X2dmeCh3aW5kb3cpCiAgICB2YXIgc3BhcmtzID0gbmV3X3BhcnRpY2xlcygpCiAgICBzcGFya3MuZ3Jhdml0eSA9IDUwMC4wCiAgICB3aGlsZSB3aW5kb3cuaXNfb3BlbigpCiAgICAgICAgaWYgd2luZG93Lm1vdXNlX3ByZXNzZWQoImxlZnQiKQogICAgICAgICAgICBzcGFya3MuYnVyc3QoZmxvYXQod2luZG93Lm1vdXNlX3goKSksIGZsb2F0KHdpbmRvdy5tb3VzZV95KCkpLCA0MCwgcmdiKDI1NSwgMjAwLCA2MCksIDMwMC4wLCAwLjgpCiAgICAgICAgZW5kCiAgICAgICAgc3BhcmtzLnVwZGF0ZSh3aW5kb3cuZnJhbWVfdGltZSgpKQogICAgICAgIHNjcmVlbi5jbGVhcihyZ2IoMjAsIDIwLCAzMCkpCiAgICAgICAgc3BhcmtzLmRyYXcoc2NyZWVuKQogICAgICAgIHNjcmVlbi5zaG93KCkKICAgICAgICB3aW5kb3cud2FpdF9mcmFtZSg2MCkKICAgIGVuZAplbmQ" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">use</span> <span class="s">&quot;particles.jamo&quot;</span>
 
 <span class="k">func</span> <span class="f">main</span>()
     <span class="k">var</span> window = <span class="f">open_window</span>(<span class="s">&quot;Sparks&quot;</span>, <span class="n">640</span>, <span class="n">480</span>)
@@ -547,7 +547,7 @@ boo
 <span class="k">end</span></code></pre></div>
 <h3 id="controllers">Controllers</h3>
 <p><code>use &quot;gamepad.jamo&quot;</code> reads Xbox-style controllers, for up to 4 players. Make one with <code>gamepad(0)</code> for player 1, call <code>update()</code> once a frame, then ask it things:</p>
-<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;gfx.jamo&quot;</span>
+<div class="code"><a class="run" href="/playground#code=dXNlICJnZnguamFtbyIKdXNlICJnYW1lcGFkLmphbW8iCgpmdW5jIG1haW4oKQogICAgdmFyIHdpbmRvdyA9IG9wZW5fd2luZG93KCJQYWQiLCA2NDAsIDQ4MCkKICAgIHZhciBzY3JlZW4gPSBzdGFydF9nZngod2luZG93KQogICAgdmFyIHBhZCA9IGdhbWVwYWQoMCkKICAgIHZhciB4ID0gMzIwLjAKICAgIHZhciB5ID0gMjQwLjAKICAgIHdoaWxlIHdpbmRvdy5pc19vcGVuKCkKICAgICAgICBwYWQudXBkYXRlKCkKICAgICAgICB4ICs9IHBhZC5sZWZ0X3goKSAqIDUuMAogICAgICAgIHkgKz0gcGFkLmxlZnRfeSgpICogNS4wCiAgICAgICAgaWYgcGFkLnByZXNzZWQoImEiKQogICAgICAgICAgICBwYWQucnVtYmxlKDAuNSwgMC41KQogICAgICAgIGVuZAogICAgICAgIGlmIHBhZC5yZWxlYXNlZCgiYSIpCiAgICAgICAgICAgIHBhZC5ydW1ibGUoMC4wLCAwLjApCiAgICAgICAgZW5kCiAgICAgICAgc2NyZWVuLmNsZWFyKHJnYigyMCwgMjAsIDMwKSkKICAgICAgICBzY3JlZW4uY2lyY2xlKHgsIHksIDIwLjAsIHJnYig5MCwgMjAwLCAyNTUpKQogICAgICAgIHNjcmVlbi5zaG93KCkKICAgICAgICB3aW5kb3cud2FpdF9mcmFtZSg2MCkKICAgIGVuZAplbmQ" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">use</span> <span class="s">&quot;gfx.jamo&quot;</span>
 <span class="k">use</span> <span class="s">&quot;gamepad.jamo&quot;</span>
 
 <span class="k">func</span> <span class="f">main</span>()
@@ -576,7 +576,7 @@ boo
 <p><code>burst(x, y, count, color, speed, life)</code> sends particles every way, and <code>spray(x, y, angle, spread, ...)</code> sends them one way, like a jet or a trail. <code>gravity</code> pulls them down (below 0 floats them up, like smoke), <code>drag</code> slows them, and <code>size</code> sets how big new ones are. Each one fades and shrinks as it gets old.</p>
 <h2 id="15-sound">15. Sound</h2>
 <p><code>use &quot;sound.jamo&quot;</code> plays WAV files and made-up tones, many at once.</p>
-<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;gfx.jamo&quot;</span>
+<div class="code"><a class="run" href="/playground#code=dXNlICJnZnguamFtbyIKdXNlICJzb3VuZC5qYW1vIgoKZnVuYyBtYWluKCkKICAgIHZhciB3aW5kb3cgPSBvcGVuX3dpbmRvdygiU291bmQiLCA0MDAsIDIwMCkKICAgIHZhciBzY3JlZW4gPSBzdGFydF9nZngod2luZG93KQogICAgdmFyIHNwZWFrZXJzID0gc3RhcnRfc291bmQoKQogICAgdmFyIGJlZXAgPSB0b25lKDY2MC4wLCAwLjE1LCAic3F1YXJlIikKICAgIHZhciBodW0gPSB0b25lKDExMC4wLCAyLjAsICJzaW5lIikKICAgIHZhciBtdXNpYyA9IHNwZWFrZXJzLnBsYXlfbG9vcChodW0pCiAgICBtdXNpYy5zZXRfdm9sdW1lKDAuMykKICAgIHdoaWxlIHdpbmRvdy5pc19vcGVuKCkKICAgICAgICBpZiB3aW5kb3cua2V5X3ByZXNzZWQoInNwYWNlIikKICAgICAgICAgICAgc3BlYWtlcnMucGxheShiZWVwKQogICAgICAgIGVuZAogICAgICAgIHNwZWFrZXJzLnVwZGF0ZSgpCiAgICAgICAgc2NyZWVuLmNsZWFyKHJnYigzMCwgMzAsIDUwKSkKICAgICAgICBzY3JlZW4udGV4dCgiUHJlc3Mgc3BhY2UgdG8gYmVlcCIsIDIwLjAsIDgwLjAsIDI0LjAsIHJnYigyNTUsIDI1NSwgMjU1KSkKICAgICAgICBzY3JlZW4uc2hvdygpCiAgICAgICAgd2luZG93LndhaXRfZnJhbWUoNjApCiAgICBlbmQKICAgIHNwZWFrZXJzLmNsb3NlKCkKZW5k" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">use</span> <span class="s">&quot;gfx.jamo&quot;</span>
 <span class="k">use</span> <span class="s">&quot;sound.jamo&quot;</span>
 
 <span class="k">func</span> <span class="f">main</span>()
@@ -603,7 +603,7 @@ boo
 <p>To make music in code, start with <code>silence(seconds)</code> and mix clips into it with <code>song.mix(clip, at, volume)</code>, where <code>at</code> is the time in seconds. Each note lands on the exact sample, so a song played as one clip keeps perfect time, and <code>voice.place</code> tells how far the mixer has got through it, in 44,100ths of a second. The Beat Run example makes its whole song this way.</p>
 <h2 id="16-buttons-sliders-and-text-boxes">16. Buttons, sliders and text boxes</h2>
 <p><code>use &quot;ui.jamo&quot;</code> draws controls with gfx. Each control is one call, made every frame, that gives back its value.</p>
-<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;ui.jamo&quot;</span>
+<div class="code"><a class="run" href="/playground#code=dXNlICJ1aS5qYW1vIgoKZnVuYyBtYWluKCkKICAgIHZhciB3aW5kb3cgPSBvcGVuX3dpbmRvdygiRm9ybSIsIDQyMCwgNDIwKQogICAgdmFyIHNjcmVlbiA9IHN0YXJ0X2dmeCh3aW5kb3cpCiAgICB2YXIgdWkgPSBzdGFydF91aShzY3JlZW4pCiAgICB2YXIgbmFtZSA9ICIiCiAgICB2YXIgc291bmQgPSB0cnVlCiAgICB2YXIgdm9sdW1lID0gMC41CiAgICB2YXIgY29sb3JzID0gWyJSZWQiLCAiR3JlZW4iLCAiQmx1ZSJdCiAgICB2YXIgY29sb3IgPSAwCiAgICB3aGlsZSB3aW5kb3cuaXNfb3BlbigpCiAgICAgICAgc2NyZWVuLmNsZWFyKHVpLnRoZW1lLmJhY2tncm91bmQpCiAgICAgICAgdWkuYmVnaW4oKQogICAgICAgIHVpLnRpdGxlKCJOZXcgcGxheWVyIikKICAgICAgICB1aS5sYWJlbCgiTmFtZSIpCiAgICAgICAgbmFtZSA9IHVpLnRleHRfYm94KG5hbWUpCiAgICAgICAgc291bmQgPSB1aS5jaGVja2JveCgiU291bmQiLCBzb3VuZCkKICAgICAgICB2b2x1bWUgPSB1aS5zbGlkZXIoIlZvbHVtZSIsIHZvbHVtZSwgMC4wLCAxLjApCiAgICAgICAgY29sb3IgPSB1aS5saXN0KGNvbG9ycywgY29sb3IsIDMpCiAgICAgICAgaWYgdWkuYnV0dG9uKCJTdGFydCIpCiAgICAgICAgICAgIHByaW50KGYie25hbWV9IHBpY2tlZCB7Y29sb3JzW2NvbG9yXX0iKQogICAgICAgIGVuZAogICAgICAgIHVpLmZpbmlzaCgpCiAgICAgICAgc2NyZWVuLnNob3coKQogICAgICAgIHdpbmRvdy53YWl0X2ZyYW1lKDYwKQogICAgZW5kCmVuZA" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">use</span> <span class="s">&quot;ui.jamo&quot;</span>
 
 <span class="k">func</span> <span class="f">main</span>()
     <span class="k">var</span> window = <span class="f">open_window</span>(<span class="s">&quot;Form&quot;</span>, <span class="n">420</span>, <span class="n">420</span>)
@@ -635,7 +635,7 @@ boo
 <p>Click a control, or press Tab and Shift+Tab, to give it the keyboard. Space and Enter press buttons, Space ticks checkboxes, the arrows move sliders and lists, and text boxes take typing with Backspace, Delete, the arrows, Home and End. Change the look with <code>ui.theme = dark_theme()</code>, or set single colors like <code>ui.theme.accent = rgb(230, 120, 40)</code>.</p>
 <h2 id="17-3d">17. 3D</h2>
 <p><code>use &quot;g3d.jamo&quot;</code> draws 3D scenes with a camera, lights, fog, textures and models. It draws into gfx's picture, so text and shapes can go on top.</p>
-<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;g3d.jamo&quot;</span>
+<div class="code"><a class="run" href="/playground#code=dXNlICJnM2QuamFtbyIKCmZ1bmMgbWFpbigpCiAgICB2YXIgd2luZG93ID0gb3Blbl93aW5kb3coIjNEIiwgODAwLCA1MDApCiAgICB2YXIgc2NyZWVuID0gc3RhcnRfZ2Z4KHdpbmRvdykKICAgIHZhciB3b3JsZCA9IHN0YXJ0XzNkKHNjcmVlbikKICAgIHZhciBjdWJlID0gd29ybGQuY3ViZSgpCiAgICB2YXIgYmFsbCA9IHdvcmxkLnNwaGVyZSgyNCkKICAgIHZhciBncm91bmQgPSB3b3JsZC5wbGFuZSgxLjApCiAgICB2YXIgc2t5ID0gcmdiKDE1MCwgMTkwLCAyMzApCiAgICB3b3JsZC5mb2coc2t5LCAyMC4wLCA2MC4wKQogICAgdmFyIGFuZ2xlID0gMC4wCiAgICB3aGlsZSB3aW5kb3cuaXNfb3BlbigpCiAgICAgICAgYW5nbGUgKz0gMS4wCiAgICAgICAgc2NyZWVuLmNsZWFyKHNreSkKICAgICAgICB3b3JsZC5jYW1lcmEodmVjMyg2LjAsIDQuMCwgOS4wKSwgdmVjMygwLjAsIDAuNSwgMC4wKSkKICAgICAgICB3b3JsZC5kcmF3KGdyb3VuZCwgdmVjMygwLjAsIDAuMCwgMC4wKSwgdmVjMygwLjAsIDAuMCwgMC4wKSwgdmVjMygxMDAuMCwgMS4wLCAxMDAuMCksIHJnYig5MCwgMTQwLCA4MCkpCiAgICAgICAgd29ybGQuZHJhdyhjdWJlLCB2ZWMzKDAuMCwgMC41LCAwLjApLCB2ZWMzKDAuMCwgYW5nbGUsIDAuMCksIHZlYzMoMS4wLCAxLjAsIDEuMCksIHJnYigyMjAsIDcwLCA2MCkpCiAgICAgICAgd29ybGQuZHJhdyhiYWxsLCB2ZWMzKDIuMCwgMC43LCAwLjApLCB2ZWMzKDAuMCwgMC4wLCAwLjApLCB2ZWMzKDEuNCwgMS40LCAxLjQpLCByZ2IoMjQwLCAyNDAsIDI0MCkpCiAgICAgICAgc2NyZWVuLnRleHQoIlNwaW5uaW5nIiwgMTYuMCwgMTYuMCwgMjAuMCwgcmdiKDIwLCAzMCwgNDApKQogICAgICAgIHNjcmVlbi5zaG93KCkKICAgICAgICB3aW5kb3cud2FpdF9mcmFtZSg2MCkKICAgIGVuZAplbmQ" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">use</span> <span class="s">&quot;g3d.jamo&quot;</span>
 
 <span class="k">func</span> <span class="f">main</span>()
     <span class="k">var</span> window = <span class="f">open_window</span>(<span class="s">&quot;3D&quot;</span>, <span class="n">800</span>, <span class="n">500</span>)
@@ -703,6 +703,19 @@ boo
     <span class="k">end</span>
 <span class="k">end</span></code></pre></div>
 <p>Many requests can run at once. <code>cancel()</code> stops one you don't need any more.</p>
+<p>Web services often want more than <code>get</code> and <code>post</code>: another method, like PUT or DELETE, and headers that say what's being sent or who's asking. <code>request_with</code> takes the method, the address, what to send, and a list of headers, each one line like <code>&quot;Name: value&quot;</code>. <code>start_with</code> is the same in the background. <code>start_net_named</code> sets the name servers see as the program asking (its User-Agent), which is <code>Jamo</code> at first:</p>
+<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;net.jamo&quot;</span>
+
+<span class="k">func</span> <span class="f">main</span>()
+    <span class="k">var</span> net = <span class="f">start_net_named</span>(<span class="s">&quot;Score Keeper 1.0&quot;</span>)
+    <span class="k">var</span> headers = [<span class="s">&quot;Content-Type: application/json&quot;</span>, <span class="s">&quot;Authorization: Bearer my-key&quot;</span>]
+    <span class="k">var</span> saved = net.<span class="f">request_with</span>(<span class="s">&quot;PUT&quot;</span>, <span class="s">&quot;https://example.com/scores/sam&quot;</span>, <span class="s">&quot;{\&quot;score\&quot;: 120}&quot;</span>, headers)
+    <span class="f">print</span>(saved.status)
+    <span class="k">var</span> none: [<span class="t">string</span>] = []
+    <span class="k">var</span> gone = net.<span class="f">request_with</span>(<span class="s">&quot;DELETE&quot;</span>, <span class="s">&quot;https://example.com/scores/sam&quot;</span>, <span class="s">&quot;&quot;</span>, none)
+    <span class="f">print</span>(gone.status)
+<span class="k">end</span></code></pre></div>
+<p>A header with a line break in it, or without a <code>:</code>, stops the program with an error, so text from somewhere else can't sneak extra headers in.</p>
 <p>For multiplayer games, programs can talk to each other directly with links. One program listens on a port, and the others connect to it:</p>
 <div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;net.jamo&quot;</span>
 <span class="k">extern</span> <span class="s">&quot;kernel32.dll&quot;</span> <span class="k">func</span> <span class="f">Sleep</span>(milliseconds: i32)
@@ -732,7 +745,7 @@ boo
 <p><strong>Jamo programs have the same power as any other Windows program.</strong> They can read and change your files and reach the internet. Only run programs you trust, the same as with any <code>.exe</code>.</p>
 <h2 id="19-math-and-random-numbers">19. Math and random numbers</h2>
 <p><code>use &quot;math.jamo&quot;</code> has square roots, angles, rounding and random numbers.</p>
-<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;math.jamo&quot;</span>
+<div class="code"><a class="run" href="/playground#code=dXNlICJtYXRoLmphbW8iCgpmdW5jIG1haW4oKQogICAgcHJpbnQoc3FydCgxNi4wKSkKICAgIHByaW50KHJvdW5kKDIuNSkpCiAgICBwcmludChmbG9vcigtMS41KSkKICAgIHByaW50KGNsYW1wX2ludCgxNTAsIDAsIDEwMCkpCiAgICBwcmludChtYXgoMS41LCA0LjApKQogICAgcmFuZG9tX3NlZWQoNykKICAgIHZhciByb2xsID0gcmFuZG9tX2ludCgxLCA2KQogICAgcmFuZG9tX3NlZWQoNykKICAgIHByaW50KHJhbmRvbV9pbnQoMSwgNikgPT0gcm9sbCkKICAgIHZhciB4ID0gcmFuZG9tX2Zsb2F0KCkKICAgIHByaW50KHggPj0gMC4wIGFuZCB4IDwgMS4wKQplbmQ" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">use</span> <span class="s">&quot;math.jamo&quot;</span>
 
 <span class="k">func</span> <span class="f">main</span>()
     <span class="f">print</span>(<span class="f">sqrt</span>(<span class="n">16.0</span>))
@@ -758,7 +771,7 @@ true</pre></div>
 <p><code>random_int(low, high)</code> gives a whole number with both ends included, so <code>random_int(1, 6)</code> rolls a die. <code>random_float()</code> gives a float from 0.0 up to, but never reaching, 1.0. Each run starts from the clock, so the numbers change every time. <code>random_seed(n)</code> starts them over, and the same seed always gives the same numbers, which helps when testing a game. The numbers are fine for games, but not safe for passwords or anything secret.</p>
 <h2 id="20-time">20. Time</h2>
 <p><code>use &quot;time.jamo&quot;</code> tells the time, measures it, and waits.</p>
-<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;time.jamo&quot;</span>
+<div class="code"><a class="run" href="/playground#code=dXNlICJ0aW1lLmphbW8iCgpmdW5jIG1haW4oKQogICAgdmFyIHRvZGF5ID0gbm93KCkKICAgIHByaW50KGYiVG9kYXkgaXMge3RvZGF5LndlZWtkYXlfbmFtZSgpfSwge3RvZGF5LmRhdGVfdGV4dCgpfSwgYW5kIGl0J3Mge3RvZGF5LnRpbWVfdGV4dCgpfS4iKQogICAgdmFyIHN0YXJ0ID0gc2Vjb25kc19zaW5jZV9zdGFydCgpCiAgICBzbGVlcCgwLjUpCiAgICBwcmludChmIlRoYXQgdG9vayB7c2Vjb25kc19zaW5jZV9zdGFydCgpIC0gc3RhcnR9IHNlY29uZHMuIikKZW5k" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">use</span> <span class="s">&quot;time.jamo&quot;</span>
 
 <span class="k">func</span> <span class="f">main</span>()
     <span class="k">var</span> today = <span class="f">now</span>()
@@ -770,7 +783,7 @@ true</pre></div>
 <p><code>seconds_since_start()</code> counts from when the program started, as a float with better than a microsecond's detail, and it never goes backward. <code>sleep(seconds)</code> waits, to about a millisecond, and <code>sleep_ms</code> and <code>time_ms()</code> do the same in whole milliseconds. <code>now()</code> gives a <code>DateTime</code> with <code>year</code>, <code>month</code>, <code>day</code>, <code>hour</code>, <code>minute</code>, <code>second</code>, <code>millisecond</code> and <code>weekday</code>, which is 0 for Sunday up to 6 for Saturday. Its <code>date_text()</code> looks like <code>2026-11-03</code>, <code>time_text()</code> like <code>09:05:30</code>, and <code>weekday_name()</code> like <code>Tuesday</code>.</p>
 <h2 id="21-text-tools">21. Text tools</h2>
 <p><code>use &quot;text.jamo&quot;</code> splits, searches and changes text, and sorts arrays.</p>
-<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;text.jamo&quot;</span>
+<div class="code"><a class="run" href="/playground#code=dXNlICJ0ZXh0LmphbW8iCgpmdW5jIG1haW4oKQogICAgdmFyIGZydWl0ID0gc3BsaXQodHJpbSgiICBhcHBsZXMsIHBlYXJzLHBsdW1zICAiKSwgIiwiKQogICAgZm9yIGkgaW4gMC4ubGVuKGZydWl0KQogICAgICAgIGZydWl0W2ldID0gdHJpbShmcnVpdFtpXSkKICAgIGVuZAogICAgc29ydF9zdHJpbmdzKGZydWl0KQogICAgcHJpbnQoam9pbihmcnVpdCwgIiArICIpKQogICAgcHJpbnQoZmluZCgiYmFuYW5hIiwgIm5hbiIpKQogICAgcHJpbnQoY29udGFpbnMoImJhbmFuYSIsICJ4IikpCiAgICBwcmludChyZXBsYWNlKCJhLWItYyIsICItIiwgIi8iKSkKICAgIHByaW50KHVwcGVyKCJTaG91dCIpKQogICAgcHJpbnQoc2xpY2UoImhlbGxvIiwgMSwgNCkpCiAgICBwcmludChyZXBlYXQoImFiIiwgMykpCiAgICB2YXIgc2NvcmVzID0gWzMwLCAxMCwgMjBdCiAgICBzb3J0X2ludHMoc2NvcmVzKQogICAgcmV2ZXJzZV9pbnRzKHNjb3JlcykKICAgIHByaW50KHNjb3JlcykKZW5k" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">use</span> <span class="s">&quot;text.jamo&quot;</span>
 
 <span class="k">func</span> <span class="f">main</span>()
     <span class="k">var</span> fruit = <span class="f">split</span>(<span class="f">trim</span>(<span class="s">&quot;  apples, pears,plums  &quot;</span>), <span class="s">&quot;,&quot;</span>)
@@ -802,7 +815,7 @@ ababab
 <p><code>sort_ints</code>, <code>sort_strings</code>, <code>reverse_ints</code> and <code>reverse_strings</code> change the array you give them, instead of making a new one. Text sorts by its bytes, so capitals come before small letters: <code>&quot;Zoo&quot;</code> before <code>&quot;apple&quot;</code>.</p>
 <h2 id="22-dictionaries-text-builders-and-bytes">22. Dictionaries, text builders and bytes</h2>
 <p><code>use &quot;dict.jamo&quot;</code> looks things up by name. A <code>Dict</code> maps text to ints, and a <code>TextDict</code> maps text to text:</p>
-<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;dict.jamo&quot;</span>
+<div class="code"><a class="run" href="/playground#code=dXNlICJkaWN0LmphbW8iCgpmdW5jIG1haW4oKQogICAgdmFyIHNjb3JlcyA9IG5ld19kaWN0KCkKICAgIHNjb3Jlcy5zZXQoIlNhbSIsIDEyMCkKICAgIHNjb3Jlcy5zZXQoIkF2YSIsIDk1KQogICAgc2NvcmVzLnNldCgiU2FtIiwgMTMwKQogICAgcHJpbnQoc2NvcmVzLmdldCgiU2FtIikpCiAgICBwcmludChzY29yZXMuaGFzKCJNYXgiKSkKICAgIHByaW50KHNjb3Jlcy5nZXRfb3IoIk1heCIsIDApKQogICAgcHJpbnQoc2NvcmVzLnNpemUoKSkKZW5k" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">use</span> <span class="s">&quot;dict.jamo&quot;</span>
 
 <span class="k">func</span> <span class="f">main</span>()
     <span class="k">var</span> scores = <span class="f">new_dict</span>()
@@ -820,7 +833,7 @@ false
 2</pre></div>
 <p><code>get</code> stops with an error when the key is missing, so use <code>has</code> or <code>get_or</code> when it might be. <code>remove</code> takes a key out, and <code>key_list()</code> gives every key.</p>
 <p><code>use &quot;builder.jamo&quot;</code> builds big text quickly. Joining with <code>+</code> copies everything each time, but a <code>TextBuilder</code> adds to one buffer:</p>
-<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;builder.jamo&quot;</span>
+<div class="code"><a class="run" href="/playground#code=dXNlICJidWlsZGVyLmphbW8iCgpmdW5jIG1haW4oKQogICAgdmFyIHBhZ2UgPSBuZXdfYnVpbGRlcigpCiAgICBmb3IgaSBpbiAxLi40CiAgICAgICAgcGFnZS5saW5lKGYiTGluZSB7aX0iKQogICAgZW5kCiAgICBwYWdlLmFkZCgiVGhlIGVuZCIpCiAgICBwcmludChwYWdlLnRleHQoKSkKZW5k" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">use</span> <span class="s">&quot;builder.jamo&quot;</span>
 
 <span class="k">func</span> <span class="f">main</span>()
     <span class="k">var</span> page = <span class="f">new_builder</span>()
@@ -838,7 +851,7 @@ The end</pre></div>
 <h2 id="23-making-a-whole-game">23. Making a whole game</h2>
 <p>The quickest start is <code>jamo new --game my_game</code>, which makes a folder with a small game already working: a square you move with the arrow keys, catching coins. Change it bit by bit from there.</p>
 <p>Here's a bigger one, made from the parts you've seen. Stars fall, you catch them, and three misses ends the game:</p>
-<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;gfx.jamo&quot;</span>
+<div class="code"><a class="run" href="/playground#code=dXNlICJnZnguamFtbyIKdXNlICJzb3VuZC5qYW1vIgp1c2UgIm1hdGguamFtbyIKCmNvbnN0IFdJRFRIID0gNDgwCmNvbnN0IEhFSUdIVCA9IDY0MAoKZW51bSBNb2RlCiAgICBQTEFZSU5HCiAgICBPVkVSCmVuZAoKc3RydWN0IFN0YXIKICAgIHg6IGZsb2F0CiAgICB5OiBmbG9hdAogICAgc3BlZWQ6IGZsb2F0CmVuZAoKc3RydWN0IEdhbWUKICAgIG1vZGU6IE1vZGUKICAgIHBsYXllcl94OiBmbG9hdAogICAgc3RhcnM6IFtTdGFyXQogICAgc2NvcmU6IGludAogICAgbWlzc2VkOiBpbnQKICAgIG5leHRfc3RhcjogZmxvYXQKZW5kCgpmdW5jIG5ld19nYW1lKCk6IEdhbWUKICAgIHJldHVybiBHYW1le21vZGU6IE1vZGUuUExBWUlORywgcGxheWVyX3g6IDIyMC4wLCBzdGFyczogW10sIHNjb3JlOiAwLCBtaXNzZWQ6IDAsIG5leHRfc3RhcjogMC4wfQplbmQKCiMgVHJ1ZSB3aGVuIHR3byByZWN0YW5nbGVzIG92ZXJsYXAKZnVuYyBvdmVybGFwKGF4OiBmbG9hdCwgYXk6IGZsb2F0LCBhdzogZmxvYXQsIGFoOiBmbG9hdCwgYng6IGZsb2F0LCBieTogZmxvYXQsIGJ3OiBmbG9hdCwgYmg6IGZsb2F0KTogYm9vbAogICAgcmV0dXJuIGF4IDwgYnggKyBidyBhbmQgYnggPCBheCArIGF3IGFuZCBheSA8IGJ5ICsgYmggYW5kIGJ5IDwgYXkgKyBhaAplbmQKCiMgTW92ZXMgZXZlcnl0aGluZyBvbiBieSBvbmUgZnJhbWUuIEFuc3dlcnMgdHJ1ZSB3aGVuIGEgc3RhciB3YXMgY2F1Z2h0LCBzbyBtYWluIGNhbiBwbGF5IGEgc291bmQKZnVuYyBHYW1lLnVwZGF0ZSh3aW5kb3c6IFdpbmRvdyk6IGJvb2wKICAgIGlmIHdpbmRvdy5rZXlfZG93bigibGVmdCIpCiAgICAgICAgc2VsZi5wbGF5ZXJfeCAtPSA2LjAKICAgIGVuZAogICAgaWYgd2luZG93LmtleV9kb3duKCJyaWdodCIpCiAgICAgICAgc2VsZi5wbGF5ZXJfeCArPSA2LjAKICAgIGVuZAogICAgc2VsZi5wbGF5ZXJfeCA9IGNsYW1wKHNlbGYucGxheWVyX3gsIDAuMCwgZmxvYXQoV0lEVEgpIC0gNDAuMCkKICAgIHNlbGYubmV4dF9zdGFyIC09IHdpbmRvdy5mcmFtZV90aW1lKCkKICAgIGlmIHNlbGYubmV4dF9zdGFyIDw9IDAuMAogICAgICAgIHNlbGYuc3RhcnMuYWRkKFN0YXJ7eDogcmFuZG9tX2Zsb2F0KCkgKiBmbG9hdChXSURUSCAtIDIwKSwgeTogLTIwLjAsIHNwZWVkOiAyLjAgKyByYW5kb21fZmxvYXQoKSAqIDMuMH0pCiAgICAgICAgc2VsZi5uZXh0X3N0YXIgPSAwLjYKICAgIGVuZAogICAgdmFyIGNhdWdodCA9IGZhbHNlCiAgICB2YXIgc3RpbGxfZmFsbGluZzogW1N0YXJdID0gW10KICAgIGZvciBzdGFyIGluIHNlbGYuc3RhcnMKICAgICAgICBzdGFyLnkgKz0gc3Rhci5zcGVlZAogICAgICAgIGlmIG92ZXJsYXAoc3Rhci54LCBzdGFyLnksIDIwLjAsIDIwLjAsIHNlbGYucGxheWVyX3gsIGZsb2F0KEhFSUdIVCkgLSA1MC4wLCA0MC4wLCAyMC4wKQogICAgICAgICAgICBzZWxmLnNjb3JlICs9IDEKICAgICAgICAgICAgY2F1Z2h0ID0gdHJ1ZQogICAgICAgIGVsaWYgc3Rhci55ID4gZmxvYXQoSEVJR0hUKQogICAgICAgICAgICBzZWxmLm1pc3NlZCArPSAxCiAgICAgICAgZWxzZQogICAgICAgICAgICBzdGlsbF9mYWxsaW5nLmFkZChzdGFyKQogICAgICAgIGVuZAogICAgZW5kCiAgICBzZWxmLnN0YXJzID0gc3RpbGxfZmFsbGluZwogICAgaWYgc2VsZi5taXNzZWQgPj0gMwogICAgICAgIHNlbGYubW9kZSA9IE1vZGUuT1ZFUgogICAgZW5kCiAgICByZXR1cm4gY2F1Z2h0CmVuZAoKZnVuYyBHYW1lLmRyYXcoc2NyZWVuOiBHZngpCiAgICBzY3JlZW4uY2xlYXIocmdiKDE0LCAxNiwgMzIpKQogICAgZm9yIHN0YXIgaW4gc2VsZi5zdGFycwogICAgICAgIHNjcmVlbi5yZWN0KHN0YXIueCwgc3Rhci55LCAyMC4wLCAyMC4wLCByZ2IoMjU1LCAyMjAsIDkwKSkKICAgIGVuZAogICAgc2NyZWVuLnJlY3Qoc2VsZi5wbGF5ZXJfeCwgZmxvYXQoSEVJR0hUKSAtIDUwLjAsIDQwLjAsIDIwLjAsIHJnYig5MCwgMjAwLCAyNTUpKQogICAgc2NyZWVuLnRleHQoZiJTdGFyczoge3NlbGYuc2NvcmV9ICAgTWlzc2VkOiB7c2VsZi5taXNzZWR9IG9mIDMiLCAxMi4wLCAxMi4wLCAyMC4wLCByZ2IoMjU1LCAyNTUsIDI1NSkpCiAgICBpZiBzZWxmLm1vZGUgPT0gTW9kZS5PVkVSCiAgICAgICAgc2NyZWVuLnRleHQoIkdhbWUgb3ZlciEgU3BhY2UgdG8gcGxheSBhZ2FpbiIsIDYwLjAsIDMwMC4wLCAyNC4wLCByZ2IoMjU1LCAxMjAsIDEwMCkpCiAgICBlbmQKZW5kCgpmdW5jIG1haW4oKQogICAgdmFyIHdpbmRvdyA9IG9wZW5fd2luZG93KCJDYXRjaCB0aGUgc3RhcnMiLCBXSURUSCwgSEVJR0hUKQogICAgdmFyIHNjcmVlbiA9IHN0YXJ0X2dmeCh3aW5kb3cpCiAgICB2YXIgc3BlYWtlcnMgPSBzdGFydF9zb3VuZCgpCiAgICB2YXIgZGluZyA9IHRvbmUoODgwLjAsIDAuMDgsICJ0cmlhbmdsZSIpCiAgICB2YXIgZ2FtZSA9IG5ld19nYW1lKCkKICAgIHdoaWxlIHdpbmRvdy5pc19vcGVuKCkKICAgICAgICBtYXRjaCBnYW1lLm1vZGUKICAgICAgICAgICAgY2FzZSBNb2RlLlBMQVlJTkcKICAgICAgICAgICAgICAgIGlmIGdhbWUudXBkYXRlKHdpbmRvdykKICAgICAgICAgICAgICAgICAgICBzcGVha2Vycy5wbGF5KGRpbmcpCiAgICAgICAgICAgICAgICBlbmQKICAgICAgICAgICAgY2FzZSBNb2RlLk9WRVIKICAgICAgICAgICAgICAgIGlmIHdpbmRvdy5rZXlfcHJlc3NlZCgic3BhY2UiKQogICAgICAgICAgICAgICAgICAgIGdhbWUgPSBuZXdfZ2FtZSgpCiAgICAgICAgICAgICAgICBlbmQKICAgICAgICBlbmQKICAgICAgICBzcGVha2Vycy51cGRhdGUoKQogICAgICAgIGdhbWUuZHJhdyhzY3JlZW4pCiAgICAgICAgc2NyZWVuLnNob3coKQogICAgICAgIHdpbmRvdy53YWl0X2ZyYW1lKDYwKQogICAgZW5kCiAgICBzcGVha2Vycy5jbG9zZSgpCmVuZA" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">use</span> <span class="s">&quot;gfx.jamo&quot;</span>
 <span class="k">use</span> <span class="s">&quot;sound.jamo&quot;</span>
 <span class="k">use</span> <span class="s">&quot;math.jamo&quot;</span>
 
@@ -968,7 +981,7 @@ Use it with: use &quot;packages/shapes/shapes.jamo&quot;</pre>
 <h2 id="25-lists-files-json-the-console-logs-and-tests">25. Lists, files, JSON, the console, logs and tests</h2>
 <p>These come with Jamo too. Each is one <code>use</code> line away.</p>
 <p><code>list.jamo</code> finds, puts in and takes out items. These came first, so they come in an int and a string version:</p>
-<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;list.jamo&quot;</span>
+<div class="code"><a class="run" href="/playground#code=dXNlICJsaXN0LmphbW8iCgpmdW5jIG1haW4oKQogICAgdmFyIHNjb3JlcyA9IFszMCwgMTAsIDIwXQogICAgcHJpbnQoY29udGFpbnNfaW50KHNjb3JlcywgMTApKQogICAgcHJpbnQoaW5kZXhfb2ZfaW50KHNjb3JlcywgMjApKQogICAgaW5zZXJ0X2ludChzY29yZXMsIDAsIDk5KQogICAgcHJpbnQocmVtb3ZlX2ludChzY29yZXMsIDEpKQogICAgcHJpbnQoc2NvcmVzKQplbmQ" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">use</span> <span class="s">&quot;list.jamo&quot;</span>
 
 <span class="k">func</span> <span class="f">main</span>()
     <span class="k">var</span> scores = [<span class="n">30</span>, <span class="n">10</span>, <span class="n">20</span>]
@@ -983,7 +996,7 @@ Use it with: use &quot;packages/shapes/shapes.jamo&quot;</pre>
 30
 [99, 10, 20]</pre></div>
 <p>And these work on every kind of array, since they're generics (section 26). <code>pick</code> and <code>shuffle</code> are in <code>math.jamo</code>, next to the other random things:</p>
-<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;list.jamo&quot;</span>
+<div class="code"><a class="run" href="/playground#code=dXNlICJsaXN0LmphbW8iCnVzZSAibWF0aC5qYW1vIgoKZW51bSBGcnVpdAogICAgQVBQTEUKICAgIFBFQVIKZW5kCgpmdW5jIG1haW4oKQogICAgdmFyIGJhc2tldCA9IFtGcnVpdC5QRUFSLCBGcnVpdC5BUFBMRSwgRnJ1aXQuUEVBUl0KICAgIHByaW50KGhhc19pdGVtKGJhc2tldCwgRnJ1aXQuQVBQTEUpKQogICAgcHJpbnQoZmluZF9pdGVtKGJhc2tldCwgRnJ1aXQuQVBQTEUpKQogICAgcHJpbnQoY291bnRfaXRlbShiYXNrZXQsIEZydWl0LlBFQVIpKQogICAgcHJpbnQocmV2ZXJzZWQoWzEuNSwgMi41LCAzLjVdKSkKICAgIHByaW50KGxhc3RfaXRlbShbImEiLCAiYiIsICJjIl0pKQogICAgdmFyIGRlY2sgPSBbMSwgMiwgMywgNF0KICAgIHNodWZmbGUoZGVjaykKICAgIHByaW50KGxlbihkZWNrKSkKICAgIHByaW50KGhhc19pdGVtKGRlY2ssIHBpY2soZGVjaykpKQplbmQ" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">use</span> <span class="s">&quot;list.jamo&quot;</span>
 <span class="k">use</span> <span class="s">&quot;math.jamo&quot;</span>
 
 <span class="k">enum</span> <span class="t">Fruit</span>
@@ -1012,7 +1025,7 @@ c
 true</pre></div>
 <p><code>swap_items(items, a, b)</code> swaps two places too.</p>
 <p>To sort an array of anything, give each item a key: a second array the same length. <code>sort_by</code> sorts both arrays by int keys, <code>sort_by_float</code> by float keys and <code>sort_by_text</code> by text keys, from smallest to largest. Items with equal keys stay in the order they were in. <code>sort_floats</code> sorts an array of floats.</p>
-<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;list.jamo&quot;</span>
+<div class="code"><a class="run" href="/playground#code=dXNlICJsaXN0LmphbW8iCgpzdHJ1Y3QgUmFjZXIKICAgIG5hbWU6IHN0cmluZwogICAgdGltZTogZmxvYXQKZW5kCgpmdW5jIG1haW4oKQogICAgdmFyIHJhY2VycyA9IFtSYWNlcntuYW1lOiAiTW8iLCB0aW1lOiAxMi41fSwgUmFjZXJ7bmFtZTogIkxpdiIsIHRpbWU6IDExLjI1fSwgUmFjZXJ7bmFtZTogIlNhbSIsIHRpbWU6IDEyLjV9XQogICAgdmFyIHRpbWVzOiBbZmxvYXRdID0gW10KICAgIGZvciByIGluIHJhY2VycwogICAgICAgIHRpbWVzLmFkZChyLnRpbWUpCiAgICBlbmQKICAgIHNvcnRfYnlfZmxvYXQocmFjZXJzLCB0aW1lcykKICAgIGZvciByIGluIHJhY2VycwogICAgICAgIHByaW50KGYie3IubmFtZX0ge3IudGltZX0iKQogICAgZW5kCmVuZA" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">use</span> <span class="s">&quot;list.jamo&quot;</span>
 
 <span class="k">struct</span> <span class="t">Racer</span>
     name: <span class="t">string</span>
@@ -1034,7 +1047,7 @@ true</pre></div>
 Mo 12.5
 Sam 12.5</pre></div>
 <p><code>files.jamo</code> works with folders: <code>make_folder</code>, <code>list_files</code>, <code>is_folder</code>, <code>file_size</code>, <code>copy_file</code>, <code>move_file</code>, <code>delete_file</code> and <code>delete_folder</code>, and paths: <code>path_join</code>, <code>path_name</code>, <code>path_folder</code>, <code>path_ending</code> and <code>current_folder</code>. The ones that change things answer <code>true</code> when they worked, so a program can carry on when one doesn't:</p>
-<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;files.jamo&quot;</span>
+<div class="code"><a class="run" href="/playground#code=dXNlICJmaWxlcy5qYW1vIgoKZnVuYyBtYWluKCkKICAgIG1ha2VfZm9sZGVyKCJzYXZlcyIpCiAgICB3cml0ZV9maWxlKHBhdGhfam9pbigic2F2ZXMiLCAic2xvdDEudHh0IiksICJsZXZlbCAzIikKICAgIHByaW50KGxpc3RfZmlsZXMoInNhdmVzIikpCiAgICBwcmludChmaWxlX3NpemUoInNhdmVzXFxzbG90MS50eHQiKSkKICAgIHByaW50KHBhdGhfZW5kaW5nKCJzYXZlc1xcc2xvdDEudHh0IikpCiAgICBwcmludChkZWxldGVfZmlsZSgic2F2ZXNcXG5vdGhpbmcudHh0IikpCmVuZA" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">use</span> <span class="s">&quot;files.jamo&quot;</span>
 
 <span class="k">func</span> <span class="f">main</span>()
     <span class="f">make_folder</span>(<span class="s">&quot;saves&quot;</span>)
@@ -1049,7 +1062,7 @@ Sam 12.5</pre></div>
 .txt
 false</pre></div>
 <p><code>json.jamo</code> reads and writes JSON, which is handy for save files. <code>parse_json</code> never stops the program: when the text isn't JSON, its <code>error</code> says what's wrong and on which line:</p>
-<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;json.jamo&quot;</span>
+<div class="code"><a class="run" href="/playground#code=dXNlICJqc29uLmphbW8iCgpmdW5jIG1haW4oKQogICAgdmFyIHNhdmUgPSBqc29uX29iamVjdCgpCiAgICBzYXZlLnNldCgibmFtZSIsIGpzb25fdGV4dCgiU2FtIikpCiAgICBzYXZlLnNldCgibGV2ZWwiLCBqc29uX2ludCgzKSkKICAgIHZhciB0ZXh0ID0gdG9fanNvbihzYXZlKQogICAgcHJpbnQodGV4dCkKICAgIHZhciBsb2FkZWQgPSBwYXJzZV9qc29uKHRleHQpCiAgICBwcmludChsb2FkZWQuZ2V0KCJsZXZlbCIpLmFzX2ludCgpICsgMSkKICAgIHByaW50KHBhcnNlX2pzb24oIntvb3BzfSIpLmVycm9yKQplbmQ" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">use</span> <span class="s">&quot;json.jamo&quot;</span>
 
 <span class="k">func</span> <span class="f">main</span>()
     <span class="k">var</span> save = <span class="f">json_object</span>()
@@ -1066,7 +1079,7 @@ false</pre></div>
 line 1: an object&#x27;s keys must be text in double quotes.</pre></div>
 <p>A value's <code>kind</code> says what it is: <code>JsonKind.NULL</code>, <code>BOOL</code>, <code>NUMBER</code>, <code>TEXT</code>, <code>LIST</code> or <code>OBJECT</code>. Make values with <code>json_null</code>, <code>json_bool</code>, <code>json_number</code>, <code>json_int</code>, <code>json_text</code>, <code>json_list</code> and <code>json_object</code>, read them with <code>get(key)</code>, <code>at(place)</code>, <code>size()</code>, <code>has(key)</code> and <code>as_int()</code>, or the fields <code>truth</code>, <code>number</code> and <code>text</code>. <code>to_json_pretty</code> writes one item a line, for files people may read.</p>
 <p><code>term.jamo</code> dresses up console programs: <code>colored(text, &quot;green&quot;)</code>, <code>bold(text)</code>, <code>clear_screen()</code>, <code>pad_left</code>, <code>pad_right</code>, <code>table(rows)</code>, <code>progress_bar(done, total, width)</code> and <code>menu(title, options)</code>, which asks until a number is picked:</p>
-<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;term.jamo&quot;</span>
+<div class="code"><a class="run" href="/playground#code=dXNlICJ0ZXJtLmphbW8iCgpmdW5jIG1haW4oKQogICAgcHJpbnQodGFibGUoW1siTmFtZSIsICJTY29yZSJdLCBbIlNhbSIsICIxMjAiXSwgWyJBdmEiLCAiOTUiXV0pKQogICAgcHJpbnQocHJvZ3Jlc3NfYmFyKDMsIDQsIDgpKQplbmQ" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">use</span> <span class="s">&quot;term.jamo&quot;</span>
 
 <span class="k">func</span> <span class="f">main</span>()
     <span class="f">print</span>(<span class="f">table</span>([[<span class="s">&quot;Name&quot;</span>, <span class="s">&quot;Score&quot;</span>], [<span class="s">&quot;Sam&quot;</span>, <span class="s">&quot;120&quot;</span>], [<span class="s">&quot;Ava&quot;</span>, <span class="s">&quot;95&quot;</span>]]))
@@ -1078,7 +1091,7 @@ Sam   120
 Ava   95
 [######--] 75%</pre></div>
 <p><code>log.jamo</code> writes messages with the time and a level, to the screen and to a file that's added to, never replaced. Only the levels from <code>set_level</code> up are kept, <code>info</code> at first:</p>
-<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;log.jamo&quot;</span>
+<div class="code"><a class="run" href="/playground#code=dXNlICJsb2cuamFtbyIKCmZ1bmMgbWFpbigpCiAgICB2YXIgbG9nID0gbmV3X2xvZygiZ2FtZS5sb2ciKQogICAgbG9nLmluZm8oIkxldmVsIDIgc3RhcnRlZCIpCiAgICBsb2cuZGVidWcoIk9ubHkgc2hvd24gYWZ0ZXIgc2V0X2xldmVsKFwiZGVidWdcIikiKQogICAgbG9nLndhcm4oIkxvdyBvbiBoZWFsdGgiKQplbmQ" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">use</span> <span class="s">&quot;log.jamo&quot;</span>
 
 <span class="k">func</span> <span class="f">main</span>()
     <span class="k">var</span> log = <span class="f">new_log</span>(<span class="s">&quot;game.log&quot;</span>)
@@ -1087,7 +1100,7 @@ Ava   95
     log.<span class="f">warn</span>(<span class="s">&quot;Low on health&quot;</span>)
 <span class="k">end</span></code></pre></div>
 <p><code>test.jamo</code> checks your own code. <code>finish</code> shows a summary, and ends with exit code 1 if anything failed:</p>
-<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;test.jamo&quot;</span>
+<div class="code"><a class="run" href="/playground#code=dXNlICJ0ZXN0LmphbW8iCgpmdW5jIGFkZChhOiBpbnQsIGI6IGludCk6IGludAogICAgcmV0dXJuIGEgKyBiCmVuZAoKZnVuYyBtYWluKCkKICAgIHZhciB0ID0gbmV3X3Rlc3RzKCkKICAgIHQuZXF1YWxfaW50KCJhZGRpbmciLCBhZGQoMiwgMyksIDUpCiAgICB0LmNoZWNrKCJhZGRpbmcgemVybyIsIGFkZCg0LCAwKSA9PSA0KQogICAgdC5maW5pc2goKQplbmQ" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">use</span> <span class="s">&quot;test.jamo&quot;</span>
 
 <span class="k">func</span> <span class="f">add</span>(a: <span class="t">int</span>, b: <span class="t">int</span>): <span class="t">int</span>
     <span class="k">return</span> a + b
@@ -1102,7 +1115,7 @@ Ava   95
 <div class="output"><div class="file">Output</div><pre>All 2 checks passed.</pre></div>
 <h2 id="26-generics-one-function-for-many-types">26. Generics: one function for many types</h2>
 <p>A function that works the same for any type can say so with a name in <code>&lt; &gt;</code>, usually <code>T</code>. Jamo works out what <code>T</code> is from the inputs:</p>
-<div class="code"><pre><code><span class="k">func</span> first&lt;<span class="t">T</span>&gt;(items: [<span class="t">T</span>]): <span class="t">T</span>
+<div class="code"><a class="run" href="/playground#code=ZnVuYyBmaXJzdDxUPihpdGVtczogW1RdKTogVAogICAgcmV0dXJuIGl0ZW1zWzBdCmVuZAoKZnVuYyBtYWluKCkKICAgIHByaW50KGZpcnN0KFszLCAxLCAyXSkpCiAgICBwcmludChmaXJzdChbImFwcGxlIiwgInBlYXIiXSkpCmVuZA" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">func</span> first&lt;<span class="t">T</span>&gt;(items: [<span class="t">T</span>]): <span class="t">T</span>
     <span class="k">return</span> items[<span class="n">0</span>]
 <span class="k">end</span>
 
@@ -1114,7 +1127,7 @@ Ava   95
 apple</pre></div>
 <p>Behind the scenes Jamo makes a copy of <code>first</code> for ints and another for strings, so generics run as fast as functions written out by hand. The types are still checked: <code>first(5)</code> is an error, since 5 isn't an array.</p>
 <p>Structs can have types too. Their methods name the same types after the struct's name:</p>
-<div class="code"><pre><code><span class="k">struct</span> <span class="t">Pair</span>&lt;<span class="t">A</span>, <span class="t">B</span>&gt;
+<div class="code"><a class="run" href="/playground#code=c3RydWN0IFBhaXI8QSwgQj4KICAgIGxlZnQ6IEEKICAgIHJpZ2h0OiBCCmVuZAoKZnVuYyBQYWlyPEEsIEI-LnN3YXAoKTogUGFpcjxCLCBBPgogICAgcmV0dXJuIFBhaXI8QiwgQT57bGVmdDogc2VsZi5yaWdodCwgcmlnaHQ6IHNlbGYubGVmdH0KZW5kCgpmdW5jIG1haW4oKQogICAgdmFyIHAgPSBQYWlyPHN0cmluZywgaW50PntsZWZ0OiAic2NvcmUiLCByaWdodDogMTIwfQogICAgcHJpbnQocCkKICAgIHByaW50KHAuc3dhcCgpLmxlZnQpCmVuZA" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">struct</span> <span class="t">Pair</span>&lt;<span class="t">A</span>, <span class="t">B</span>&gt;
     left: <span class="t">A</span>
     right: <span class="t">B</span>
 <span class="k">end</span>
@@ -1132,7 +1145,7 @@ apple</pre></div>
 120</pre></div>
 <p>When the inputs don't show a type, give it in <code>&lt; &gt;</code> after the name, like <code>new_map&lt;string, int&gt;()</code> below.</p>
 <p><code>use &quot;map.jamo&quot;</code> gives <code>Map&lt;K, V&gt;</code>, which looks things up by any key: ints, strings, bools or enums. The values can be anything:</p>
-<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;map.jamo&quot;</span>
+<div class="code"><a class="run" href="/playground#code=dXNlICJtYXAuamFtbyIKCnN0cnVjdCBQbGF5ZXIKICAgIG5hbWU6IHN0cmluZwogICAgbGl2ZXM6IGludAplbmQKCmZ1bmMgbWFpbigpCiAgICB2YXIgcGxheWVycyA9IG5ld19tYXA8aW50LCBQbGF5ZXI-KCkKICAgIHBsYXllcnMuc2V0KDcsIFBsYXllcntuYW1lOiAiU2FtIiwgbGl2ZXM6IDN9KQogICAgcGxheWVycy5zZXQoOSwgUGxheWVye25hbWU6ICJBdmEiLCBsaXZlczogMn0pCiAgICBwbGF5ZXJzLmdldCg3KS5saXZlcyAtPSAxCiAgICBwcmludChwbGF5ZXJzLmdldCg3KSkKICAgIHByaW50KHBsYXllcnMuaGFzKDgpKQogICAgcHJpbnQocGxheWVycy5zaXplKCkpCiAgICB2YXIgY291bnRzID0gbmV3X21hcDxzdHJpbmcsIGludD4oKQogICAgZm9yIHdvcmQgaW4gWyJhIiwgImIiLCAiYSJdCiAgICAgICAgY291bnRzLnNldCh3b3JkLCBjb3VudHMuZ2V0X29yKHdvcmQsIDApICsgMSkKICAgIGVuZAogICAgcHJpbnQoY291bnRzLmdldCgiYSIpKQogICAgcHJpbnQoY291bnRzLmtleV9saXN0KCkpCmVuZA" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">use</span> <span class="s">&quot;map.jamo&quot;</span>
 
 <span class="k">struct</span> <span class="t">Player</span>
     name: <span class="t">string</span>
@@ -1164,7 +1177,7 @@ false
 <p>Try it: write <code>func last_or&lt;T&gt;(items: [T], fallback: T): T</code> that gives the last item, or <code>fallback</code> when the array is empty, and call it with ints and with strings.</p>
 <h2 id="27-game-helpers-points-grids-and-timers">27. Game helpers: points, grids and timers</h2>
 <p><code>use &quot;vec.jamo&quot;</code> gives <code>Vec2</code>, an x and a y, for places, speeds and directions. Each method gives back a new one:</p>
-<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;vec.jamo&quot;</span>
+<div class="code"><a class="run" href="/playground#code=dXNlICJ2ZWMuamFtbyIKCmZ1bmMgbWFpbigpCiAgICB2YXIgcGxhY2UgPSB2ZWMyKDEwLjAsIDIwLjApCiAgICB2YXIgc3BlZWQgPSB2ZWMyKDMuMCwgNC4wKQogICAgcGxhY2UgPSBwbGFjZS5wbHVzKHNwZWVkLnRpbWVzKDIuMCkpCiAgICBwcmludChwbGFjZSkKICAgIHByaW50KHNwZWVkLmxlbmd0aCgpKQogICAgcHJpbnQoc3BlZWQubm9ybWFsaXplZCgpKQogICAgcHJpbnQocGxhY2UuZGlzdGFuY2UodmVjMigxMC4wLCAyMC4wKSkpCmVuZA" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">use</span> <span class="s">&quot;vec.jamo&quot;</span>
 
 <span class="k">func</span> <span class="f">main</span>()
     <span class="k">var</span> place = <span class="f">vec2</span>(<span class="n">10.0</span>, <span class="n">20.0</span>)
@@ -1181,7 +1194,7 @@ Vec2{x: 0.6, y: 0.8}
 10.0</pre></div>
 <p><code>minus</code>, <code>dot</code>, <code>angle</code>, <code>rotated</code>, <code>lerp_to</code> and <code>limited</code> (for a top speed) are there too, and <code>vec2_from_angle(angle, length)</code> makes a direction from an angle.</p>
 <p><code>use &quot;grid.jamo&quot;</code> gives <code>Grid&lt;T&gt;</code>, a board of any type, for tile maps, mazes and puzzles. Places count from 0, with x going right and y going down:</p>
-<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;grid.jamo&quot;</span>
+<div class="code"><a class="run" href="/playground#code=dXNlICJncmlkLmphbW8iCgplbnVtIFRpbGUKICAgIEZMT09SCiAgICBXQUxMCmVuZAoKZnVuYyBtYWluKCkKICAgIHZhciBtYXAgPSBuZXdfZ3JpZDxUaWxlPig1LCAzLCBUaWxlLkZMT09SKQogICAgZm9yIHggaW4gMC4uNQogICAgICAgIG1hcC5zZXQoeCwgMCwgVGlsZS5XQUxMKQogICAgZW5kCiAgICBwcmludChtYXAuZ2V0KDIsIDApKQogICAgcHJpbnQobWFwLmNvdW50KFRpbGUuV0FMTCkpCiAgICBwcmludChtYXAuaW5zaWRlKDUsIDEpKQogICAgcHJpbnQobWFwLmdldF9vcig5LCA5LCBUaWxlLldBTEwpKQogICAgcHJpbnQobGVuKG1hcC5uZWlnaGJvdXJzKDAsIDIsIGZhbHNlKSkpCmVuZA" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">use</span> <span class="s">&quot;grid.jamo&quot;</span>
 
 <span class="k">enum</span> <span class="t">Tile</span>
     <span class="t">FLOOR</span>
@@ -1206,7 +1219,7 @@ Tile.WALL
 2</pre></div>
 <p><code>get</code> stops with an error that says the grid's size when a place is off the edge, so use <code>inside</code> or <code>get_or</code> when it might be. <code>neighbours(x, y, diagonals)</code> gives the <code>Cell</code>s next to a place, <code>fill</code> sets every cell, and <code>copy</code> makes a new grid.</p>
 <p><code>use &quot;timer.jamo&quot;</code> gives a <code>Timer</code>, which fires every so many seconds, and a <code>Cooldown</code>, which needs a rest between uses:</p>
-<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;timer.jamo&quot;</span>
+<div class="code"><a class="run" href="/playground#code=dXNlICJ0aW1lci5qYW1vIgoKZnVuYyBtYWluKCkKICAgIHZhciBndW4gPSBuZXdfY29vbGRvd24oMC4zKQogICAgcHJpbnQoZ3VuLnRyeV91c2VfYXQoMS4wKSkKICAgIHByaW50KGd1bi50cnlfdXNlX2F0KDEuMSkpCiAgICBwcmludChndW4udHJ5X3VzZV9hdCgxLjQpKQogICAgdmFyIHNwYXduID0gbmV3X3RpbWVyX2F0KDIuMCwgMC4wKQogICAgcHJpbnQoc3Bhd24ucmVhZHlfYXQoMS4wKSkKICAgIHByaW50KHNwYXduLnJlYWR5X2F0KDIuMCkpCiAgICBwcmludChzcGF3bi5yZWFkeV9hdCgyLjUpKQplbmQ" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">use</span> <span class="s">&quot;timer.jamo&quot;</span>
 
 <span class="k">func</span> <span class="f">main</span>()
     <span class="k">var</span> gun = <span class="f">new_cooldown</span>(<span class="n">0.3</span>)
@@ -1228,7 +1241,7 @@ false</pre></div>
 <p>Try it: make a 10 by 10 <code>Grid&lt;bool&gt;</code>, set a few cells to <code>true</code>, and print how many of a cell's 8 neighbours are <code>true</code>, the first step of a Minesweeper.</p>
 <h2 id="28-when-things-go-wrong-try-and-catch">28. When things go wrong: try and catch</h2>
 <p>A run error, like a bad number, a missing file or going past the end of an array, stops the program. Put the code that might go wrong inside <code>try</code>, and say what to do instead after <code>catch</code>:</p>
-<div class="code"><pre><code><span class="k">func</span> <span class="f">main</span>()
+<div class="code"><a class="run" href="/playground#code=ZnVuYyBtYWluKCkKICAgIHZhciB0eXBlZCA9IFsiMTIiLCAidHdlbHZlIiwgIjciXQogICAgdmFyIHRvdGFsID0gMAogICAgZm9yIHRleHQgaW4gdHlwZWQKICAgICAgICB0cnkKICAgICAgICAgICAgdG90YWwgKz0gaW50KHRleHQpCiAgICAgICAgY2F0Y2ggcHJvYmxlbQogICAgICAgICAgICBwcmludCgiU2tpcHBlZDogIiArIHByb2JsZW0pCiAgICAgICAgZW5kCiAgICBlbmQKICAgIHByaW50KHRvdGFsKQplbmQ" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">func</span> <span class="f">main</span>()
     <span class="k">var</span> typed = [<span class="s">&quot;12&quot;</span>, <span class="s">&quot;twelve&quot;</span>, <span class="s">&quot;7&quot;</span>]
     <span class="k">var</span> total = <span class="n">0</span>
     <span class="k">for</span> text <span class="k">in</span> typed
@@ -1243,7 +1256,7 @@ false</pre></div>
 <div class="output"><div class="file">Output</div><pre>Skipped: can&#x27;t turn &quot;twelve&quot; into an int
 19</pre></div>
 <ul><li>The name after <code>catch</code> holds the error's words as a string. Leave it out, with just <code>catch</code>, when you don't need them.</li><li>An error anywhere inside the <code>try</code>, even deep inside functions it calls, jumps straight to the <code>catch</code>. The rest of the <code>try</code> is skipped. With no error, the <code>catch</code> is skipped.</li><li><code>fail(&quot;words&quot;)</code> makes your own error, and a <code>try</code> catches it like any other. That's how a function says "I can't do this" and lets the code that called it decide what to do.</li><li><code>try</code> can go inside <code>try</code>. An error goes to the nearest <code>catch</code>, and an error inside a <code>catch</code> goes to the next one out.</li><li><code>return</code>, <code>break</code> and <code>continue</code> work inside both parts.</li><li>Running out of memory can't be caught, and neither can an error inside a function Windows calls back, like a window's message handler. Those still stop the program.</li></ul>
-<div class="code"><pre><code><span class="k">func</span> <span class="f">safe_divide</span>(a: <span class="t">int</span>, b: <span class="t">int</span>): <span class="t">int</span>
+<div class="code"><a class="run" href="/playground#code=ZnVuYyBzYWZlX2RpdmlkZShhOiBpbnQsIGI6IGludCk6IGludAogICAgdHJ5CiAgICAgICAgcmV0dXJuIGEgLyBiCiAgICBjYXRjaAogICAgICAgIHJldHVybiAwCiAgICBlbmQKZW5kCgpmdW5jIGNoZWNrX2FnZShhZ2U6IGludCk6IGludAogICAgaWYgYWdlIDwgMAogICAgICAgIGZhaWwoZiJhbiBhZ2UgY2FuJ3QgYmUge2FnZX0iKQogICAgZW5kCiAgICByZXR1cm4gYWdlCmVuZAoKZnVuYyBtYWluKCkKICAgIHByaW50KHNhZmVfZGl2aWRlKDEwLCAyKSkKICAgIHByaW50KHNhZmVfZGl2aWRlKDEwLCAwKSkKICAgIHRyeQogICAgICAgIHByaW50KGNoZWNrX2FnZSgzMCkpCiAgICAgICAgcHJpbnQoY2hlY2tfYWdlKC00KSkKICAgIGNhdGNoIHByb2JsZW0KICAgICAgICBwcmludChwcm9ibGVtKQogICAgZW5kCmVuZA" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">func</span> <span class="f">safe_divide</span>(a: <span class="t">int</span>, b: <span class="t">int</span>): <span class="t">int</span>
     <span class="k">try</span>
         <span class="k">return</span> a / b
     <span class="k">catch</span>
@@ -1275,7 +1288,7 @@ an age can&#x27;t be -4</pre></div>
 <p>Try it: ask for numbers with <code>input()</code> until one is typed correctly, using <code>try</code> around <code>int(input())</code>.</p>
 <h2 id="29-functions-as-values">29. Functions as values</h2>
 <p>A function's name without <code>( )</code> is the function itself, as a value. It can go in a variable, an array or a struct, and be passed to another function, which calls it like any function. Its type is written <code>func(int, int): bool</code>: the inputs' types in <code>( )</code>, then <code>:</code> and the answer's type, or nothing after the <code>)</code> when it gives back nothing.</p>
-<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;list.jamo&quot;</span>
+<div class="code"><a class="run" href="/playground#code=dXNlICJsaXN0LmphbW8iCgpzdHJ1Y3QgUGxheWVyCiAgICBuYW1lOiBzdHJpbmcKICAgIHNjb3JlOiBpbnQKZW5kCgpmdW5jIGJ5X3Njb3JlKGE6IFBsYXllciwgYjogUGxheWVyKTogYm9vbAogICAgcmV0dXJuIGEuc2NvcmUgPiBiLnNjb3JlCmVuZAoKZnVuYyBkb3VibGUobjogaW50KTogaW50CiAgICByZXR1cm4gbiAqIDIKZW5kCgpmdW5jIGFwcGx5KGNoYW5nZTogZnVuYyhpbnQpOiBpbnQsIHg6IGludCk6IGludAogICAgcmV0dXJuIGNoYW5nZSh4KQplbmQKCmZ1bmMgbWFpbigpCiAgICB2YXIgcGxheWVycyA9IFtQbGF5ZXJ7bmFtZTogIkFuYSIsIHNjb3JlOiAzMH0sIFBsYXllcntuYW1lOiAiQm8iLCBzY29yZTogNzB9LCBQbGF5ZXJ7bmFtZTogIkN5Iiwgc2NvcmU6IDUwfV0KICAgIHNvcnRfd2l0aChwbGF5ZXJzLCBieV9zY29yZSkKICAgIGZvciBwIGluIHBsYXllcnMKICAgICAgICBwcmludChwLm5hbWUpCiAgICBlbmQKICAgIHByaW50KGFwcGx5KGRvdWJsZSwgMjEpKQogICAgdmFyIHN0ZXBzOiBbZnVuYyhpbnQpOiBpbnRdID0gW2RvdWJsZSwgZG91YmxlXQogICAgdmFyIG4gPSA1CiAgICBmb3Igc3RlcCBpbiBzdGVwcwogICAgICAgIG4gPSBzdGVwKG4pCiAgICBlbmQKICAgIHByaW50KG4pCmVuZA" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">use</span> <span class="s">&quot;list.jamo&quot;</span>
 
 <span class="k">struct</span> <span class="t">Player</span>
     name: <span class="t">string</span>
@@ -1316,7 +1329,7 @@ Ana
 <ul><li><code>sort_with(items, before)</code> sorts any array with your own rule: <code>before(a, b)</code> says whether <code>a</code> comes first. <code>filtered(items, keep)</code> keeps the items where <code>keep</code> is true, and <code>mapped(items, change)</code> gives a new array of <code>change(item)</code> for each. All three are in <code>list.jamo</code>.</li><li>A struct can hold a function, and calling it looks like calling a method: with <code>on_click: func(int): int</code> in a <code>Button</code>, <code>button.on_click(3)</code> calls whatever function is in it. That's handy for buttons and game events.</li><li>A generic function can take functions too, like <code>func best&lt;T&gt;(items: [T], better: func(T, T): bool): T</code>, and its types are worked out from them.</li><li>Only named Jamo functions can be values. Methods, generic functions and <code>extern</code> Windows functions can't, so write a small function that calls one, and use that. Function values can't be compared with <code>==</code>, and printing one shows its type.</li></ul>
 <h3 id="functions-written-in-place">Functions written in place</h3>
 <p>A small function can be written right where it's needed: <code>func</code>, its inputs, then <code>=&gt;</code> and what it gives back. It can use the variables around it, and keeps their values from when it was made:</p>
-<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;list.jamo&quot;</span>
+<div class="code"><a class="run" href="/playground#code=dXNlICJsaXN0LmphbW8iCgpmdW5jIG1ha2VfYWRkZXIoazogaW50KTogZnVuYyhpbnQpOiBpbnQKICAgIHJldHVybiBmdW5jKHg6IGludCk6IGludCA9PiB4ICsgawplbmQKCmZ1bmMgbWFpbigpCiAgICB2YXIgbGltaXQgPSA1MAogICAgdmFyIHByaWNlcyA9IFsxMCwgODAsIDQ1LCA1MSwgM10KICAgIHByaW50KGZpbHRlcmVkKHByaWNlcywgZnVuYyhwOiBpbnQpOiBib29sID0-IHAgPCBsaW1pdCkpCiAgICB2YXIgYWRkNSA9IG1ha2VfYWRkZXIoNSkKICAgIHByaW50KGFkZDUoMSkpCiAgICB2YXIgc3RlcHMgPSBbbWFrZV9hZGRlcigxKSwgbWFrZV9hZGRlcigxMCldCiAgICBwcmludChzdGVwc1sxXSgyKSkKICAgIHZhciBzYXkgPSBmdW5jKG5hbWU6IHN0cmluZykgPT4gcHJpbnRfaGVsbG8obmFtZSkKICAgIHNheSgiU2FtIikKZW5kCgpmdW5jIHByaW50X2hlbGxvKG5hbWU6IHN0cmluZykKICAgIHByaW50KCJIZWxsbywgIiArIG5hbWUpCmVuZA" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">use</span> <span class="s">&quot;list.jamo&quot;</span>
 
 <span class="k">func</span> <span class="f">make_adder</span>(k: <span class="t">int</span>): <span class="k">func</span>(<span class="t">int</span>): <span class="t">int</span>
     <span class="k">return</span> <span class="k">func</span>(x: <span class="t">int</span>): <span class="t">int</span> =&gt; x + k
@@ -1343,7 +1356,7 @@ Ana
 Hello, Sam</pre></div>
 <ul><li>The answer's type after the <code>)</code> can be left out, and Jamo works it out from what's after <code>=&gt;</code>.</li><li>It keeps a copy of each variable it uses, made when the function is. Changing the variable afterwards doesn't change the function. Arrays and structs are shared as always, so adding to an array it uses works.</li><li>Any value holding a function can be called straight away, like <code>steps[1](2)</code> or <code>make_adder(5)(1)</code>.</li></ul>
 <p>For more than one expression, leave out <code>=&gt;</code> and write lines, then <code>end</code>. A function can also go inside another one, by name. Both keep copies of the variables around them, the same way:</p>
-<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;list.jamo&quot;</span>
+<div class="code"><a class="run" href="/playground#code=dXNlICJsaXN0LmphbW8iCgpmdW5jIG1haW4oKQogICAgdmFyIGxpbWl0ID0gNTAKICAgIGZ1bmMgY2hlYXAocHJpY2U6IGludCk6IGJvb2wKICAgICAgICBpZiBwcmljZSA8IDAKICAgICAgICAgICAgcmV0dXJuIGZhbHNlCiAgICAgICAgZW5kCiAgICAgICAgcmV0dXJuIHByaWNlIDwgbGltaXQKICAgIGVuZAogICAgcHJpbnQoZmlsdGVyZWQoWzEwLCA4MCwgLTUsIDQ1XSwgY2hlYXApKQogICAgZnVuYyBkb3VibGUobjogaW50KTogaW50ID0-IG4gKiAyCiAgICBwcmludChkb3VibGUoMjEpKQogICAgdmFyIHNob3V0ID0gZnVuYyh3b3JkOiBzdHJpbmcpOiBzdHJpbmcKICAgICAgICB2YXIgbG91ZCA9IHdvcmQgKyAiISIKICAgICAgICByZXR1cm4gbG91ZCArIGxvdWQKICAgIGVuZAogICAgcHJpbnQoc2hvdXQoImhleSIpKQplbmQ" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">use</span> <span class="s">&quot;list.jamo&quot;</span>
 
 <span class="k">func</span> <span class="f">main</span>()
     <span class="k">var</span> limit = <span class="n">50</span>
@@ -1369,7 +1382,7 @@ hey!hey!</pre></div>
 <p>Try it: make an array of three functions that each change a number, and run a number through all of them in a loop.</p>
 <h2 id="30-maybe-there-maybe-not-and-giving-back-two-things">30. Maybe there, maybe not, and giving back two things</h2>
 <p><code>use &quot;maybe.jamo&quot;</code> helps when a function might not find anything, or needs to give back more than one value.</p>
-<div class="code"><pre><code><span class="k">use</span> <span class="s">&quot;maybe.jamo&quot;</span>
+<div class="code"><a class="run" href="/playground#code=dXNlICJtYXliZS5qYW1vIgoKZnVuYyBkaXZpZGUoYTogaW50LCBiOiBpbnQpOiBNYXliZTxpbnQ-CiAgICBpZiBiID09IDAKICAgICAgICByZXR1cm4gbm9uZTxpbnQ-KCkKICAgIGVuZAogICAgcmV0dXJuIHNvbWUoYSAvIGIpCmVuZAoKZnVuYyBtaW5fYW5kX21heChpdGVtczogW2ludF0pOiBQYWlyPGludCwgaW50PgogICAgdmFyIGxvdyA9IGl0ZW1zWzBdCiAgICB2YXIgaGlnaCA9IGl0ZW1zWzBdCiAgICBmb3IgbiBpbiBpdGVtcwogICAgICAgIGlmIG4gPCBsb3cKICAgICAgICAgICAgbG93ID0gbgogICAgICAgIGVuZAogICAgICAgIGlmIG4gPiBoaWdoCiAgICAgICAgICAgIGhpZ2ggPSBuCiAgICAgICAgZW5kCiAgICBlbmQKICAgIHJldHVybiBwYWlyKGxvdywgaGlnaCkKZW5kCgpmdW5jIG1haW4oKQogICAgdmFyIGFuc3dlciA9IGRpdmlkZSgxMCwgMCkKICAgIGlmIGFuc3dlci5oYXMoKQogICAgICAgIHByaW50KGFuc3dlci5nZXQoKSkKICAgIGVsc2UKICAgICAgICBwcmludCgiY2FuJ3QgZGl2aWRlIGJ5IDAiKQogICAgZW5kCiAgICBwcmludChkaXZpZGUoOSwgMykub3JfZWxzZSgwKSkKICAgIHZhciBzcHJlYWQgPSBtaW5fYW5kX21heChbNCwgLTIsIDldKQogICAgcHJpbnQoZiJmcm9tIHtzcHJlYWQuZmlyc3R9IHRvIHtzcHJlYWQuc2Vjb25kfSIpCiAgICBwcmludChmaW5kX2ZpcnN0KFszLCA4LCAxMV0sIGZ1bmMobjogaW50KTogYm9vbCA9PiBuID4gNSkub3JfZWxzZSgtMSkpCmVuZA" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">use</span> <span class="s">&quot;maybe.jamo&quot;</span>
 
 <span class="k">func</span> <span class="f">divide</span>(a: <span class="t">int</span>, b: <span class="t">int</span>): <span class="t">Maybe</span>&lt;<span class="t">int</span>&gt;
     <span class="k">if</span> b == <span class="n">0</span>
@@ -1437,7 +1450,7 @@ from -2 to 9
 <p>The checks are <code>expect(ok)</code>, <code>expect_equal(got, want)</code> for whole numbers, <code>expect_text(got, want)</code> and <code>expect_near(got, want, close)</code> for floats. <code>jamo test some_folder</code> tests just that folder, and <code>jamo test score_test.jamo</code> just that file. Each test runs in its own file's folder, so it can read files that sit beside it.</p>
 <h2 id="32-interfaces-different-structs-in-one-list">32. Interfaces: different structs in one list</h2>
 <p>A game is full of different things that all need the same calls: every frame, each enemy, coin and bullet gets <code>update</code> and <code>draw</code>. An <code>interface</code> lists the functions they share, and then they can all go in one list:</p>
-<div class="code"><pre><code><span class="k">interface</span> <span class="t">Animal</span>
+<div class="code"><a class="run" href="/playground#code=aW50ZXJmYWNlIEFuaW1hbAogICAgZnVuYyBuYW1lKCk6IHN0cmluZwogICAgZnVuYyBzb3VuZCgpOiBzdHJpbmcKZW5kCgpzdHJ1Y3QgRG9nCiAgICB0cmlja3M6IGludAplbmQKCmZ1bmMgRG9nLm5hbWUoKTogc3RyaW5nCiAgICByZXR1cm4gImRvZyIKZW5kCgpmdW5jIERvZy5zb3VuZCgpOiBzdHJpbmcKICAgIHJldHVybiAid29vZiIKZW5kCgpzdHJ1Y3QgQ2F0CiAgICBsaXZlczogaW50CmVuZAoKZnVuYyBDYXQubmFtZSgpOiBzdHJpbmcKICAgIHJldHVybiAiY2F0IgplbmQKCmZ1bmMgQ2F0LnNvdW5kKCk6IHN0cmluZwogICAgcmV0dXJuICJtZW93IgplbmQKCmZ1bmMgbWFpbigpCiAgICB2YXIgcGV0czogW0FuaW1hbF0gPSBbRG9ne3RyaWNrczogM30sIENhdHtsaXZlczogOX1dCiAgICBmb3IgcGV0IGluIHBldHMKICAgICAgICBwcmludChwZXQubmFtZSgpICsgIiBzYXlzICIgKyBwZXQuc291bmQoKSkKICAgIGVuZAplbmQ" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">interface</span> <span class="t">Animal</span>
     <span class="k">func</span> <span class="f">name</span>(): <span class="t">string</span>
     <span class="k">func</span> <span class="f">sound</span>(): <span class="t">string</span>
 <span class="k">end</span>

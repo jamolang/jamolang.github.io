@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../style.css?v=45909ccc14">
+<link rel="stylesheet" href="../style.css?v=0b61aac4f1">
 </head>
 <body>
 <header class="top"><div class="bar"><a class="brand" href="../"><img src="../img/jamo_logo.png" alt="" width="30" height="30"><span>Jamo</span></a>
@@ -25,7 +25,7 @@
 <p>Jamo 0.8 is out. It's the biggest release since the debugger arrived, and it finishes the plan we made in November. Here are the parts you'll notice most.</p>
 <h2 id="enums-that-carry-values">Enums that carry values</h2>
 <p>An enum member can now hold its own values. A circle needs a radius, a rectangle needs a width and a height, and "empty" needs nothing:</p>
-<div class="code"><pre><code><span class="k">enum</span> <span class="t">Shape</span>
+<div class="code"><a class="run" href="/playground#code=ZW51bSBTaGFwZQogICAgQ0lSQ0xFKHJhZGl1czogZmxvYXQpCiAgICBSRUNUKHc6IGZsb2F0LCBoOiBmbG9hdCkKICAgIEVNUFRZCmVuZAoKZnVuYyBhcmVhKHM6IFNoYXBlKTogZmxvYXQKICAgIG1hdGNoIHMKICAgICAgICBjYXNlIFNoYXBlLkNJUkNMRShyKQogICAgICAgICAgICByZXR1cm4gMy4wICogciAqIHIKICAgICAgICBjYXNlIFNoYXBlLlJFQ1QodywgaCkKICAgICAgICAgICAgcmV0dXJuIHcgKiBoCiAgICAgICAgY2FzZSBTaGFwZS5FTVBUWQogICAgICAgICAgICByZXR1cm4gMC4wCiAgICBlbmQKZW5kCgpmdW5jIG1haW4oKQogICAgdmFyIHNoYXBlcyA9IFtTaGFwZS5DSVJDTEUoMi4wKSwgU2hhcGUuUkVDVCgzLjAsIDQuMCksIFNoYXBlLkVNUFRZXQogICAgZm9yIHMgaW4gc2hhcGVzCiAgICAgICAgcHJpbnQoYXJlYShzKSkKICAgIGVuZAplbmQ" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">enum</span> <span class="t">Shape</span>
     <span class="f">CIRCLE</span>(radius: <span class="t">float</span>)
     <span class="f">RECT</span>(w: <span class="t">float</span>, h: <span class="t">float</span>)
     <span class="t">EMPTY</span>

@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../style.css?v=45909ccc14">
+<link rel="stylesheet" href="../style.css?v=0b61aac4f1">
 </head>
 <body>
 <header class="top"><div class="bar"><a class="brand" href="../"><img src="../img/jamo_logo.png" alt="" width="30" height="30"><span>Jamo</span></a>
@@ -23,7 +23,7 @@
 <h1>Faster than C at one loop</h1>
 <p class="lead">How Jamo checks whether 3 divides a number with one multiply, and why our loop benchmark now beats C at -O2.</p>
 <p>Jamo's benchmark has a loop that runs 100 million times and counts the numbers 3 divides. In Jamo 0.7 it took 0.066 seconds. In 0.8 it takes 0.046 seconds, a little faster than the same loop in C built with -O2 (0.056 seconds). Here's the trick.</p>
-<div class="code"><pre><code><span class="k">func</span> <span class="f">main</span>()
+<div class="code"><a class="run" href="/playground#code=ZnVuYyBtYWluKCkKICAgIHZhciBjb3VudCA9IDAKICAgIGZvciBpIGluIDAuLjEwMDAwMDAwMAogICAgICAgIGlmIGkgJSAzID09IDAKICAgICAgICAgICAgY291bnQgKz0gMQogICAgICAgIGVuZAogICAgZW5kCiAgICBwcmludChjb3VudCkKZW5k" title="Open this code in the playground">Run &#9656;</a><pre><code><span class="k">func</span> <span class="f">main</span>()
     <span class="k">var</span> count = <span class="n">0</span>
     <span class="k">for</span> i <span class="k">in</span> <span class="n">0</span>..<span class="n">100000000</span>
         <span class="k">if</span> i % <span class="n">3</span> == <span class="n">0</span>
